@@ -50,6 +50,7 @@ class Settings {
 		'swarmify_watermark_position'         => '',
 		'swarmify_toggle_ga'                  => 'off',
 		'swarmify_ga_interval'                => '10',
+		'swarmify_ga_measurement_id'          => '',
 		'swarmify_toggle_lazyload'            => '',
 	];
 
@@ -229,6 +230,15 @@ class Settings {
 				},
 				'sanitize_callback' => function ( $param ) {
 					return (int) $param;
+				},
+			],
+			'swarmify_ga_measurement_id'          => [
+				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
+					return is_string( $param ) && 1 === preg_match( '/^(G-[A-Z0-9]{6,12})?$/', trim( $param ) );
+				},
+				'sanitize_callback' => function ( $param ) {
+					// WP skips validate_callback for a JSON null but still sanitizes it; returning null keeps the stored ID.
+					return is_string( $param ) ? sanitize_text_field( trim( $param ) ) : $param;
 				},
 			],
 			'swarmify_toggle_lazyload'            => [

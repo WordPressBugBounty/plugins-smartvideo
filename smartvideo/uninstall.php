@@ -53,6 +53,7 @@ delete_option( 'swarmify_watermark_opacity' );
 delete_option( 'swarmify_watermark_position' );
 delete_option( 'swarmify_toggle_ga' );
 delete_option( 'swarmify_ga_interval' );
+delete_option( 'swarmify_ga_measurement_id' );
 delete_option( 'swarmify_toggle_lazyload' );
 delete_transient( 'smartvideo_account_tier' );
 delete_metadata( 'user', 0, 'smartvideo_player_notice_dismissed', '', true );
@@ -128,6 +129,7 @@ if ( is_multisite() ) {
 		delete_option( 'swarmify_watermark_position' );
 		delete_option( 'swarmify_toggle_ga' );
 		delete_option( 'swarmify_ga_interval' );
+		delete_option( 'swarmify_ga_measurement_id' );
 		delete_option( 'swarmify_toggle_lazyload' );
 		delete_transient( 'smartvideo_account_tier' );
 

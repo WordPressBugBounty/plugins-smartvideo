@@ -2,7 +2,7 @@
 # This file is distributed under the AGPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SmartVideo 2.4.8\n"
+"Project-Id-Version: SmartVideo 2.4.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/swarmify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,7 +29,7 @@ msgstr ""
 #: src/gutenberg-block/index.js:150
 #: src/gutenberg-block/index.js:167
 #: src/gutenberg-sidebar.js:25
-#: src/index.js:2467
+#: src/index.js:2566
 msgid "SmartVideo"
 msgstr ""
 
@@ -178,8 +178,8 @@ msgstr ""
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:85
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:89
 #: src/gutenberg-block/edit.js:418
-#: src/index.js:1708
-#: src/index.js:1720
+#: src/index.js:1773
+#: src/index.js:1785
 msgid "Autoplay"
 msgstr ""
 
@@ -241,8 +241,8 @@ msgstr ""
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:96
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:100
 #: src/gutenberg-block/edit.js:428
-#: src/index.js:1736
-#: src/index.js:1748
+#: src/index.js:1801
+#: src/index.js:1813
 msgid "Muted"
 msgstr ""
 
@@ -262,8 +262,8 @@ msgstr ""
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:107
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:111
 #: src/gutenberg-block/edit.js:438
-#: src/index.js:1764
-#: src/index.js:1776
+#: src/index.js:1829
+#: src/index.js:1841
 msgid "Loop"
 msgstr ""
 
@@ -283,8 +283,8 @@ msgstr ""
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:121
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:125
 #: src/gutenberg-block/edit.js:453
-#: src/index.js:1792
-#: src/index.js:1804
+#: src/index.js:1857
+#: src/index.js:1869
 msgid "Controls"
 msgstr ""
 
@@ -304,8 +304,8 @@ msgstr ""
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:132
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:136
 #: src/gutenberg-block/edit.js:463
-#: src/index.js:1820
-#: src/index.js:1832
+#: src/index.js:1885
+#: src/index.js:1897
 msgid "Play inline"
 msgstr ""
 
@@ -325,8 +325,8 @@ msgstr ""
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:143
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:147
 #: src/gutenberg-block/edit.js:473
-#: src/index.js:1848
-#: src/index.js:1860
+#: src/index.js:1913
+#: src/index.js:1925
 msgid "Responsive"
 msgstr ""
 
@@ -506,7 +506,7 @@ msgstr ""
 
 #: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:299
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:17
-#: src/index.js:2051
+#: src/index.js:2116
 msgid "Advanced"
 msgstr ""
 
@@ -605,7 +605,7 @@ msgstr ""
 
 #: includes/Smartvideo/Admin.php:236
 #: includes/Smartvideo/DashboardWidget.php:67
-#: src/index.js:2724
+#: src/index.js:2823
 msgid "Settings"
 msgstr ""
 
@@ -680,7 +680,7 @@ msgstr ""
 
 #: includes/Smartvideo/AspectRatio.php:73
 #: src/gutenberg-block/edit.js:398
-#: src/index.js:664
+#: src/index.js:666
 msgid "Custom"
 msgstr ""
 
@@ -701,7 +701,7 @@ msgid "Connected"
 msgstr ""
 
 #: includes/Smartvideo/DashboardWidget.php:49
-#: src/index.js:742
+#: src/index.js:807
 msgid "Missing"
 msgstr ""
 
@@ -716,7 +716,7 @@ msgstr ""
 
 #: includes/Smartvideo/DashboardWidget.php:55
 #: includes/Smartvideo/DashboardWidget.php:61
-#: src/index.js:2100
+#: src/index.js:2165
 msgid "Off"
 msgstr ""
 
@@ -750,7 +750,7 @@ msgid "Select poster image"
 msgstr ""
 
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:156
-#: src/index.js:201
+#: src/index.js:203
 msgid "Cancel"
 msgstr ""
 
@@ -894,91 +894,91 @@ msgstr ""
 msgid "Video on %s"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:403
+#: includes/Smartvideo/Settings.php:413
 msgid "Async JavaScript -- may re-order script loading"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:404
+#: includes/Smartvideo/Settings.php:414
 msgid "Autoptimize -- may combine or defer SmartVideo scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:405
+#: includes/Smartvideo/Settings.php:415
 msgid "Cloudways Breeze -- may defer or combine scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:406
+#: includes/Smartvideo/Settings.php:416
 msgid "Cloudflare -- may rewrite CDN URLs or enable Rocket Loader script deferral"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:407
+#: includes/Smartvideo/Settings.php:417
 msgid "FlyingPress -- may delay script execution until user interaction"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:408
+#: includes/Smartvideo/Settings.php:418
 msgid "Hummingbird -- may defer or combine scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:409
+#: includes/Smartvideo/Settings.php:419
 msgid "Jetpack Boost -- may defer non-critical scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:410
+#: includes/Smartvideo/Settings.php:420
 msgid "LiteSpeed Cache -- may defer or combine scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:411
+#: includes/Smartvideo/Settings.php:421
 msgid "NitroPack -- may defer scripts and rewrite resource URLs"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:412
+#: includes/Smartvideo/Settings.php:422
 msgid "Perfmatters -- may defer or delay scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:413
+#: includes/Smartvideo/Settings.php:423
 msgid "Phast -- may bundle scripts and defer execution"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:414
+#: includes/Smartvideo/Settings.php:424
 msgid "Powered Cache -- may defer or combine scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:415
+#: includes/Smartvideo/Settings.php:425
 msgid "SiteGround Optimizer -- may combine JS files"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:416
+#: includes/Smartvideo/Settings.php:426
 msgid "SiteGround Speed Optimizer -- may defer or combine scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:417
+#: includes/Smartvideo/Settings.php:427
 msgid "Swift Performance -- may merge or defer scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:418
+#: includes/Smartvideo/Settings.php:428
 msgid "W3 Total Cache -- may minify or combine SmartVideo scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:419
+#: includes/Smartvideo/Settings.php:429
 msgid "WP Fastest Cache -- may combine JS files or defer loading"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:420
+#: includes/Smartvideo/Settings.php:430
 msgid "WP-Optimize -- may defer or minify scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:421
+#: includes/Smartvideo/Settings.php:431
 msgid "WP Rocket -- may defer or delay SmartVideo scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:422
+#: includes/Smartvideo/Settings.php:432
 msgid "WP Super Cache -- may serve cached pages with stale script references"
 msgstr ""
 
-#: includes/Smartvideo/Swarmify.php:1431
+#: includes/Smartvideo/Swarmify.php:1435
 msgid "SmartVideo keeps playing your videos on the classic player, so nothing changes on your site today. A faster new player is ready whenever you are — set \"Player version\" to Stable in SmartVideo settings to switch over."
 msgstr ""
 
-#: includes/Smartvideo/Swarmify.php:1432
+#: includes/Smartvideo/Swarmify.php:1436
 msgid "SmartVideo now plays your videos on the new player — the one you were testing as the beta player, no longer a beta. If you need the old behavior back, set \"Player version\" to Legacy in SmartVideo settings."
 msgstr ""
 
@@ -1165,12 +1165,12 @@ msgid "Top"
 msgstr ""
 
 #: src/gutenberg-block/CtaPanel.js:148
-#: src/index.js:1507
+#: src/index.js:1572
 msgid "Top left"
 msgstr ""
 
 #: src/gutenberg-block/CtaPanel.js:152
-#: src/index.js:1514
+#: src/index.js:1579
 msgid "Top right"
 msgstr ""
 
@@ -1179,12 +1179,12 @@ msgid "Bottom"
 msgstr ""
 
 #: src/gutenberg-block/CtaPanel.js:160
-#: src/index.js:1521
+#: src/index.js:1586
 msgid "Bottom left"
 msgstr ""
 
 #: src/gutenberg-block/CtaPanel.js:164
-#: src/index.js:1528
+#: src/index.js:1593
 msgid "Bottom right"
 msgstr ""
 
@@ -1201,13 +1201,13 @@ msgid "3 seconds"
 msgstr ""
 
 #: src/gutenberg-block/CtaPanel.js:184
-#: src/index.js:1961
+#: src/index.js:2026
 msgid "5 seconds"
 msgstr ""
 
 #: src/gutenberg-block/CtaPanel.js:188
 #: src/gutenberg-block/CtaPanel.js:204
-#: src/index.js:1968
+#: src/index.js:2033
 msgid "10 seconds"
 msgstr ""
 
@@ -1220,7 +1220,7 @@ msgid "Until end"
 msgstr ""
 
 #: src/gutenberg-block/CtaPanel.js:208
-#: src/index.js:1975
+#: src/index.js:2040
 msgid "15 seconds"
 msgstr ""
 
@@ -1310,578 +1310,597 @@ msgstr ""
 msgid "Add an image"
 msgstr ""
 
-#: src/index.js:179
+#: src/index.js:181
 msgid "Reset to defaults"
 msgstr ""
 
 #. translators: %s is the settings section name (e.g. "player appearance")
-#: src/index.js:185
+#: src/index.js:187
 #, js-format
 msgid "This will revert <strong>%s</strong> to factory settings. Your other sections won't be affected."
 msgstr ""
 
-#: src/index.js:209
+#: src/index.js:211
 msgid "Reset section"
 msgstr ""
 
-#: src/index.js:238
+#: src/index.js:240
 msgid "Reset to default"
 msgstr ""
 
-#: src/index.js:246
+#: src/index.js:248
 msgid "Invalid CDN key format"
 msgstr ""
 
-#: src/index.js:281
+#: src/index.js:283
 msgid "Welcome to SmartVideo"
 msgstr ""
 
-#: src/index.js:283
+#: src/index.js:285
 msgid "Replace slow YouTube and Vimeo embeds with a clean, fast player that you control — no ads, no branding, no traffic leaks."
 msgstr ""
 
-#: src/index.js:297
-#: src/index.js:2413
+#: src/index.js:299
+#: src/index.js:2512
 msgid "Start your free trial"
 msgstr ""
 
-#: src/index.js:308
+#: src/index.js:310
 msgid "Getting started"
 msgstr ""
 
-#: src/index.js:311
+#: src/index.js:313
 msgid "Enter your CDN key"
 msgstr ""
 
-#: src/index.js:314
-#: src/index.js:441
-#: src/index.js:2479
+#: src/index.js:316
+#: src/index.js:443
+#: src/index.js:2578
 msgid "Enable SmartVideo"
 msgstr ""
 
-#: src/index.js:318
+#: src/index.js:320
 msgid "Visit the <b>Settings</b> tab to customize your player"
 msgstr ""
 
-#: src/index.js:335
+#: src/index.js:337
 msgid "Connect Your Account"
 msgstr ""
 
-#: src/index.js:340
+#: src/index.js:342
 msgid "1. Visit <a>dash.swarmify.com</a>"
 msgstr ""
 
-#: src/index.js:357
+#: src/index.js:359
 msgid "2. Copy your Swarm CDN Key to your clipboard like so:"
 msgstr ""
 
-#: src/index.js:370
+#: src/index.js:372
 msgid "Copy your CDN key from the dashboard"
 msgstr ""
 
-#: src/index.js:384
+#: src/index.js:386
 msgid "3. Paste your <b>Swarm CDN Key</b> into the field below:"
 msgstr ""
 
-#: src/index.js:404
-#: src/index.js:739
+#: src/index.js:406
+#: src/index.js:804
 msgid "Swarm CDN Key"
 msgstr ""
 
-#: src/index.js:420
+#: src/index.js:422
 msgid "4. Click the button below to enable SmartVideo:"
 msgstr ""
 
-#: src/index.js:453
+#: src/index.js:455
 msgid "How It Works"
 msgstr ""
 
-#: src/index.js:458
+#: src/index.js:460
 msgid "Once enabled, SmartVideo scans your pages for YouTube and Vimeo embeds and converts them automatically — no extra work needed. You can also add videos directly using the <b>SmartVideo block</b> in your page editor."
 msgstr ""
 
 #. translators: <b1> wraps "1–2× the video length", <i> wraps "Video Acceleration" indicator name, <b2> wraps the "On" status
-#: src/index.js:468
+#: src/index.js:470
 msgid "Processing takes roughly <b1>1–2× the video length</b1> (a 10-minute video takes 10–20 minutes). You'll know it's ready when the <i>Video Acceleration</i> indicator on the player says <b2>On</b2>."
 msgstr ""
 
-#: src/index.js:486
+#: src/index.js:488
 msgid "FAQs"
 msgstr ""
 
-#: src/index.js:497
+#: src/index.js:499
 msgid "SmartVideo tags"
 msgstr ""
 
-#: src/index.js:658
+#: src/index.js:660
 msgid "Secondary color"
 msgstr ""
 
-#: src/index.js:663
+#: src/index.js:665
 msgid "Auto"
 msgstr ""
 
-#: src/index.js:733
+#: src/index.js:718
+#: src/index.js:2380
+msgid "Measurement ID"
+msgstr ""
+
+#: src/index.js:723
+msgid "Not saved: a GA4 measurement ID is G- followed by 6 to 12 uppercase letters or digits."
+msgstr ""
+
+#. translators: %s: the GA4 measurement ID that stays saved, e.g. G-ABC123
+#: src/index.js:730
+#, js-format
+msgid "Video events still use %s."
+msgstr ""
+
+#: src/index.js:798
 msgid "Plugin"
 msgstr ""
 
-#: src/index.js:735
+#: src/index.js:800
 msgid "Enabled"
 msgstr ""
 
-#: src/index.js:736
+#: src/index.js:801
 msgid "Disabled"
 msgstr ""
 
-#: src/index.js:741
+#: src/index.js:806
 msgid "Valid"
 msgstr ""
 
-#: src/index.js:745
+#: src/index.js:810
 msgid "Swarm CDN"
 msgstr ""
 
-#: src/index.js:747
+#: src/index.js:812
 msgid "Reachable"
 msgstr ""
 
-#: src/index.js:748
+#: src/index.js:813
 msgid "Unreachable"
 msgstr ""
 
-#: src/index.js:751
+#: src/index.js:816
 msgid "Script"
 msgstr ""
 
-#: src/index.js:753
+#: src/index.js:818
 msgid "Ready"
 msgstr ""
 
-#: src/index.js:754
+#: src/index.js:819
 msgid "Not loaded"
 msgstr ""
 
-#: src/index.js:760
+#: src/index.js:825
 msgid "Plugin is disabled"
 msgstr ""
 
-#: src/index.js:763
+#: src/index.js:828
 msgid "CDN key missing or invalid"
 msgstr ""
 
-#: src/index.js:766
+#: src/index.js:831
 msgid "Cannot reach assets.swarmcdn.com"
 msgstr ""
 
-#: src/index.js:770
+#: src/index.js:835
 msgid "Player script will not load — enable plugin and set CDN key"
 msgstr ""
 
-#: src/index.js:784
+#: src/index.js:849
 msgid "Could not load diagnostics"
 msgstr ""
 
-#: src/index.js:825
+#: src/index.js:890
 msgid "Checking…"
 msgstr ""
 
 #. translators: %d is the number of issues found.
-#: src/index.js:829
+#: src/index.js:894
 #, js-format
 msgid "%d issue found"
 msgid_plural "%d issues found"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/index.js:833
+#: src/index.js:898
 msgid "All systems healthy"
 msgstr ""
 
-#: src/index.js:914
-#: src/index.js:1158
+#: src/index.js:979
+#: src/index.js:1223
 msgid "Auto-conversions"
 msgstr ""
 
-#: src/index.js:922
+#: src/index.js:987
 msgid "player appearance"
 msgstr ""
 
-#: src/index.js:935
+#: src/index.js:1000
 msgid "video defaults"
 msgstr ""
 
-#: src/index.js:946
+#: src/index.js:1011
 msgid "keyboard shortcuts"
 msgstr ""
 
-#: src/index.js:957
+#: src/index.js:1022
 msgid "advanced settings"
 msgstr ""
 
-#: src/index.js:1017
+#: src/index.js:1082
 msgid "You’re on the legacy player, so settings marked \"New player\" are inactive. Switch the Player version below to Stable to use them."
 msgstr ""
 
-#: src/index.js:1036
+#: src/index.js:1101
 msgid "Upload & manage your videos"
 msgstr ""
 
-#: src/index.js:1044
+#: src/index.js:1109
 msgid "Open Dashboard"
 msgstr ""
 
-#: src/index.js:1053
+#: src/index.js:1118
 msgid "Click <strong>Video Library</strong> in your dashboard to upload videos, grab embed URLs, and manage your hosted content."
 msgstr ""
 
-#: src/index.js:1067
+#: src/index.js:1132
 msgid "Player"
 msgstr ""
 
-#: src/index.js:1073
+#: src/index.js:1138
 msgid "Version"
 msgstr ""
 
 #. translators: <s1>Legacy</s1>, <s2>Stable</s2>, <s3>Beta</s3> are the three player versions.
-#: src/index.js:1078
+#: src/index.js:1143
 msgid "<s1>Legacy</s1> keeps the pre-2.4 classic player and ignores the new-player settings below. <s2>Stable</s2> is the new player. <s3>Beta</s3> runs the new player's pre-release channel. A later release will make Stable the default for everyone."
 msgstr ""
 
-#: src/index.js:1096
+#: src/index.js:1161
 msgid "Legacy"
 msgstr ""
 
-#: src/index.js:1101
+#: src/index.js:1166
 msgid "Stable"
 msgstr ""
 
-#: src/index.js:1106
-#: src/index.js:2075
+#: src/index.js:1171
+#: src/index.js:2140
 msgid "Beta"
 msgstr ""
 
-#: src/index.js:1162
-#: src/index.js:1281
-#: src/index.js:1688
-#: src/index.js:1884
-#: src/index.js:2055
+#: src/index.js:1227
+#: src/index.js:1346
+#: src/index.js:1753
+#: src/index.js:1949
+#: src/index.js:2120
 msgid "Reset to factory defaults"
 msgstr ""
 
-#: src/index.js:1163
+#: src/index.js:1228
 msgid "Reset video conversion settings"
 msgstr ""
 
-#: src/index.js:1176
+#: src/index.js:1241
 msgid "Replace YouTube & Vimeo embeds"
 msgstr ""
 
-#: src/index.js:1182
+#: src/index.js:1247
 msgid "Replace YouTube and Vimeo embeds with the SmartVideo player — no code changes needed. Vimeo embeds now follow this toggle too."
 msgstr ""
 
-#: src/index.js:1191
+#: src/index.js:1256
 msgid "Replace YouTube and Vimeo embeds"
 msgstr ""
 
-#: src/index.js:1210
-#: src/index.js:1222
+#: src/index.js:1275
+#: src/index.js:1287
 msgid "Import captions"
 msgstr ""
 
-#: src/index.js:1213
+#: src/index.js:1278
 msgid "Carry over closed captions and subtitles from YouTube and Vimeo."
 msgstr ""
 
-#: src/index.js:1238
+#: src/index.js:1303
 msgid "Background & HTML5 videos"
 msgstr ""
 
-#: src/index.js:1245
+#: src/index.js:1310
 msgid "Speed up background and inline HTML5 videos. These keep their original layout — not placed in the player. May conflict with some page builders."
 msgstr ""
 
-#: src/index.js:1254
+#: src/index.js:1319
 msgid "Background and HTML5 videos"
 msgstr ""
 
-#: src/index.js:1277
+#: src/index.js:1342
 msgid "Player appearance"
 msgstr ""
 
-#: src/index.js:1282
+#: src/index.js:1347
 msgid "Reset player appearance settings"
 msgstr ""
 
-#: src/index.js:1299
+#: src/index.js:1364
 msgid "Play button shape"
 msgstr ""
 
-#: src/index.js:1305
+#: src/index.js:1370
 msgid "Hexagon"
 msgstr ""
 
-#: src/index.js:1309
+#: src/index.js:1374
 msgid "Circle"
 msgstr ""
 
-#: src/index.js:1313
+#: src/index.js:1378
 msgid "Rectangle"
 msgstr ""
 
-#: src/index.js:1358
-#: src/index.js:1372
+#: src/index.js:1423
+#: src/index.js:1437
 msgid "Play button corner radius"
 msgstr ""
 
-#: src/index.js:1415
+#: src/index.js:1480
 msgid "Watermark"
 msgstr ""
 
-#: src/index.js:1439
-#: src/index.js:1447
+#: src/index.js:1504
+#: src/index.js:1512
 msgid "Watermark opacity"
 msgstr ""
 
-#: src/index.js:1484
-#: src/index.js:1492
+#: src/index.js:1549
+#: src/index.js:1557
 msgid "Watermark position"
 msgstr ""
 
-#: src/index.js:1542
+#: src/index.js:1607
 msgid "Defaults to bottom-right for continuity with existing installs. Swarmify's dashboard configurator defaults to top-right."
 msgstr ""
 
-#: src/index.js:1564
+#: src/index.js:1629
 msgid "Primary color"
 msgstr ""
 
-#: src/index.js:1600
-#: src/index.js:1607
+#: src/index.js:1665
+#: src/index.js:1672
 msgid "Glass tint"
 msgstr ""
 
-#: src/index.js:1638
-#: src/index.js:1645
+#: src/index.js:1703
+#: src/index.js:1710
 msgid "Corner radius"
 msgstr ""
 
-#: src/index.js:1684
+#: src/index.js:1749
 msgid "Video defaults"
 msgstr ""
 
-#: src/index.js:1689
+#: src/index.js:1754
 msgid "Reset video defaults settings"
 msgstr ""
 
-#: src/index.js:1699
+#: src/index.js:1764
 msgid "Default settings for new video blocks. Existing videos keep their saved values."
 msgstr ""
 
-#: src/index.js:1711
+#: src/index.js:1776
 msgid "Start playing automatically when the page loads. Most browsers require muted for autoplay to work."
 msgstr ""
 
-#: src/index.js:1739
+#: src/index.js:1804
 msgid "Start with sound off. Required by most browsers for autoplay."
 msgstr ""
 
-#: src/index.js:1767
+#: src/index.js:1832
 msgid "Restart the video from the beginning when it ends."
 msgstr ""
 
-#: src/index.js:1795
+#: src/index.js:1860
 msgid "Show play/pause, progress bar, and volume controls."
 msgstr ""
 
-#: src/index.js:1823
+#: src/index.js:1888
 msgid "Prevent iOS Safari from forcing fullscreen when playing."
 msgstr ""
 
-#: src/index.js:1851
+#: src/index.js:1916
 msgid "Fill the container width and maintain aspect ratio."
 msgstr ""
 
-#: src/index.js:1880
-#: src/index.js:1898
-#: src/index.js:1914
+#: src/index.js:1945
+#: src/index.js:1963
+#: src/index.js:1979
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: src/index.js:1885
+#: src/index.js:1950
 msgid "Reset keyboard shortcut settings"
 msgstr ""
 
-#: src/index.js:1904
+#: src/index.js:1969
 msgid "Let viewers control the player with the keyboard — space to play, arrows to seek, and more."
 msgstr ""
 
-#: src/index.js:1932
-#: src/index.js:1949
+#: src/index.js:1997
+#: src/index.js:2014
 msgid "Arrow-key seek step"
 msgstr ""
 
-#: src/index.js:1938
+#: src/index.js:2003
 msgid "How many seconds the left/right arrow keys jump."
 msgstr ""
 
-#: src/index.js:1995
+#: src/index.js:2060
 msgid "Mute / unmute (M)"
 msgstr ""
 
-#: src/index.js:1999
+#: src/index.js:2064
 msgid "Fullscreen (F)"
 msgstr ""
 
-#: src/index.js:2003
+#: src/index.js:2068
 msgid "Seek to 0–90% with number keys"
 msgstr ""
 
-#: src/index.js:2010
+#: src/index.js:2075
 msgid "Toggle captions (C)"
 msgstr ""
 
-#: src/index.js:2056
+#: src/index.js:2121
 msgid "Reset advanced settings"
 msgstr ""
 
-#: src/index.js:2069
+#: src/index.js:2134
 msgid "Conditional script loading"
 msgstr ""
 
 #. translators: <s1>Off</s1>, <s2>Standard</s2>, <s3>Strict</s3> are the three mode names. <code> wraps a WordPress filter name.
-#: src/index.js:2081
+#: src/index.js:2146
 msgid "Controls when the player script loads. <s1>Off</s1> loads the player on every page. <s2>Standard</s2> skips pages with no video content (YouTube, Vimeo, video elements, iframes, or SmartVideo embeds). <s3>Strict</s3> loads only when SmartVideo will actively enhance detected content. If a video isn't detected (e.g., added by your theme), use the <code>smartvideo_force_load_script</code> filter."
 msgstr ""
 
-#: src/index.js:2105
+#: src/index.js:2170
 msgid "Standard"
 msgstr ""
 
-#: src/index.js:2110
+#: src/index.js:2175
 msgid "Strict"
 msgstr ""
 
-#: src/index.js:2139
-#: src/index.js:2155
+#: src/index.js:2204
+#: src/index.js:2220
 msgid "Lazy-load player"
 msgstr ""
 
-#: src/index.js:2145
+#: src/index.js:2210
 msgid "Defer loading each player until it scrolls into view. Helps pages with many videos load faster."
 msgstr ""
 
-#: src/index.js:2177
-#: src/index.js:2189
+#: src/index.js:2242
+#: src/index.js:2254
 msgid "iFrame player"
 msgstr ""
 
-#: src/index.js:2180
+#: src/index.js:2245
 msgid "Wraps replaced YouTube and Vimeo embeds in an iFrame, so your theme's CSS can't reach the player. Turn off if videos come out the wrong size or in the wrong place."
 msgstr ""
 
-#: src/index.js:2205
+#: src/index.js:2270
 msgid "Video schema markup"
 msgstr ""
 
-#: src/index.js:2208
+#: src/index.js:2273
 msgid "Add VideoObject structured data (JSON-LD) to pages with videos. Helps Google show rich video results in search."
 msgstr ""
 
-#: src/index.js:2217
+#: src/index.js:2282
 msgid "Schema markup"
 msgstr ""
 
-#: src/index.js:2233
-#: src/index.js:2249
+#: src/index.js:2298
+#: src/index.js:2314
 msgid "Google Analytics events"
 msgstr ""
 
-#: src/index.js:2239
+#: src/index.js:2304
 msgid "Send video play, pause, and progress events to Google Analytics."
 msgstr ""
 
-#: src/index.js:2268
-#: src/index.js:2291
+#: src/index.js:2333
+#: src/index.js:2356
 msgid "Progress event interval"
 msgstr ""
 
-#: src/index.js:2277
+#: src/index.js:2342
 msgid "Fire a progress event every N percent of playback."
 msgstr ""
 
-#: src/index.js:2314
+#: src/index.js:2386
+msgid "Your GA4 measurement ID (G-XXXXXXXXXX). Required when Google Analytics is loaded through Google Tag Manager; optional otherwise."
+msgstr ""
+
+#: src/index.js:2413
 msgid "VAST ads"
 msgstr ""
 
-#: src/index.js:2317
+#: src/index.js:2416
 #: src/setting-gate.js:24
 #: src/setting-gate.js:41
 msgid "Pro"
 msgstr ""
 
-#: src/index.js:2321
+#: src/index.js:2420
 msgid "Paste your VAST tag URL from your ad platform."
 msgstr ""
 
-#: src/index.js:2340
+#: src/index.js:2439
 msgid "VAST tag URL"
 msgstr ""
 
-#: src/index.js:2347
-#: src/index.js:2359
+#: src/index.js:2446
+#: src/index.js:2458
 msgid "Upload acceleration"
 msgstr ""
 
-#: src/index.js:2350
+#: src/index.js:2449
 msgid "Speeds up video uploads. Turn off if uploads stall or fail."
 msgstr ""
 
-#: src/index.js:2392
+#: src/index.js:2491
 msgid "Don't have a SmartVideo account yet?"
 msgstr ""
 
-#: src/index.js:2399
+#: src/index.js:2498
 msgid "Start a 14-day free trial to get up and running. Once you've signed up, come back here and click the <b>Setup</b> tab to connect your account."
 msgstr ""
 
 #. translators: %s is the plugin version number
-#: src/index.js:2423
+#: src/index.js:2522
 #, js-format
 msgid "SmartVideo Version %s — powered by <a>Swarmify</a>"
 msgstr ""
 
-#: src/index.js:2478
+#: src/index.js:2577
 msgid "Disable SmartVideo"
 msgstr ""
 
-#: src/index.js:2483
+#: src/index.js:2582
 msgid "Enter your CDN key first"
 msgstr ""
 
 #. translators: Power toggle label
-#: src/index.js:2491
+#: src/index.js:2590
 msgid "ON"
 msgstr ""
 
 #. translators: Power toggle label
-#: src/index.js:2495
+#: src/index.js:2594
 msgid "OFF"
 msgstr ""
 
-#: src/index.js:2545
+#: src/index.js:2644
 msgid "Error saving settings. Try reloading the admin page."
 msgstr ""
 
-#: src/index.js:2567
+#: src/index.js:2666
 msgid "Could not save settings. Try reloading the page."
 msgstr ""
 
-#: src/index.js:2695
+#: src/index.js:2794
 msgid "Settings saved."
 msgstr ""
 
-#: src/index.js:2718
+#: src/index.js:2817
 msgid "Setup"
 msgstr ""
 

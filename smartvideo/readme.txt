@@ -3,7 +3,7 @@ Contributors: kinggmobb, jdadmin, chris10sen
 Tags: video player, video hosting, youtube, video embed, vimeo
 Requires at least: 6.6
 Tested up to: 7.1
-Stable tag: 2.4.8
+Stable tag: 2.4.9
 Requires PHP: 7.3
 License: AGPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/agpl-3.0.html
@@ -159,6 +159,9 @@ You may use SmartVideo to deliver any content that is legally permissible under 
 6. Frontend player — Embed video without ads: clean, ad-free player as your visitors see it
 
 == Changelog ==
+
+= 2.4.9 =
+* Google Analytics events now reach sites that load GA4 through Google Tag Manager. A new Measurement ID field sits under the Google Analytics events toggle in Settings. Enter your GA4 ID (G-XXXXXXXXXX) and every video event names it, which is what GA4 needs when Google Tag Manager owns the `gtag` on your pages. Leave it blank and nothing changes.
 
 = 2.4.8 =
 * Fixed media uploads from the Elementor editor and the Customizer failing with "Missing or invalid upload ID." when Upload Acceleration is on.

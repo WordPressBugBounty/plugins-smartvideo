@@ -1127,7 +1127,11 @@ class Swarmify {
 					$gaObject                         = new \stdClass();
 					$ga_interval                      = $this->settings->get( 'swarmify_ga_interval' );
 					$gaObject->percentsPlayedInterval = ( '' !== $ga_interval ) ? (int) $ga_interval : 10;
-					$swarmoptions['ga']               = $gaObject;
+					$measurement_id                   = $this->settings->get( 'swarmify_ga_measurement_id' );
+					if ( '' !== $measurement_id ) {
+						$gaObject->measurementId = $measurement_id;
+					}
+					$swarmoptions['ga'] = $gaObject;
 				}
 
 				$toggle_lazyload = $this->settings->get( 'swarmify_toggle_lazyload' );
