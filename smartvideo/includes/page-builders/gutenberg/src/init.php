@@ -35,7 +35,6 @@ function smartvideo_register_gutenberg_block() {
 		true
 	);
 
-	// Register block frontend + backend styles.
 	wp_register_style(
 		'smartvideo-gutenberg-block-style',
 		plugins_url( '/build/style-gutenberg-block.css', SMARTVIDEO_PLUGIN_FILE ),
@@ -43,21 +42,27 @@ function smartvideo_register_gutenberg_block() {
 		SWARMIFY_PLUGIN_VERSION
 	);
 	wp_style_add_data( 'smartvideo-gutenberg-block-style', 'rtl', 'replace' );
+	wp_register_style(
+		'smartvideo-gutenberg-block-editor-style',
+		plugins_url( '/build/gutenberg-block.css', SMARTVIDEO_PLUGIN_FILE ),
+		array(),
+		SWARMIFY_PLUGIN_VERSION
+	);
+	wp_style_add_data( 'smartvideo-gutenberg-block-editor-style', 'rtl', 'replace' );
 
 	// Pass plugin status and global defaults to the block editor.
+	$block_status            = \Swarmify\Smartvideo\Settings::create();
+	$defaults                = $block_status->playback_defaults();
+	$defaults['playsInline'] = $defaults['playsinline'];
+	unset( $defaults['playsinline'] );
 	wp_localize_script(
 		'smartvideo-gutenberg-block',
 		'smartvideoBlockData',
 		array(
-			'isActive' => ( 'on' === get_option( 'swarmify_status' ) && '' !== get_option( 'swarmify_cdn_key', '' ) ),
-			'defaults' => array(
-				'autoplay'    => 'on' === get_option( 'swarmify_default_autoplay', 'off' ),
-				'muted'       => 'on' === get_option( 'swarmify_default_muted', 'off' ),
-				'loop'        => 'on' === get_option( 'swarmify_default_loop', 'off' ),
-				'controls'    => 'on' === get_option( 'swarmify_default_controls', 'on' ),
-				'playsInline' => 'on' === get_option( 'swarmify_default_playsinline', 'off' ),
-				'responsive'  => 'on' === get_option( 'swarmify_default_responsive', 'on' ),
-			),
+			'hasCdnKey'     => '' !== $block_status->get( 'swarmify_cdn_key' ),
+			'isOn'          => 'on' === $block_status->get( 'swarmify_status' ),
+			'schemaEnabled' => 'on' === $block_status->get( 'swarmify_toggle_schema' ),
+			'defaults'      => $defaults,
 		)
 	);
 
@@ -66,14 +71,17 @@ function smartvideo_register_gutenberg_block() {
 	add_action(
 		'enqueue_block_editor_assets',
 		function () {
-			$editor_settings = new \Swarmify\Smartvideo\Settings( 'smartvideo', SWARMIFY_PLUGIN_VERSION );
+			$editor_settings = \Swarmify\Smartvideo\Settings::create();
 			wp_localize_script(
 				'smartvideo-gutenberg-block',
 				'smartvideoEditorData',
 				array(
-					'accountTier'  => ( new \Swarmify\Smartvideo\AccountTier( $editor_settings ) )->get(),
-					'legacyPlayer' => 'on' === $editor_settings->get( 'swarmify_toggle_legacy_player' ),
-					'cdnKey'       => get_option( 'swarmify_cdn_key', '' ),
+					'accountTier'      => ( new \Swarmify\Smartvideo\AccountTier( $editor_settings ) )->get(),
+					'version'          => SWARMIFY_PLUGIN_VERSION,
+					'legacyPlayer'     => 'on' === $editor_settings->get( 'swarmify_toggle_legacy_player' ),
+					'cdnKey'           => $editor_settings->get( 'swarmify_cdn_key' ),
+					'settingsPageUrl'  => admin_url( 'admin.php?page=SmartVideo.php' ),
+					'canManageOptions' => current_user_can( 'manage_options' ),
 				)
 			);
 		}
@@ -82,14 +90,11 @@ function smartvideo_register_gutenberg_block() {
 	// Enable JS translation loading for the block editor script.
 	wp_set_script_translations( 'smartvideo-gutenberg-block', 'swarmify' );
 
-	// Register the block type. The `style` handle applies in both editor and
-	// frontend; we don't ship a separate editor stylesheet (build/style-* and
-	// build/gutenberg-block.css are byte-identical, so registering both costs
-	// an extra HTTP request for no visual difference).
 	register_block_type(
 		'smartvideo/block-smartvideo-guten',
 		array(
 			'style'         => 'smartvideo-gutenberg-block-style',
+			'editor_style'  => 'smartvideo-gutenberg-block-editor-style',
 			'editor_script' => 'smartvideo-gutenberg-block',
 		)
 	);
@@ -114,8 +119,11 @@ function smartvideo_register_gutenberg_block() {
 	// Enable JS translation loading for the sidebar script.
 	wp_set_script_translations( 'smartvideo-gutenberg-sidebar', 'swarmify' );
 
-	// Enqueue in the editor only.
+	// wp-editor must not load beside the widgets editors (core _doing_it_wrong + duplicate core/interface store).
 	add_action( 'enqueue_block_editor_assets', function () {
+		if ( wp_script_is( 'wp-edit-widgets' ) || wp_script_is( 'wp-customize-widgets' ) ) {
+			return;
+		}
 		wp_enqueue_script( 'smartvideo-gutenberg-sidebar' );
 	} );
 }
@@ -131,15 +139,15 @@ function smartvideo_register_block_patterns() {
 		array( 'label' => __( 'SmartVideo', 'swarmify' ) )
 	);
 
-	// Pattern 1: Hero Video — full-width, autoplay, muted, loop, no controls.
+	// Pattern 1: Hero Video — full-width, autoplay, muted, loop, controls enabled.
 	register_block_pattern(
 		'smartvideo/hero-video',
 		array(
 			'title'       => __( 'Hero Video', 'swarmify' ),
 			'description' => __( 'Full-width background-style video with autoplay, muted, and loop.', 'swarmify' ),
 			'categories'  => array( 'smartvideo' ),
-			'content'     => '<!-- wp:smartvideo/block-smartvideo-guten {"autoplay":true,"muted":true,"loop":true,"controls":false,"responsive":true,"align":"full"} -->
-<div class="wp-block-smartvideo-block-smartvideo-guten alignfull"><smartvideo src="https://swarmify.com/wp-content/uploads/SmartVideoIntroMain.mp4" width="1280" height="720" class="swarm-fluid" autoplay muted loop></smartvideo></div>
+			'content'     => '<!-- wp:smartvideo/block-smartvideo-guten {"autoplay":true,"muted":true,"loop":true,"controls":true,"aspectRatio":"custom","responsive":true,"align":"full"} -->
+<div class="wp-block-smartvideo-block-smartvideo-guten alignfull"><smartvideo src="https://swarmify.com/wp-content/uploads/SmartVideoIntroMain.mp4" width="1280" height="720" class="swarm-fluid" autoplay muted loop controls></smartvideo></div>
 <!-- /wp:smartvideo/block-smartvideo-guten -->',
 		)
 	);
@@ -153,7 +161,7 @@ function smartvideo_register_block_patterns() {
 			'categories'  => array( 'smartvideo' ),
 			'content'     => '<!-- wp:columns -->
 <div class="wp-block-columns"><!-- wp:column {"width":"60%"} -->
-<div class="wp-block-column" style="flex-basis:60%"><!-- wp:smartvideo/block-smartvideo-guten {"controls":true,"responsive":true} -->
+<div class="wp-block-column" style="flex-basis:60%"><!-- wp:smartvideo/block-smartvideo-guten {"controls":true,"aspectRatio":"custom","responsive":true} -->
 <div class="wp-block-smartvideo-block-smartvideo-guten"><smartvideo src="https://swarmify.com/wp-content/uploads/SmartVideoIntroMain.mp4" width="1280" height="720" class="swarm-fluid" controls></smartvideo></div>
 <!-- /wp:smartvideo/block-smartvideo-guten --></div>
 <!-- /wp:column -->
@@ -182,7 +190,7 @@ function smartvideo_register_block_patterns() {
 <h2 class="wp-block-heading has-text-align-center">' . esc_html__( 'Watch Our Video', 'swarmify' ) . '</h2>
 <!-- /wp:heading -->
 
-<!-- wp:smartvideo/block-smartvideo-guten {"controls":true,"responsive":true,"align":"wide"} -->
+<!-- wp:smartvideo/block-smartvideo-guten {"controls":true,"aspectRatio":"custom","responsive":true,"align":"wide"} -->
 <div class="wp-block-smartvideo-block-smartvideo-guten alignwide"><smartvideo src="https://swarmify.com/wp-content/uploads/SmartVideoIntroMain.mp4" width="1280" height="720" class="swarm-fluid" controls></smartvideo></div>
 <!-- /wp:smartvideo/block-smartvideo-guten -->
 

@@ -64,7 +64,12 @@
             "priority": 10,
             "render": true,
             "label": "Video URL",
-            "description": "Paste a YouTube, Vimeo, Swarmify, or direct video URL",
+            "description": "Paste a YouTube, Vimeo, Swarmify, or direct video URL. To use a file from your Media Library, clear this field.",
+            "features": {
+              "dynamicContent": {
+                "type": "url"
+              }
+            },
             "component": {
               "name": "divi/text",
               "type": "field",
@@ -95,14 +100,51 @@
             "render": true,
             "label": "Choose from Media Library",
             "description": "Upload a video from your media library.",
+            "features": {
+              "dynamicContent": {
+                "type": "url"
+              }
+            },
             "component": {
               "name": "divi/upload",
               "type": "field",
               "props": {
                 "dataType": "video",
-                "chooseText": "Choose a Video",
-                "uploadButtonText": "Upload a Video"
+                "chooseText": "Choose a video",
+                "uploadButtonText": "Upload a video"
               }
+            }
+          }
+        }
+      }
+    },
+    "videoTitle": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": ""
+          }
+        }
+      },
+      "settings": {
+        "innerContent": {
+          "groupType": "group-item",
+          "item": {
+            "groupSlug": "contentVideoSource",
+            "attrName": "videoTitle.innerContent",
+            "priority": 30,
+            "render": true,
+            "label": "Video title",
+            "description": "Used in this video's search-engine markup. Leave blank to use the page title.",
+            "features": {
+              "dynamicContent": {
+                "type": "text"
+              }
+            },
+            "component": {
+              "name": "divi/text",
+              "type": "field"
             }
           }
         }
@@ -167,6 +209,11 @@
             "render": true,
             "label": "Poster image",
             "description": "Upload a poster image from your media library. Used when poster source is 'Media library'.",
+            "features": {
+              "dynamicContent": {
+                "type": "image"
+              }
+            },
             "component": {
               "name": "divi/upload",
               "type": "field"
@@ -192,8 +239,13 @@
             "attrName": "posterUrl.innerContent",
             "priority": 30,
             "render": true,
-            "label": "Poster link",
+            "label": "Poster URL",
             "description": "Direct URL to a poster image. Used when poster source is 'Other'.",
+            "features": {
+              "dynamicContent": {
+                "type": "image"
+              }
+            },
             "component": {
               "name": "divi/text",
               "type": "field",
@@ -233,7 +285,7 @@
                     "label": "16:9 (Standard)"
                   },
                   "4:3": {
-                    "label": "4:3 (Legacy)"
+                    "label": "4:3 (Classic)"
                   },
                   "21:9": {
                     "label": "21:9 (Ultrawide)"
@@ -483,6 +535,344 @@
           }
         }
       }
+    },
+    "overlayEnabled": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": "off"
+          }
+        }
+      },
+      "settings": {
+        "innerContent": {
+          "groupType": "group-item",
+          "item": {
+            "groupSlug": "contentCta",
+            "attrName": "overlayEnabled.innerContent",
+            "priority": 10,
+            "render": true,
+            "label": "Enable call to action",
+            "description": "Show a text or link overlay on this video.",
+            "component": {
+              "name": "divi/toggle",
+              "type": "field"
+            }
+          }
+        }
+      }
+    },
+    "overlayText": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": ""
+          }
+        }
+      },
+      "settings": {
+        "innerContent": {
+          "groupType": "group-item",
+          "item": {
+            "groupSlug": "contentCta",
+            "attrName": "overlayText.innerContent",
+            "priority": 20,
+            "render": true,
+            "label": "Text",
+            "description": "Plain text only, 200 characters max.",
+            "component": {
+              "name": "divi/text",
+              "type": "field",
+              "props": {
+                "maxLength": 200
+              }
+            }
+          }
+        }
+      }
+    },
+    "overlayUrl": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": ""
+          }
+        }
+      },
+      "settings": {
+        "innerContent": {
+          "groupType": "group-item",
+          "item": {
+            "groupSlug": "contentCta",
+            "attrName": "overlayUrl.innerContent",
+            "priority": 30,
+            "render": true,
+            "label": "Link URL (optional)",
+            "description": "Opens in a new tab. Leave blank for text-only. Very long URLs are shortened when the video renders.",
+            "component": {
+              "name": "divi/text",
+              "type": "field",
+              "props": {
+                "placeholder": "https://example.com/sale"
+              }
+            }
+          }
+        }
+      }
+    },
+    "overlayColor": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": "#ffffff"
+          }
+        }
+      },
+      "settings": {
+        "innerContent": {
+          "groupType": "group-item",
+          "item": {
+            "groupSlug": "contentCta",
+            "attrName": "overlayColor.innerContent",
+            "priority": 40,
+            "render": true,
+            "label": "Text color",
+            "component": {
+              "name": "divi/color-picker",
+              "type": "field",
+              "props": {
+                "isAlpha": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "overlayAlign": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": "bottom"
+          }
+        }
+      },
+      "settings": {
+        "innerContent": {
+          "groupType": "group-item",
+          "item": {
+            "groupSlug": "contentCta",
+            "attrName": "overlayAlign.innerContent",
+            "priority": 50,
+            "render": true,
+            "label": "Position",
+            "component": {
+              "name": "divi/select",
+              "type": "field",
+              "props": {
+                "options": {
+                  "top": {
+                    "label": "Top"
+                  },
+                  "top-left": {
+                    "label": "Top left"
+                  },
+                  "top-right": {
+                    "label": "Top right"
+                  },
+                  "bottom": {
+                    "label": "Bottom"
+                  },
+                  "bottom-left": {
+                    "label": "Bottom left"
+                  },
+                  "bottom-right": {
+                    "label": "Bottom right"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "overlayStart": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": "3s"
+          }
+        }
+      },
+      "settings": {
+        "innerContent": {
+          "groupType": "group-item",
+          "item": {
+            "groupSlug": "contentCta",
+            "attrName": "overlayStart.innerContent",
+            "priority": 60,
+            "render": true,
+            "label": "Show from",
+            "component": {
+              "name": "divi/select",
+              "type": "field",
+              "props": {
+                "options": {
+                  "play": {
+                    "label": "On play"
+                  },
+                  "3s": {
+                    "label": "3 seconds"
+                  },
+                  "5s": {
+                    "label": "5 seconds"
+                  },
+                  "10s": {
+                    "label": "10 seconds"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "overlayEnd": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": "until_end"
+          }
+        }
+      },
+      "settings": {
+        "innerContent": {
+          "groupType": "group-item",
+          "item": {
+            "groupSlug": "contentCta",
+            "attrName": "overlayEnd.innerContent",
+            "priority": 70,
+            "render": true,
+            "label": "Hide after",
+            "description": "Ignored when it is at or before the show-from time.",
+            "component": {
+              "name": "divi/select",
+              "type": "field",
+              "props": {
+                "options": {
+                  "until_end": {
+                    "label": "Until end"
+                  },
+                  "10s": {
+                    "label": "10 seconds"
+                  },
+                  "15s": {
+                    "label": "15 seconds"
+                  },
+                  "20s": {
+                    "label": "20 seconds"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "overlayBg": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": "on"
+          }
+        }
+      },
+      "settings": {
+        "innerContent": {
+          "groupType": "group-item",
+          "item": {
+            "groupSlug": "contentCta",
+            "attrName": "overlayBg.innerContent",
+            "priority": 80,
+            "render": true,
+            "label": "Background",
+            "description": "Show a solid background behind the text.",
+            "component": {
+              "name": "divi/toggle",
+              "type": "field"
+            }
+          }
+        }
+      }
+    },
+    "overlayBgColor": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": "#000000"
+          }
+        }
+      },
+      "settings": {
+        "innerContent": {
+          "groupType": "group-item",
+          "item": {
+            "groupSlug": "contentCta",
+            "attrName": "overlayBgColor.innerContent",
+            "priority": 90,
+            "render": true,
+            "label": "Background color",
+            "component": {
+              "name": "divi/color-picker",
+              "type": "field",
+              "props": {
+                "isAlpha": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "overlayBgOpacity": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": "75"
+          }
+        }
+      },
+      "settings": {
+        "innerContent": {
+          "groupType": "group-item",
+          "item": {
+            "groupSlug": "contentCta",
+            "attrName": "overlayBgOpacity.innerContent",
+            "priority": 100,
+            "render": true,
+            "label": "Background opacity",
+            "component": {
+              "name": "divi/range",
+              "type": "field",
+              "props": {
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "allowedUnits": [],
+                "defaultUnit": ""
+              }
+            }
+          }
+        }
+      }
     }
   },
   "customCssFields": {},
@@ -536,6 +926,18 @@
           "name": "divi/composite",
           "props": {
             "groupLabel": "Playback options"
+          }
+        }
+      },
+      "contentCta": {
+        "panel": "content",
+        "priority": 50,
+        "groupName": "contentCta",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Call to action"
           }
         }
       }

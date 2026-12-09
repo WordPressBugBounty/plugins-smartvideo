@@ -7,7 +7,7 @@
 			<span class="sv-dialog-icon"><svg width="24" height="24" viewBox="0 0 47 47" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M23.04 0l21 11.52v23.04l-21 11.52-21-11.52V11.52L23.05 0z" fill="#FFD84D"/><path d="M15.52 13.43c0-2.01 1.32-2.88 2.93-1.93l17.05 9.92c1.62.94 1.62 2.46 0 3.4l-17.05 9.93c-1.61.94-2.93.07-2.93-1.93v-19.4z" fill="#333"/></svg></span>
 			<span class="sv-dialog-title" id="sv-dialog-title"><?php esc_html_e( 'Add SmartVideo', 'swarmify' ); ?></span>
 		</div>
-		<button type="button" class="sv-dialog-close" aria-label="<?php esc_attr_e( 'Close', 'swarmify' ); ?>">&times;</button>
+		<button type="button" class="sv-dialog-close" aria-label="<?php esc_attr_e( 'Close', 'swarmify' ); ?>"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
 	</div>
 
 	<!-- Tabs -->
@@ -48,7 +48,8 @@
 					<div class="sv-poster-preview" style="display:none;"></div>
 				</div>
 				<div class="sv-poster-other" style="display:none;">
-					<input class="sv-input swarmify_poster" type="text" placeholder="https://example.com/poster.jpg" />
+					<label class="sv-field-label" for="sv-poster-url"><?php esc_html_e( 'Poster URL', 'swarmify' ); ?></label>
+					<input class="sv-input swarmify_poster" id="sv-poster-url" type="text" placeholder="https://example.com/poster.jpg" />
 					<div class="sv-poster-preview" style="display:none;"></div>
 				</div>
 			</div>

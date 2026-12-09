@@ -14,23 +14,26 @@ class Activator {
 	/**
 	 * Seed the default options and run one-time migrations when the plugin activates.
 	 *
+	 * @param bool $deactivate_legacy Deactivate the legacy swarm-cdn plugin. A site created under a
+	 *                                network activation passes false: there it could only be
+	 *                                network-active, and deactivate_plugins() would turn it off network-wide.
+	 * @param bool $redirect          Queue the onboarding redirect for the current user; false when activating sites in bulk.
 	 * @return void
 	 */
-	public static function activate() {
+	public static function activate( $deactivate_legacy = true, $redirect = true ) {
 		// Sites deactivated across the update never reach the migration call in
 		// Swarmify's constructor, so run it here — before the seeding below
 		// creates the very options it keys off.
 		self::maybe_backfill_conditional_loading();
-
-		set_transient( 'smartvideo_activation_redirect_' . get_current_user_id(), true, 30 );
 
 		// Fresh install (no options yet): stamp the migration version NOW,
 		// before the defaults below exist. The upgrade migration first runs
 		// one request after activation, by which point swarmify_status is
 		// set — without this stamp it would mistake every fresh install for
 		// an upgrade and show the player-update notice.
-		if ( false === get_option( 'swarmify_status' ) ) {
+		if ( self::is_fresh_install() ) {
 			update_option( 'smartvideo_version', Swarmify::DB_VERSION );
+			add_option( 'swarmify_toggle_legacy_player', 'off' );
 
 			// Rounded corners are a fresh-install-only default: the seeding
 			// below no-ops on options that exist, but upgrades never created
@@ -38,6 +41,7 @@ class Activator {
 			// play-button radius is deliberately NOT seeded — unset follows
 			// the player's per-shape default (hexagon 16, rectangle 8).
 			add_option( 'swarmify_theme_cornerradius', '24' );
+			add_option( 'swarmify_toggle_youtube_cc', 'on' );
 		}
 
 		add_option( 'swarmify_status', 'on' );
@@ -72,12 +76,29 @@ class Activator {
 		// Presence marker so the conditional-loading backfill skips this fresh install.
 		add_option( 'swarmify_plugin_version', SWARMIFY_PLUGIN_VERSION );
 
-		if ( ! function_exists( 'is_plugin_active' ) ) {
+		if ( $deactivate_legacy && ! function_exists( 'is_plugin_active' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
-		if ( is_plugin_active( 'swarm-cdn/swarmcdn.php' ) ) {
+		if ( $deactivate_legacy && is_plugin_active( 'swarm-cdn/swarmcdn.php' ) ) {
 			deactivate_plugins( 'swarm-cdn/swarmcdn.php' );
 		}
+
+		if ( $redirect ) {
+			set_transient( 'smartvideo_activation_redirect_' . get_current_user_id(), true, 30 );
+		}
+	}
+
+	private static function is_fresh_install() {
+		$keys = array_merge(
+			Settings::create()->setting_list,
+			[ 'smartvideo_version', 'swarmify_plugin_version', 'smartvideo_show_player_notice', 'swarmify_default_preload', 'swarmify_ads_vastskip' ]
+		);
+		foreach ( $keys as $key ) {
+			if ( false !== get_option( $key ) ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**

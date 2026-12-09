@@ -1,0 +1,17 @@
+{
+  "elements": {
+    "smartvideo": {
+      "settings": {
+        "name": "SmartVideo",
+        "metaThumbnailUrl": "[publicPath]/smartvideo-thumbnail.png",
+        "metaPreviewUrl": "[publicPath]/smartvideo-preview.png",
+        "metaDescription": "SmartVideo video player"
+      }
+    }
+  },
+  "categories": {
+    "Videos": {
+      "elements": ["smartvideo"]
+    }
+  }
+}

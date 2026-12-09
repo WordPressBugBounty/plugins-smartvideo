@@ -38,11 +38,11 @@ class Kses {
 	const STAND_IN_PREFIX = 'https://swarmify.invalid/';
 
 	/**
-	 * Matches through the opening quote of a <smartvideo> src. content_save_pre
+	 * Matches through the opening quote (single or double) of a <smartvideo> src. content_save_pre
 	 * content is slashed, so the quote may arrive escaped; case-sensitive because
 	 * normalising an author's capitalisation would desync stored markup from save().
 	 */
-	const SRC_OPEN = '(<smartvideo\b[^>]*?\ssrc=\\\\?")';
+	const SRC_OPEN = '(<smartvideo\b[^<>]*?\ssrc=\\\\?["\'])';
 
 	public static function allow_smartvideo( $tags, $context ) {
 		if ( 'post' === $context ) {

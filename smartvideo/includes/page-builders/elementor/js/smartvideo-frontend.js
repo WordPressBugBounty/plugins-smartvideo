@@ -26,10 +26,12 @@
 			if (!el.parentNode) {
 				return;
 			}
-			const clone = el.cloneNode(true);
-			// Clear any player-generated inner content so the custom
-			// element reinitializes from scratch.
-			clone.innerHTML = '';
+			// Drop player-generated content so the element reinitializes from
+			// scratch, but keep the server-rendered caption tracks.
+			const clone = el.cloneNode(false);
+			el.querySelectorAll(':scope > track').forEach(function (track) {
+				clone.appendChild(track.cloneNode(true));
+			});
 			el.parentNode.replaceChild(clone, el);
 		}, 500);
 	};

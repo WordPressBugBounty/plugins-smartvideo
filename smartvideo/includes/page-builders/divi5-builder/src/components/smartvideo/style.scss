@@ -4,17 +4,17 @@
 // (unlike D4's block layout). Without this, the Swarmify player JS reads
 // a collapsed container width at init and calculates wrong dimensions.
 .smartvideo_divi_module {
-  width: 100%;
-  min-width: 0; // Prevent flex item overflow
+	width: 100%;
+	min-width: 0; // Prevent flex item overflow
 
-  // Style the <smartvideo> custom element before the player JS replaces it.
-  smartvideo {
-    display: block;
-    max-width: 100%;
-  }
+	// Style the <smartvideo> custom element before the player JS replaces it.
+	smartvideo {
+		display: block;
+		max-width: 100%;
+	}
 
-  smartvideo.swarm-fluid {
-    width: 100%;
-    height: auto;
-  }
+	smartvideo.swarm-fluid {
+		width: 100%;
+		height: auto;
+	}
 }

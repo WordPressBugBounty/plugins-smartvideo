@@ -8,10 +8,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use Elementor\Plugin;
 class ElementorSwarmify {
 
-	const VERSION                   = '1.0';
 	const MINIMUM_ELEMENTOR_VERSION = '3.5';
 	const MINIMUM_PHP_VERSION       = '7.4';
 
@@ -74,6 +72,7 @@ class ElementorSwarmify {
 		add_action( 'elementor/elements/categories_registered', array( $this, 'SmartVideo' ) );
 		add_action( 'elementor/editor/before_enqueue_scripts', array( $this, 'swarmify_elementor_assets' ) );
 		add_action( 'elementor/frontend/after_register_scripts', array( $this, 'register_frontend_scripts' ) );
+		add_action( 'elementor/frontend/before_render', array( \Swarmify\Smartvideo\Swarmify::class, 'signal_elementor_element' ) );
 	}
 
 	/**
@@ -138,6 +137,15 @@ class ElementorSwarmify {
 		include plugin_dir_path( __FILE__ ) . 'elementorsmartvideo.php';
 		$class_name = __NAMESPACE__ . '\ElementorSmartvideo';
 		$widgets_manager->register( new $class_name() );
+
+		if ( class_exists( '\Elementor\Modules\AtomicWidgets\Module' )
+			&& \Elementor\Modules\AtomicWidgets\Module::is_active()
+			&& class_exists( '\Elementor\Modules\AtomicWidgets\Elements\Base\Atomic_Widget_Base' )
+			&& class_exists( '\Elementor\Modules\AtomicWidgets\PropTypes\Video_Src_Prop_Type' )
+			&& class_exists( '\Elementor\Modules\AtomicWidgets\Controls\Types\Video_Control' ) ) {
+			require_once __DIR__ . '/atomic-smartvideo.php';
+			$widgets_manager->register( new \Swarmify\Smartvideo\Elementor\Atomic_SmartVideo() );
+		}
 	}
 	/**
 	 * Print an admin notice when Elementor is not installed/active.
@@ -145,14 +153,20 @@ class ElementorSwarmify {
 	 * @return void
 	 */
 	public function admin_notice_missing_main_plugin() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WordPress core sets this query var after plugin activation; not processing user form data.
 		if ( isset( $_GET['activate'] ) ) {
 			unset( $_GET['activate'] );
 		}
 
 		printf(
-			'<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
-			esc_html__( 'SmartVideo requires Elementor to be installed and activated.', 'swarmify' )
+			'<div class="notice notice-warning is-dismissible"><p>%s %s</p></div>',
+			esc_html__( 'The SmartVideo Elementor widget needs Elementor installed and active.', 'swarmify' ),
+			current_user_can( 'activate_plugins' )
+				? '<a href="' . esc_url( admin_url( 'plugins.php' ) ) . '">' . esc_html__( 'Go to Plugins', 'swarmify' ) . '</a>'
+				: ''
 		);
 	}
 
@@ -162,20 +176,24 @@ class ElementorSwarmify {
 	 * @return void
 	 */
 	public function admin_notice_minimum_elementor_version() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WordPress core sets this query var after plugin activation; not processing user form data.
 		if ( isset( $_GET['activate'] ) ) {
 			unset( $_GET['activate'] );
 		}
 
 		printf(
-			'<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
+			'<div class="notice notice-warning is-dismissible"><p>%s %s</p></div>',
 			sprintf(
-				/* translators: 1: Plugin name, 2: Dependency name, 3: Minimum version. */
-				esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'swarmify' ),
-				'SmartVideo',
-				'Elementor',
+				/* translators: %s: Minimum Elementor version */
+				esc_html__( 'The SmartVideo Elementor widget needs Elementor %s or newer. The rest of SmartVideo works as usual.', 'swarmify' ),
 				esc_html( self::MINIMUM_ELEMENTOR_VERSION )
-			)
+			),
+			current_user_can( 'update_plugins' )
+				? '<a href="' . esc_url( admin_url( 'plugins.php' ) ) . '">' . esc_html__( 'Update Elementor', 'swarmify' ) . '</a>'
+				: ''
 		);
 	}
 
@@ -185,6 +203,9 @@ class ElementorSwarmify {
 	 * @return void
 	 */
 	public function admin_notice_minimum_php_version() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WordPress core sets this query var after plugin activation; not processing user form data.
 		if ( isset( $_GET['activate'] ) ) {
 			unset( $_GET['activate'] );
@@ -193,10 +214,8 @@ class ElementorSwarmify {
 		printf(
 			'<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
 			sprintf(
-				/* translators: 1: Plugin name, 2: Dependency name, 3: Minimum version. */
-				esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'swarmify' ),
-				'SmartVideo',
-				'PHP',
+				/* translators: %s: Minimum PHP version */
+				esc_html__( 'The SmartVideo Elementor widget needs PHP %s or newer. The rest of SmartVideo works as usual. Ask your host to update PHP.', 'swarmify' ),
 				esc_html( self::MINIMUM_PHP_VERSION )
 			)
 		);

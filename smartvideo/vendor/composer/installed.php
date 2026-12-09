@@ -3,7 +3,7 @@
         'name' => 'extension/smartvideo',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '9b3746305d1b442f840c8dd6c368eb6352bdb9a5',
+        'reference' => '7995b7422bb90ee5afca9a956d72cd0b10c7bfab',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'extension/smartvideo' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '9b3746305d1b442f840c8dd6c368eb6352bdb9a5',
+            'reference' => '7995b7422bb90ee5afca9a956d72cd0b10c7bfab',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

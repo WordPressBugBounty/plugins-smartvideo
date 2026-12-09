@@ -68,6 +68,7 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 	 * @return void
 	 */
 	protected function register_controls() {
+		$playback_defaults = \Swarmify\Smartvideo\Settings::create()->playback_defaults();
 
 		$this->start_controls_section(
 			'section_video',
@@ -134,7 +135,19 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 			)
 		);
 
-		// Poster options
+		$this->add_control(
+			'title',
+			array(
+				'label'       => __( 'Video title', 'swarmify' ),
+				'type'        => Controls_Manager::TEXT,
+				'description' => __( "Used in this video's search-engine markup. Leave blank to use the page title.", 'swarmify' ),
+				'label_block' => true,
+				'dynamic'     => array(
+					'active' => true,
+				),
+			)
+		);
+
 		$this->add_control(
 			'poster_options',
 			array(
@@ -147,7 +160,7 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 		$this->add_control(
 			'poster',
 			array(
-				'label'   => __( 'Source', 'swarmify' ),
+				'label'   => __( 'Poster source', 'swarmify' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'none',
 				'options' => array(
@@ -161,7 +174,7 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 		$this->add_control(
 			'poster_media_library',
 			array(
-				'label'      => __( 'Choose Poster Image', 'swarmify' ),
+				'label'      => __( 'Poster image', 'swarmify' ),
 				'type'       => Controls_Manager::MEDIA,
 				'media_type' => 'image',
 				'condition'  => array(
@@ -181,7 +194,6 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 				'autocomplete'  => false,
 				'show_external' => false,
 				'label_block'   => true,
-				'show_label'    => false,
 				'media_type'    => 'image',
 				'placeholder'   => __( 'https://example.com/poster.jpg', 'swarmify' ),
 				'condition'     => array(
@@ -193,7 +205,6 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 			)
 		);
 
-		// Aspect ratio & dimensions
 		$this->add_control(
 			'aspect_ratio',
 			array(
@@ -202,18 +213,6 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 				'default'   => '16:9',
 				'options'   => \Swarmify\Smartvideo\AspectRatio::get_options(),
 				'separator' => 'before',
-			)
-		);
-
-		$this->add_control(
-			'video_height',
-			array(
-				'label'     => __( 'Height', 'swarmify' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => '720',
-				'condition' => array(
-					'aspect_ratio' => 'custom',
-				),
 			)
 		);
 
@@ -229,9 +228,20 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 			)
 		);
 
+		$this->add_control(
+			'video_height',
+			array(
+				'label'     => __( 'Height', 'swarmify' ),
+				'type'      => Controls_Manager::TEXT,
+				'default'   => '720',
+				'condition' => array(
+					'aspect_ratio' => 'custom',
+				),
+			)
+		);
+
 		$this->end_controls_section();
 
-		// basic settings
 		$this->start_controls_section(
 			'Basic_setting',
 			array(
@@ -249,7 +259,8 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 				'label_on'     => __( 'Yes', 'swarmify' ),
 				'label_off'    => __( 'No', 'swarmify' ),
 				'return_value' => 'yes',
-				'default'      => 'on' === get_option( 'swarmify_default_autoplay', 'off' ) ? 'yes' : 'no',
+				'default'      => $playback_defaults['autoplay'] ? 'yes' : 'no',
+				// Elementor drops values equal to the default on save, and this default is the live site option.
 				'save_default' => true,
 			)
 		);
@@ -263,7 +274,7 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 				'label_on'     => __( 'Yes', 'swarmify' ),
 				'label_off'    => __( 'No', 'swarmify' ),
 				'return_value' => 'yes',
-				'default'      => 'on' === get_option( 'swarmify_default_muted', 'off' ) ? 'yes' : 'no',
+				'default'      => $playback_defaults['muted'] ? 'yes' : 'no',
 				'save_default' => true,
 			)
 		);
@@ -276,14 +287,13 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 				'label_on'     => __( 'Yes', 'swarmify' ),
 				'label_off'    => __( 'No', 'swarmify' ),
 				'return_value' => 'yes',
-				'default'      => 'on' === get_option( 'swarmify_default_loop', 'off' ) ? 'yes' : 'no',
+				'default'      => $playback_defaults['loop'] ? 'yes' : 'no',
 				'save_default' => true,
 			)
 		);
 
 		$this->end_controls_section();
 
-		// Advance options
 		$this->start_controls_section(
 			'advance_setting',
 			array(
@@ -301,7 +311,7 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 				'label_on'     => __( 'Yes', 'swarmify' ),
 				'label_off'    => __( 'No', 'swarmify' ),
 				'return_value' => 'yes',
-				'default'      => 'on' === get_option( 'swarmify_default_controls', 'on' ) ? 'yes' : 'no',
+				'default'      => $playback_defaults['controls'] ? 'yes' : 'no',
 				'save_default' => true,
 			)
 		);
@@ -315,7 +325,7 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 				'label_on'     => __( 'Yes', 'swarmify' ),
 				'label_off'    => __( 'No', 'swarmify' ),
 				'return_value' => 'yes',
-				'default'      => 'on' === get_option( 'swarmify_default_playsinline', 'off' ) ? 'yes' : 'no',
+				'default'      => $playback_defaults['playsinline'] ? 'yes' : 'no',
 				'save_default' => true,
 			)
 		);
@@ -328,37 +338,299 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 				'label_on'     => __( 'Yes', 'swarmify' ),
 				'label_off'    => __( 'No', 'swarmify' ),
 				'return_value' => 'yes',
-				'default'      => 'on' === get_option( 'swarmify_default_responsive', 'on' ) ? 'yes' : 'no',
+				'default'      => $playback_defaults['responsive'] ? 'yes' : 'no',
 				'save_default' => true,
 			)
 		);
 		$this->end_controls_section();
+
+		$this->start_controls_section( 'section_captions', array( 'label' => __( 'Captions', 'swarmify' ) ) );
+		$tracks = new Repeater();
+		$tracks->add_control(
+			'src',
+			array(
+				'label'       => __( 'WebVTT file', 'swarmify' ),
+				'type'        => Controls_Manager::MEDIA,
+				'media_types' => array( 'text/vtt' ),
+			)
+		);
+		foreach ( array(
+			'srclang' => __( 'Language', 'swarmify' ),
+			'label'   => __( 'Label', 'swarmify' ),
+		) as $key => $label ) {
+			$tracks->add_control( $key, array(
+				'label' => $label,
+				'type'  => Controls_Manager::TEXT,
+			) );
+		}
+		$tracks->add_control(
+			'kind',
+			array(
+				'label'   => __( 'Kind', 'swarmify' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'subtitles',
+				'options' => array(
+					'captions'  => __( 'Captions', 'swarmify' ),
+					'subtitles' => __( 'Subtitles', 'swarmify' ),
+				),
+			)
+		);
+		$tracks->add_control(
+			'default',
+			array(
+				'label'        => __( 'Default', 'swarmify' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'true',
+				'default'      => '',
+			)
+		);
+		$this->add_control(
+			'tracks',
+			array(
+				'label'       => __( 'Tracks', 'swarmify' ),
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $tracks->get_controls(),
+				'default'     => array(),
+				'title_field' => '{{ label }}',
+				'description' => __( 'Use .vtt files. Cross-origin hosts must allow anonymous CORS requests.', 'swarmify' ),
+			)
+		);
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_cta',
+			array(
+				'label' => __( 'Call to action', 'swarmify' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			)
+		);
+
+		// register_controls() also runs on public renders, so the blocking tier
+		// lookup is spent only where the panel's control stack is built.
+		$ajax_data = \Elementor\Plugin::$instance->common
+			? \Elementor\Plugin::$instance->common->get_component( 'ajax' )->get_current_action_data()
+			: false;
+		$in_panel  = \Elementor\Plugin::$instance->editor->is_edit_mode()
+			|| ( $ajax_data && in_array( $ajax_data['action'], array( 'get_widgets_config', 'refresh_widgets_config' ), true ) );
+
+		$cta_gate  = \Swarmify\Smartvideo\CtaGate::resolve( $in_panel );
+		$cta_gated = $cta_gate['disabled'] ? 'sv-cta-gated' : '';
+
+		if ( $cta_gate['disabled'] ) {
+			$this->add_control(
+				'sv_cta_gate',
+				array(
+					'type' => Controls_Manager::RAW_HTML,
+					'raw'  => \Swarmify\Smartvideo\CtaGate::html( $cta_gate ),
+				)
+			);
+		}
+
+		$this->add_control(
+			'overlay_enabled',
+			array(
+				'label'        => __( 'Enable call to action', 'swarmify' ),
+				'description'  => __( 'Show a text or link overlay on this video.', 'swarmify' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => __( 'Yes', 'swarmify' ),
+				'label_off'    => __( 'No', 'swarmify' ),
+				'return_value' => 'yes',
+				'default'      => '',
+				'classes'      => $cta_gated,
+			)
+		);
+
+		$this->add_control(
+			'overlay_text',
+			array(
+				'label'       => __( 'Text', 'swarmify' ),
+				'type'        => Controls_Manager::TEXT,
+				'description' => __( 'Plain text only, 200 characters max.', 'swarmify' ),
+				'input_attrs' => array(
+					'maxlength' => 200,
+				),
+				'condition'   => array(
+					'overlay_enabled' => 'yes',
+				),
+				'classes'     => $cta_gated,
+			)
+		);
+
+		$this->add_control(
+			'overlay_url',
+			array(
+				'label'       => __( 'Link URL (optional)', 'swarmify' ),
+				'type'        => Controls_Manager::TEXT,
+				'placeholder' => 'https://example.com/sale',
+				'description' => __( 'Opens in a new tab. Leave blank for text-only. Very long URLs are shortened when the video renders.', 'swarmify' ),
+				'label_block' => true,
+				'condition'   => array(
+					'overlay_enabled' => 'yes',
+				),
+				'classes'     => $cta_gated,
+			)
+		);
+
+		$this->add_control(
+			'overlay_color',
+			array(
+				'label'     => __( 'Text color', 'swarmify' ),
+				'type'      => Controls_Manager::COLOR,
+				'alpha'     => false,
+				'global'    => array(
+					'active' => false,
+				),
+				'default'   => '#ffffff',
+				'condition' => array(
+					'overlay_enabled' => 'yes',
+				),
+				'classes'   => $cta_gated,
+			)
+		);
+
+		$this->add_control(
+			'overlay_align',
+			array(
+				'label'     => __( 'Position', 'swarmify' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'bottom',
+				'options'   => array(
+					'top'          => __( 'Top', 'swarmify' ),
+					'top-left'     => __( 'Top left', 'swarmify' ),
+					'top-right'    => __( 'Top right', 'swarmify' ),
+					'bottom'       => __( 'Bottom', 'swarmify' ),
+					'bottom-left'  => __( 'Bottom left', 'swarmify' ),
+					'bottom-right' => __( 'Bottom right', 'swarmify' ),
+				),
+				'condition' => array(
+					'overlay_enabled' => 'yes',
+				),
+				'classes'   => $cta_gated,
+			)
+		);
+
+		$this->add_control(
+			'overlay_start',
+			array(
+				'label'     => __( 'Show from', 'swarmify' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => '3',
+				'options'   => array(
+					'play' => __( 'On play', 'swarmify' ),
+					'3'    => __( '3 seconds', 'swarmify' ),
+					'5'    => __( '5 seconds', 'swarmify' ),
+					'10'   => __( '10 seconds', 'swarmify' ),
+				),
+				'condition' => array(
+					'overlay_enabled' => 'yes',
+				),
+				'classes'   => $cta_gated,
+			)
+		);
+
+		$this->add_control(
+			'overlay_end',
+			array(
+				'label'       => __( 'Hide after', 'swarmify' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => '',
+				'options'     => array(
+					''   => __( 'Until end', 'swarmify' ),
+					'10' => __( '10 seconds', 'swarmify' ),
+					'15' => __( '15 seconds', 'swarmify' ),
+					'20' => __( '20 seconds', 'swarmify' ),
+				),
+				'description' => __( 'Ignored when it is at or before the show-from time.', 'swarmify' ),
+				'condition'   => array(
+					'overlay_enabled' => 'yes',
+				),
+				'classes'     => $cta_gated,
+			)
+		);
+
+		$this->add_control(
+			'overlay_bg',
+			array(
+				'label'        => __( 'Background', 'swarmify' ),
+				'description'  => __( 'Show a solid background behind the text.', 'swarmify' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => __( 'Yes', 'swarmify' ),
+				'label_off'    => __( 'No', 'swarmify' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'condition'    => array(
+					'overlay_enabled' => 'yes',
+				),
+				'classes'      => $cta_gated,
+			)
+		);
+
+		$this->add_control(
+			'overlay_bg_color',
+			array(
+				'label'     => __( 'Background color', 'swarmify' ),
+				'type'      => Controls_Manager::COLOR,
+				'alpha'     => false,
+				'global'    => array(
+					'active' => false,
+				),
+				'default'   => '#000000',
+				'condition' => array(
+					'overlay_enabled' => 'yes',
+					'overlay_bg'      => 'yes',
+				),
+				'classes'   => $cta_gated,
+			)
+		);
+
+		$this->add_control(
+			'overlay_bg_opacity',
+			array(
+				'label'     => __( 'Background opacity', 'swarmify' ),
+				'type'      => Controls_Manager::SLIDER,
+				'default'   => array(
+					'size' => 75,
+				),
+				'range'     => array(
+					'px' => array(
+						'min'  => 0,
+						'max'  => 100,
+						'step' => 1,
+					),
+				),
+				'condition' => array(
+					'overlay_enabled' => 'yes',
+					'overlay_bg'      => 'yes',
+				),
+				'classes'   => $cta_gated,
+			)
+		);
+
+		$this->end_controls_section();
 	}
-	/*
-	 * End style section
-	 * */
 	/**
 	 * Render the SmartVideo Elementor widget on the front end and in the editor.
 	 *
 	 * @return void
 	 */
 	protected function render() {
-		// Disabled warning — only in Elementor editor, not on the frontend.
-		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() &&
-			( 'on' !== get_option( 'swarmify_status' ) || '' === get_option( 'swarmify_cdn_key', '' ) ) ) {
-			printf(
-				'<div style="background:#fcf0c0;border:1px solid #d4a72c;border-radius:4px;padding:8px 12px;margin-bottom:10px;font-size:13px;color:#6b5900">%s</div>',
-				esc_html__( 'SmartVideo is currently disabled. Go to the SmartVideo settings page to enable it.', 'swarmify' )
-			);
+		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- EditorNotice::render() escapes its output.
+			echo \Swarmify\Smartvideo\EditorNotice::render( \Swarmify\Smartvideo\Settings::create(), current_user_can( 'manage_options' ) );
 		}
 
 		$settings     = $this->get_settings_for_display();
 		$swarmify_url = '';
+		$raw_settings = $this->get_data( 'settings' );
 
-		// New 2-option source type (v2.4+).
+		// Elementor strips the 'url' default, so only a dynamic URL tells a URL widget from one saved before the Source control.
+		if ( ! array_key_exists( 'video_source_type', $raw_settings ) && ! isset( $raw_settings['__dynamic__']['video_url'] ) && 'media_library' === ( $raw_settings['video_type'] ?? 'media_library' ) ) {
+			$swarmify_url = $raw_settings['media_library']['url'] ?? '';
+		}
+
 		$source_type = $settings['video_source_type'] ?? '';
 		if ( 'url' === $source_type && ! empty( $settings['video_url'] ) ) {
-			$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings['video_url'] );
+			$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings['video_url'], false );
 		} elseif ( 'media_library' === $source_type && ! empty( $settings['media_library']['url'] ) ) {
 			$swarmify_url = $settings['media_library']['url'];
 		}
@@ -366,16 +638,14 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 		// Backward compat: old 5-option video_type field.
 		if ( empty( $swarmify_url ) && ! empty( $settings['video_type'] ) ) {
 			$video_type = $settings['video_type'];
-			if ( 'media_library' === $video_type && ! empty( $settings['media_library']['url'] ) ) {
-				$swarmify_url = $settings['media_library']['url'];
-			} elseif ( 'youtube' === $video_type && ! empty( $settings['youtube'] ) ) {
-				$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings['youtube'] );
+			if ( 'youtube' === $video_type && ! empty( $settings['youtube'] ) ) {
+				$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings['youtube'], false );
 			} elseif ( 'vimeo' === $video_type && ! empty( $settings['vimeo'] ) ) {
-				$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings['vimeo'] );
+				$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings['vimeo'], false );
 			} elseif ( 'swarmify_url' === $video_type && ! empty( $settings['swarmify_url'] ) ) {
-				$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings['swarmify_url'] );
+				$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings['swarmify_url'], false );
 			} elseif ( 'another_source' === $video_type && ! empty( $settings['another_source']['url'] ) ) {
-				$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings['another_source']['url'] );
+				$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings['another_source']['url'], false );
 			}
 		}
 
@@ -400,7 +670,6 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 			$settings['video_width'] ?? 1280,
 			$settings['video_height'] ?? 720
 		);
-		$responsive             = 'yes' === ( $settings['responsive'] ?? '' ) ? 'class="swarm-fluid"' : '';
 		$poster_url             = null;
 		$poster_type            = $settings['poster'] ?? 'none';
 		if ( 'none' !== $poster_type ) {
@@ -408,51 +677,29 @@ class ElementorSmartvideo extends \Elementor\Widget_Base {
 				? ( $settings['poster_media_library']['url'] ?? null )
 				: ( $settings['poster_another_src']['url'] ?? null );
 		}
-		$poster = ! empty( $poster_url ) ? sprintf( 'poster="%s"', esc_url( $poster_url )) : '';
-
-		\Swarmify\Smartvideo\SchemaCollector::add( $swarmify_url, $poster_url ?: '' );
-
-		// Build attribute list — empty/disabled attrs are skipped so we never
-		// emit double-space runs inside the tag. Canonical order:
-		// src, poster, autoplay, muted, loop, controls, playsinline, width, height, class.
-		$attrs   = array();
-		$attrs[] = 'src="' . esc_url( $swarmify_url, array_merge( wp_allowed_protocols(), array( 'swarmify' ) ) ) . '"';
-		if ( ! empty( $poster ) ) {
-			$attrs[] = $poster;
-		}
-		if ( 'yes' === ( $settings['autoplay'] ?? '' ) ) {
-			$attrs[] = 'autoplay';
-		}
-		if ( 'yes' === ( $settings['muted'] ?? '' ) ) {
-			$attrs[] = 'muted';
-		}
-		if ( 'yes' === ( $settings['loop'] ?? '' ) ) {
-			$attrs[] = 'loop';
-		}
-		if ( 'yes' === ( $settings['controls'] ?? '' ) ) {
-			$attrs[] = 'controls';
-		}
-		if ( 'yes' === ( $settings['playsinline'] ?? '' ) ) {
-			$attrs[] = 'playsinline';
-		}
-		$attrs[] = 'width="' . esc_attr( $width ) . '"';
-		$attrs[] = 'height="' . esc_attr( $height ) . '"';
-		if ( ! empty( $responsive ) ) {
-			$attrs[] = $responsive;
-		}
-
-		$smartvideo = '<smartvideo ' . implode( ' ', $attrs ) . '></smartvideo>';
-
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributes are escaped at construction (esc_url/esc_attr); the facade wrapper escapes its own markup; the <smartvideo> tag is emitted deliberately, not passed through kses.
-		echo \Swarmify\Smartvideo\Facade::wrap(
-			$smartvideo,
-			array(
-				'src'      => $swarmify_url,
-				'poster'   => $poster_url ?: '',
-				'width'    => $width,
-				'height'   => $height,
-				'autoplay' => 'yes' === ( $settings['autoplay'] ?? '' ),
-			)
+		$atts = array(
+			'src'                => $swarmify_url,
+			'poster'             => $poster_url ?: '',
+			'title'              => $settings['title'] ?? '',
+			'width'              => $width,
+			'height'             => $height,
+			'tracks'             => \Swarmify\Smartvideo\CaptionTracks::from_builder( $settings['tracks'] ?? array() ),
+			'overlay_enabled'    => 'yes' === ( $settings['overlay_enabled'] ?? '' ) ? 'true' : 'false',
+			'overlay_text'       => $settings['overlay_text'] ?? '',
+			'overlay_url'        => $settings['overlay_url'] ?? '',
+			'overlay_color'      => $settings['overlay_color'] ?? '',
+			'overlay_align'      => $settings['overlay_align'] ?? '',
+			'overlay_start'      => $settings['overlay_start'] ?? '',
+			'overlay_end'        => $settings['overlay_end'] ?? '',
+			'overlay_bg'         => 'yes' === ( $settings['overlay_bg'] ?? 'yes' ) ? 'true' : 'false',
+			'overlay_bg_color'   => $settings['overlay_bg_color'] ?? '',
+			'overlay_bg_opacity' => $settings['overlay_bg_opacity']['size'] ?? '',
 		);
+		foreach ( array( 'autoplay', 'muted', 'loop', 'controls', 'playsinline', 'responsive' ) as $flag ) {
+			$atts[ $flag ] = 'yes' === ( $settings[ $flag ] ?? '' ) ? 'true' : 'false';
+		}
+
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- render_tag() escapes its output.
+		echo \Swarmify\Smartvideo\Swarmify::render_tag( $atts, \Swarmify\Smartvideo\Settings::create(), array(), true );
 	}
 }

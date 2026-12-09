@@ -10,21 +10,18 @@ namespace Swarmify\Smartvideo;
  */
 class AccountTier {
 
-	const TRANSIENT        = 'smartvideo_account_tier';
-	const UNKNOWN          = 'unknown';
-	const DEFAULT_ENDPOINT = 'https://us-central1-deft-computing-220.cloudfunctions.net/plugin-tier';
-
-	private const ALLOWED = [ 'startup', 'growth', 'pro' ];
+	const TRANSIENT = 'smartvideo_account_tier';
+	const NEW_KEY   = 'smartvideo_new_key';
+	const UNKNOWN   = 'unknown';
 
 	/** @var Settings */
 	private $settings;
 
-	public function __construct( Settings $settings ) {
-		$this->settings = $settings;
-	}
+	private $client;
 
-	private function endpoint() {
-		return defined( 'SMARTVIDEO_TIER_ENDPOINT' ) ? SMARTVIDEO_TIER_ENDPOINT : self::DEFAULT_ENDPOINT;
+	public function __construct( Settings $settings, ?CloudClient $client = null ) {
+		$this->settings = $settings;
+		$this->client   = $client ?? new CloudClient();
 	}
 
 	/**
@@ -37,27 +34,17 @@ class AccountTier {
 		}
 
 		$cached = get_transient( self::TRANSIENT );
-		if ( self::UNKNOWN === $cached ) {
+		if ( self::UNKNOWN === $cached || CloudClient::NOT_RECOGNIZED === $cached ) {
 			return null;
 		}
-		if ( in_array( $cached, self::ALLOWED, true ) ) {
+		if ( in_array( $cached, CloudClient::TIERS, true ) ) {
 			return $cached;
 		}
 
-		// The key goes in a header because the endpoint's platform logs
-		// record request URLs.
-		$response = wp_remote_get(
-			$this->endpoint(),
-			[
-				'timeout' => 3,
-				'headers' => [ 'X-Swarm-Key' => $key ],
-			]
-		);
-
-		$tier = $this->parse( $response );
-		if ( null === $tier ) {
+		$tier = $this->client->get_tier( $key );
+		if ( ! in_array( $tier, CloudClient::TIERS, true ) ) {
 			// Fail open: a lookup failure must never lock a customer out of features.
-			set_transient( self::TRANSIENT, self::UNKNOWN, MINUTE_IN_SECONDS );
+			set_transient( self::TRANSIENT, $tier ?? self::UNKNOWN, MINUTE_IN_SECONDS );
 			return null;
 		}
 
@@ -75,27 +62,34 @@ class AccountTier {
 	 */
 	public function get_cached() {
 		$cached = get_transient( self::TRANSIENT );
-		return in_array( $cached, self::ALLOWED, true ) ? $cached : null;
-	}
-
-	private function parse( $response ) {
-		if ( is_wp_error( $response ) ) {
-			return null;
-		}
-		if ( 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-			return null;
-		}
-		$data = json_decode( wp_remote_retrieve_body( $response ), true );
-		if ( ! is_array( $data ) || ! isset( $data['tier'] ) ) {
-			return null;
-		}
-		return in_array( $data['tier'], self::ALLOWED, true ) ? $data['tier'] : null;
+		return in_array( $cached, CloudClient::TIERS, true ) ? $cached : null;
 	}
 
 	/**
-	 * Drops the cached tier when the CDN key changes.
+	 * Shares get()'s lookup and cache. A lapsed account still reads as recognized.
+	 *
+	 * @return string 'recognized', 'checking' when a key saved in the last 10 minutes got a 404, 'not_recognized', 'unknown' when the lookup failed, or 'missing'.
+	 */
+	public function key_status() {
+		if ( null !== $this->get() ) {
+			return 'recognized';
+		}
+		$key = $this->settings->get( 'swarmify_cdn_key' );
+		if ( ! is_string( $key ) || '' === $key ) {
+			return 'missing';
+		}
+		if ( CloudClient::NOT_RECOGNIZED !== get_transient( self::TRANSIENT ) ) {
+			return self::UNKNOWN;
+		}
+		// The tier lookup reloads its key list every few minutes, so it 404s a brand-new key until then.
+		return false === get_transient( self::NEW_KEY ) ? CloudClient::NOT_RECOGNIZED : 'checking';
+	}
+
+	/**
+	 * Runs when the CDN key changes: drops the cached tier and gives the new key 10 minutes before a 404 reads as rejected.
 	 */
 	public static function flush_cache() {
 		delete_transient( self::TRANSIENT );
+		set_transient( self::NEW_KEY, 1, 10 * MINUTE_IN_SECONDS );
 	}
 }

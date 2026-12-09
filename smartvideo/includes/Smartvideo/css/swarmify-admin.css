@@ -1,29 +1,50 @@
-/* ==========================================================================
-   Widget + settings page shared styles (legacy sidebar widget)
-   ========================================================================== */
-
 .swarmify-tabs {
 	margin-top: 15px;
+	display: flex;
+
+	/* The three labels total ~296px, wider than the Customizer's sidebar. */
+	flex-wrap: wrap;
+	gap: 4px;
 }
 
 .swarmify-tabs button {
 	display: inline-block;
-	background: #ededed;
-	color: #000;
-	padding: 6px;
+	background: #f8fafc;
+	color: #64748b;
+	padding: 6px 12px;
 	cursor: pointer;
 	font-size: 12px;
-	border: none;
+	font-weight: 500;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
 	font-family: inherit;
 	line-height: inherit;
 }
 
-.swarmify-tabs button.active {
-	background: #ffde17;
-	color: #000;
+.swarmify-tabs button:hover {
+	color: #0f172a;
+	border-color: #94a3b8;
 }
 
-.swarmify-basic,.swarmify-advanced {
+.swarmify-tabs button:focus-visible {
+	outline: 2px solid #6b5500;
+	outline-offset: 2px;
+}
+
+.swarmify-tabs button.active {
+	background: #ffd84d;
+	border-color: #f5cc2a;
+	color: #212529;
+	font-weight: 600;
+}
+
+.swarmify-basic,
+.swarmify-advanced {
+	display: none;
+}
+
+.swarmify-widget-div .video_url_fancybox,
+.swarmify-widget-div .image_url_fancybox {
 	display: none;
 }
 
@@ -35,7 +56,13 @@
 }
 
 .swarmify-widget-div .wp_switch input {
-	display: none;
+	display: block;
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
 }
 
 .swarmify-widget-div .wp_slider {
@@ -45,38 +72,39 @@
 	left: 0;
 	right: 0;
 	bottom: 0;
-	background-color: #ccc;
-	transition: .4s;
+	background-color: #7c8aa0;
+	transition: background-color 160ms ease;
 }
 
-.swarmify-widget-div .wp_slider:before {
+.swarmify-widget-div .wp_slider::before {
 	position: absolute;
 	content: "";
 	height: 18px;
 	width: 18px;
 	left: 4px;
 	bottom: 4px;
-	background-color: white;
-	transition: .4s;
+	background-color: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+	transition: transform 160ms ease-out;
 }
 
 .swarmify-widget-div input:checked + .wp_slider {
-	background-color: #0075ad;
+	background-color: #ffd84d;
 }
 
 .swarmify-widget-div input:focus + .wp_slider {
-	box-shadow: 0 0 1px #0075ad;
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px #6b5500;
 }
 
-.swarmify-widget-div input:checked + .wp_slider:before {
+.swarmify-widget-div input:checked + .wp_slider::before {
 	transform: translateX(26px);
 }
 
 .swarmify-widget-div .wp_slider.round {
-	border-radius: 34px;
+	border-radius: 100px;
 }
 
-.swarmify-widget-div .wp_slider.round:before {
+.swarmify-widget-div .wp_slider.round::before {
 	border-radius: 50%;
 }
 
@@ -85,27 +113,42 @@
 }
 
 .swarmify_info {
-	background: #ffde17;
-	padding: 1px 4px;
-	font-size: 10px;
-	color: #000;
+	background: #fef9e7;
+	border: 1px solid rgba(255, 216, 77, 0.3);
+	border-radius: 100px;
+	padding: 1px 8px;
+	font-size: 0.65rem;
+	font-weight: 700;
+	color: #6b5500;
+	min-width: 24px;
+	min-height: 24px;
+	cursor: pointer;
+	font-family: inherit;
+}
+
+.swarmify_info:focus-visible {
+	outline: 2px solid #6b5500;
+	outline-offset: 2px;
 }
 
 .swarmify_info_tooltip {
 	display: none;
 	position: absolute;
-	font-size: 10px;
-	background: #3a3a3a;
+	font-size: 11px;
+	line-height: 1.4;
+	background: #0f172a;
 	color: #fff;
-	padding: 6px 10px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
 	z-index: 999;
 }
+
 .swarmify-field-hint {
 	display: block;
 	font-size: 11px;
-	color: #888;
+	color: #64748b;
 	margin-top: 2px;
-	font-style: italic;
 }
 
 .swarmify-widget-div select.widefat {
@@ -114,53 +157,50 @@
 
 .swarmify-widget-div hr {
 	border: none;
-	border-top: 1px solid #e0e0e0;
+	border-top: 1px solid #e2e8f0;
 }
 
-.wp-media-buttons .swarmify_add_button img{
-    padding: 0;
-    margin-inline-end: 3px;
-    margin-bottom: 2px;
-}
-.swarmify-widget-div .button{
-    display: block;
-    font-size: 12px;
-    margin-bottom: 3px;
+.wp-media-buttons .swarmify_add_button img {
+	padding: 0;
+	margin-inline-end: 3px;
+	margin-bottom: 2px;
 }
 
-/* ==========================================================================
-   SmartVideo Classic Editor Dialog (sv-* design system)
-   Design tokens:
-     charcoal: #0f172a   slate: #334155   gray: #64748b   muted: #94a3b8
-     border: #e2e8f0     bg: #f8fafc      white: #ffffff
-     gold: #FFD84D       gold-hover: #f5cc2a   gold-light: #fef9e7
-     dark: #212529       dark-hover: #1a1d21
-   ========================================================================== */
+.swarmify-widget-div .button {
+	display: block;
+	font-size: 12px;
+	margin-bottom: 3px;
+}
 
-/* --- Dialog shell --- */
+/* Outside the settings app Plus Jakarta Sans isn't loaded, so use the WordPress admin font stack. */
+
 
 #swarmify-dialog {
 	border: none;
-	border-radius: 8px;
+	border-radius: 12px;
 	padding: 0;
-	box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+	box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
 	max-width: 560px;
 	width: 90vw;
 	overflow: visible;
 }
 
 #swarmify-dialog::backdrop {
-	background: rgba(0,0,0,0.5);
+	background: rgba(15, 23, 42, 0.35);
+	backdrop-filter: blur(4px);
 }
 
 .sv-dialog {
-	background: #ffffff;
+	display: flex;
+	flex-direction: column;
+	max-height: calc(100vh - 32px);
+	max-height: calc(100dvh - 32px);
+	background: #fff;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 	font-size: 13px;
 	color: #0f172a;
 }
 
-/* --- Header --- */
 
 .sv-dialog-header {
 	display: flex;
@@ -193,12 +233,15 @@
 .sv-dialog-close {
 	background: none;
 	border: none;
-	font-size: 20px;
 	color: #64748b;
 	cursor: pointer;
-	padding: 4px 8px;
-	border-radius: 4px;
-	line-height: 1;
+	transition: background 0.15s, color 0.15s;
+}
+
+.sv-dialog-header .sv-dialog-close {
+	padding: 6px;
+	border-radius: 100px;
+	line-height: 0;
 }
 
 .sv-dialog-close:hover {
@@ -206,7 +249,11 @@
 	color: #0f172a;
 }
 
-/* --- Tabs --- */
+.sv-dialog-close:focus-visible {
+	outline: 2px solid #6b5500;
+	outline-offset: 2px;
+}
+
 
 .sv-dialog-tabs {
 	display: flex;
@@ -244,13 +291,13 @@
 .sv-tab.active {
 	color: #0f172a;
 	font-weight: 600;
-	border-bottom-color: #FFD84D;
+	border-bottom-color: #ffd84d;
 }
 
-/* --- Body / Panels --- */
 
 .sv-dialog-body {
 	padding: 20px;
+	overflow-y: auto;
 }
 
 .sv-panel {
@@ -263,7 +310,6 @@
 	box-sizing: border-box;
 }
 
-/* --- Field groups --- */
 
 .sv-field-group {
 	margin-bottom: 18px;
@@ -283,13 +329,12 @@
 
 .sv-field-hint {
 	display: block;
-	font-size: 11.5px;
+	font-size: 12px;
 	color: #64748b;
 	margin-top: 4px;
 	line-height: 1.4;
 }
 
-/* --- URL row --- */
 
 .sv-url-row {
 	display: flex;
@@ -297,57 +342,57 @@
 	align-items: stretch;
 }
 
-/* --- Inputs --- */
 
-.sv-input {
+/* Scoped to .sv-dialog so these outweigh WP's input[type="text"] / select rules,
+   which are attribute selectors and beat a bare class. */
+
+.sv-dialog .sv-input {
 	flex: 1;
 	padding: 8px 12px;
-	border: 2px solid #e2e8f0;
-	border-radius: 6px;
+	border: 2px solid #7c8aa0;
+	border-radius: 8px;
 	font-size: 13px;
 	color: #0f172a;
 	transition: border-color 0.15s, box-shadow 0.15s;
 	min-width: 0;
 }
 
-.sv-input:focus {
+.sv-dialog .sv-input:focus {
 	border-color: #6b5500;
 	box-shadow: 0 0 0 1px #6b5500;
 	outline: none;
 }
 
-.sv-input::placeholder {
+.sv-dialog .sv-input::placeholder {
 	color: #94a3b8;
 }
 
-/* --- Select --- */
 
-.sv-select {
+.sv-dialog .sv-select {
 	width: 100%;
 	padding: 8px 12px;
-	border: 2px solid #e2e8f0;
-	border-radius: 6px;
+	border: 2px solid #7c8aa0;
+	border-radius: 8px;
 	font-size: 13px;
 	color: #0f172a;
-	background: #ffffff;
+	background: #fff;
 	transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.sv-select:focus {
+.sv-dialog .sv-select:focus {
 	border-color: #6b5500;
 	box-shadow: 0 0 0 1px #6b5500;
 	outline: none;
 }
 
-/* --- Media button --- */
 
 .sv-media-btn {
 	padding: 8px 14px;
-	border-radius: 6px;
+	border-radius: 100px;
 	font-size: 12px;
 	font-weight: 600;
 	border: 2px solid #e2e8f0;
-	background: #ffffff;
+	background: #fff;
 	color: #334155;
 	white-space: nowrap;
 	display: flex;
@@ -357,17 +402,16 @@
 }
 
 .sv-media-btn:hover {
-	border-color: #FFD84D;
+	border-color: #ffd84d;
 	background: #fef9e7;
 }
 
-/* --- Preview --- */
 
 .sv-preview {
 	margin-top: 12px;
 	background: #f8fafc;
 	border: 2px dashed #e2e8f0;
-	border-radius: 6px;
+	border-radius: 8px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -382,14 +426,14 @@
 
 .sv-preview.has-thumbnail {
 	border: none;
-	background: #000000;
+	background: #0f172a;
 }
 
 .sv-preview.has-thumbnail img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	border-radius: 4px;
+	border-radius: 6px;
 }
 
 .sv-preview-icon {
@@ -404,12 +448,11 @@
 	text-align: center;
 }
 
-/* --- Poster preview --- */
 
 .sv-poster-preview {
 	margin-top: 8px;
 	max-width: 160px;
-	border-radius: 4px;
+	border-radius: 6px;
 	overflow: hidden;
 }
 
@@ -417,10 +460,9 @@
 	width: 100%;
 	height: auto;
 	display: block;
-	border-radius: 4px;
+	border-radius: 6px;
 }
 
-/* --- Toggle rows --- */
 
 .sv-toggle-row {
 	display: flex;
@@ -442,13 +484,12 @@
 }
 
 .sv-toggle-hint {
-	font-size: 11.5px;
+	font-size: 12px;
 	color: #64748b;
 	margin-top: 3px;
 	line-height: 1.4;
 }
 
-/* --- Toggle switch --- */
 
 .sv-switch {
 	position: relative;
@@ -470,11 +511,11 @@
 	left: 0;
 	right: 0;
 	bottom: 0;
-	background: #e2e8f0;
-	border: 2px solid #e2e8f0;
-	border-radius: 11px;
+	background: #7c8aa0;
+	border: 2px solid #7c8aa0;
+	border-radius: 100px;
 	cursor: pointer;
-	transition: background 0.2s, border-color 0.2s;
+	transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .sv-slider::before {
@@ -482,16 +523,16 @@
 	position: absolute;
 	width: 16px;
 	height: 16px;
-	background: #ffffff;
+	background: #fff;
 	top: 1px;
 	left: 1px;
 	border-radius: 50%;
-	box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-	transition: transform 0.2s;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+	transition: transform 160ms ease-out;
 }
 
 input:checked + .sv-slider {
-	background: #FFD84D;
+	background: #ffd84d;
 	border-color: #f5cc2a;
 }
 
@@ -500,10 +541,9 @@ input:checked + .sv-slider::before {
 }
 
 .sv-switch:hover .sv-slider {
-	border-color: #FFD84D;
+	border-color: #ffd84d;
 }
 
-/* --- Separator --- */
 
 .sv-separator {
 	border: none;
@@ -511,7 +551,6 @@ input:checked + .sv-slider::before {
 	margin: 18px 0;
 }
 
-/* --- Dimensions row --- */
 
 .sv-dimensions-row {
 	display: flex;
@@ -522,14 +561,12 @@ input:checked + .sv-slider::before {
 	flex: 1;
 }
 
-/* --- Poster spacing --- */
 
 .sv-poster-media-library,
 .sv-poster-other {
 	margin-top: 8px;
 }
 
-/* --- Footer --- */
 
 .sv-dialog-footer {
 	padding: 14px 20px;
@@ -538,16 +575,16 @@ input:checked + .sv-slider::before {
 	justify-content: flex-end;
 	gap: 8px;
 	background: #f8fafc;
-	border-radius: 0 0 8px 8px;
+	border-radius: 0 0 12px 12px;
 }
 
 .sv-btn-cancel {
 	padding: 8px 16px;
-	border-radius: 6px;
+	border-radius: 100px;
 	font-size: 13px;
 	font-weight: 500;
 	border: 2px solid #e2e8f0;
-	background: #ffffff;
+	background: #fff;
 	color: #334155;
 	cursor: pointer;
 }
@@ -558,7 +595,7 @@ input:checked + .sv-slider::before {
 
 .sv-btn-insert {
 	padding: 8px 20px;
-	border-radius: 6px;
+	border-radius: 100px;
 	font-size: 13px;
 	font-weight: 600;
 	border: none;
@@ -569,4 +606,28 @@ input:checked + .sv-slider::before {
 
 .sv-btn-insert:hover {
 	background: #1a1d21;
+}
+
+
+/* Without these the dialog's controls fall back to the UA ring, which is the
+   one blue DESIGN.md rules out. */
+
+.sv-dialog .sv-tab:focus-visible,
+.sv-dialog .sv-media-btn:focus-visible,
+.sv-dialog .sv-btn-cancel:focus-visible,
+.sv-dialog .sv-btn-insert:focus-visible {
+	outline: 2px solid #6b5500;
+	outline-offset: 2px;
+}
+
+.sv-switch input:focus-visible + .sv-slider {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px #6b5500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.swarmify-widget-div .wp_slider::before,
+	.sv-slider::before {
+		transition: none;
+	}
 }

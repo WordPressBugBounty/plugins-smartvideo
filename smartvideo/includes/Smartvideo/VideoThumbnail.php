@@ -15,11 +15,12 @@ class VideoThumbnail {
 	 *
 	 * Returns '' for non-Vimeo URLs and on any lookup failure.
 	 *
-	 * @param string $src Video source URL.
+	 * @param string   $src                  Video source URL.
+	 * @param int|null $remote_lookup_budget Null = unbounded; spent only on a cache miss; at <=0 returns '' without a request.
 	 * @return string Thumbnail URL, or empty string.
 	 */
-	public static function vimeo( $src ) {
-		if ( ! preg_match( '/(?:vimeo\.com\/(?:video\/)?)(\d+)/', $src, $m ) ) {
+	public static function vimeo( $src, &$remote_lookup_budget = null ) {
+		if ( ! preg_match( VideoUrl::VIMEO_REGEX, trim( $src ), $m ) ) {
 			return '';
 		}
 
@@ -27,6 +28,12 @@ class VideoThumbnail {
 		$cached    = get_transient( $cache_key );
 		if ( false !== $cached ) {
 			return $cached;
+		}
+		if ( null !== $remote_lookup_budget ) {
+			if ( $remote_lookup_budget <= 0 ) {
+				return '';
+			}
+			--$remote_lookup_budget;
 		}
 
 		// wp_safe_remote_get blocks SSRF to private IPs.

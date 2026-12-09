@@ -1,27 +1,63 @@
 .vjs-default-skin .vjs-control-bar {
 	text-align: center !important;
-	background-color: rgba(7,20,30,.7) !important;
+	background-color: rgba(7, 20, 30, 0.7) !important;
 }
+
 .vjs-volume-bar.vjs-slider {
 	margin-top: 10px !important;
 }
-.vjs-default-skin {
+
+.vjs-default-skin {
 	color: #ccc !important;
 }
+
 .vjs-default-skin .vjs-slider {
-	background-color: rgba(51,51,51,.9) !important;
+	background-color: rgba(51, 51, 51, 0.9) !important;
 }
 
 .vjs-default-skin .vjs-menu-button .vjs-menu .vjs-menu-content {
-	background-color: rgba(7,20,30,.7) !important;
+	background-color: rgba(7, 20, 30, 0.7) !important;
 }
 
 /* smartvideo icon */
-li.smartvideo_divi_module:before {
-	content: ""!important;
-	background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0NyA0NyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjMuMDQgMGwyMSAxMS41MnYyMy4wNGwtMjEgMTEuNTItMjEtMTEuNTJWMTEuNTJMMjMuMDUgMHoiIGZpbGw9IiNmZmRlMTciLz48cGF0aCBkPSJNMTUuNTIgMTMuNDNjMC0yLjAxIDEuMzItMi44OCAyLjkzLTEuOTNsMTcuMDUgOS45MmMxLjYyLjk0IDEuNjIgMi40NiAwIDMuNGwtMTcuMDUgOS45M2MtMS42MS45NC0yLjkzLjA3LTIuOTMtMS45M3YtMTkuNHoiIGZpbGw9IiMzMzMiLz48L3N2Zz4=")!important;
+li.smartvideo_divi_module::before {
+	content: "" !important;
+	background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9Ii0xIC0xIDQ5IDQ5IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0yMy4wNCAwbDIxIDExLjUydjIzLjA0bC0yMSAxMS41Mi0yMS0xMS41MlYxMS41MkwyMy4wNSAweiIgZmlsbD0iI2ZmZDg0ZCIgc3Ryb2tlPSIjNmI1NTAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTUuNTIgMTMuNDNjMC0yLjAxIDEuMzItMi44OCAyLjkzLTEuOTNsMTcuMDUgOS45MmMxLjYyLjk0IDEuNjIgMi40NiAwIDMuNGwtMTcuMDUgOS45M2MtMS42MS45NC0yLjkzLjA3LTIuOTMtMS45M3YtMTkuNHoiIGZpbGw9IiMzMzMiLz48L3N2Zz4=) !important;
 	height: 30px;
 	width: 30px;
 	margin: 0 auto;
 	background-repeat: no-repeat;
+}
+
+/* #et-boc outranks Divi's own `.et-fb-option--warning a` orange; -30px is the modal's padding. */
+#et-boc .et-l .et-fb-option--warning .et-fb-main-settings-option.sv-cta-gate {
+	margin: 0 -30px 20px;
+	padding: 12px 30px 14px;
+	border-bottom: 1px solid #e2e8f0;
+	background: #f8fafc;
+	color: #334155;
+	font-size: 12px;
+	line-height: 1.55;
+}
+
+#et-boc .et-l .et-fb-option--warning .et-fb-main-settings-option.sv-cta-gate a {
+	color: #8a6d00;
+	text-decoration: underline;
+}
+
+#et-boc .et-l .et-fb-option--warning .et-fb-main-settings-option.sv-cta-gate a:hover,
+#et-boc .et-l .et-fb-option--warning .et-fb-main-settings-option.sv-cta-gate a:active {
+	color: #6b5500;
+}
+
+#et-boc .et-l .et-fb-option--warning .et-fb-main-settings-option.sv-cta-gate a:focus-visible {
+	border-radius: 4px;
+	outline: 2px solid #6b5500;
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+#et-boc .et-l .et-core-control-toggle.sv-cta-gated {
+	opacity: 0.55;
+	cursor: not-allowed;
 }

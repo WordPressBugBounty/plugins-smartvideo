@@ -7,24 +7,10 @@ import { StyleContainer, StylesProps } from '@divi/module';
 // Local dependencies.
 import { SmartVideoAttrs } from './types';
 
-/**
- * SmartVideo style components.
- *
- * SmartVideo doesn't have styled sub-elements (all rendering is via the
- * <smartvideo> custom element), so we only process the module wrapper styles.
- * @param root0
- * @param root0.attrs
- * @param root0.settings
- * @param root0.orderClass
- * @param root0.mode
- * @param root0.state
- * @param root0.noStyleTag
- * @param root0.elements
- */
+// Only the module wrapper is styled: all rendering happens inside the
+// <smartvideo> custom element, which has no styled sub-elements to walk.
 const ModuleStyles = ({
-	attrs,
 	settings,
-	orderClass,
 	mode,
 	state,
 	noStyleTag,

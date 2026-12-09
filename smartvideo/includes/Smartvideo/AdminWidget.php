@@ -56,10 +56,10 @@ class AdminWidget extends \WP_Widget {
 				'swarmify_width'        => '',
 			);
 		}
-		$cdn_key         = get_option( 'swarmify_cdn_key');
-		$swarmify_status = get_option( 'swarmify_status');
-		$title           = apply_filters( 'widget_title', $instance['title'], $instance, $this->id_base );
-		$swarmify_url    = $instance['swarmify_url'] ?? '';
+		$settings     = Settings::create();
+		$cdn_key      = $settings->get( 'swarmify_cdn_key' );
+		$title        = apply_filters( 'widget_title', $instance['title'], $instance, $this->id_base );
+		$swarmify_url = $instance['swarmify_url'] ?? '';
 
 		$swarmify_poster   = $instance['swarmify_poster'] ?? '';
 		$swarmify_autoplay = intval( $instance['swarmify_autoplay'] ?? 0 );
@@ -70,15 +70,14 @@ class AdminWidget extends \WP_Widget {
 			? intval( $instance['swarmify_controls'] )
 			: 1;
 		$swarmify_video_inline = intval( $instance['swarmify_video_inline'] ?? 0 );
-		$swarmify_unresponsive = intval( $instance['swarmify_unresponsive'] ?? 0 );
+		$swarmify_unresponsive = intval( $instance['swarmify_unresponsive'] ?? $this->site_default_responsive() );
 		$swarmify_height       = intval( $instance['swarmify_height'] ?? 720 );
 		$swarmify_width        = intval( $instance['swarmify_width'] ?? 1280 );
 		$errors                = array();
-		if ('' === $cdn_key) {
-			$errors[] = __( 'CDN Key field is required.', 'swarmify' );
-		}
-		if ('on' !== $swarmify_status) {
-			$errors[] = __( 'SmartVideo is disabled.', 'swarmify' );
+		if ( ! $settings->is_active() ) {
+			$errors[] = '' === $cdn_key
+				? __( 'API key is required.', 'swarmify' )
+				: __( 'SmartVideo is disabled.', 'swarmify' );
 		}
 
 		if ('' === $swarmify_url) {
@@ -91,20 +90,27 @@ class AdminWidget extends \WP_Widget {
 
 		$inner_output = '';
 		if (empty( $errors)) {
-			$autoplay     = ( 1 === $swarmify_autoplay ? 'autoplay' : '' );
-			$muted        = ( 1 === $swarmify_muted ? 'muted' : '' );
-			$loop         = ( 1 === $swarmify_loop ? 'loop' : '' );
-			$controls     = ( 1 === $swarmify_controls ? 'controls' : '' );
-			$video_inline = ( 1 === $swarmify_video_inline ? 'playsinline' : '' );
-			$unresponsive = ( 1 === $swarmify_unresponsive ? 'class="swarm-fluid"' : '' );
-
-			\Swarmify\Smartvideo\SchemaCollector::add( $swarmify_url, $swarmify_poster ?: '' );
-
-			$inner_output = '<smartvideo src="' . esc_url( $swarmify_url, array_merge( wp_allowed_protocols(), array( 'swarmify' ) ) ) . '" width="' . $swarmify_width . '" height="' . $swarmify_height . '" ' . $unresponsive . ' poster="' . esc_url( $swarmify_poster ) . '" ' . $autoplay . ' ' . $muted . ' ' . $loop . ' ' . $controls . ' ' . $video_inline . '></smartvideo>';
+			$inner_output = Swarmify::render_tag(
+				array(
+					'src'         => $swarmify_url,
+					'poster'      => $swarmify_poster,
+					'width'       => $swarmify_width,
+					'height'      => $swarmify_height,
+					'autoplay'    => 1 === $swarmify_autoplay ? 'true' : 'false',
+					'muted'       => 1 === $swarmify_muted ? 'true' : 'false',
+					'loop'        => 1 === $swarmify_loop ? 'true' : 'false',
+					'controls'    => 1 === $swarmify_controls ? 'true' : 'false',
+					'playsinline' => 1 === $swarmify_video_inline ? 'true' : 'false',
+					'responsive'  => 1 === $swarmify_unresponsive ? 'true' : 'false',
+				),
+				$settings,
+				array(),
+				true
+			);
 		} else {
 			$inner_output = '<ul>';
 			foreach ($errors as $error) {
-				$inner_output .= '<li>' . $error . '</li>';
+				$inner_output .= '<li>' . esc_html( $error ) . '</li>';
 			}
 			$inner_output .= '</ul>';
 		}
@@ -123,18 +129,8 @@ class AdminWidget extends \WP_Widget {
 			echo $args['before_title'] . esc_html( $title ) . $args['after_title'];
 		}
 
-		// Allow the swarmify:// protocol for this output only — it is
-		// deliberately kept out of the site-wide allowed protocols so user
-		// content can't use it.
-		echo wp_kses(
-			$inner_output,
-			array(
-				'smartvideo' => Kses::TAG_ATTRIBUTES,
-				'ul'         => array(),
-				'li'         => array(),
-			),
-			array_merge( wp_allowed_protocols(), array( 'swarmify' ) )
-		);
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- render_tag() and the error branch escape their output.
+		echo $inner_output;
 
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- theme-controlled wrapper
 		echo $args['after_widget'];
@@ -144,12 +140,17 @@ class AdminWidget extends \WP_Widget {
 	 * Render the widget configuration form in the admin.
 	 *
 	 * @param  array $instance Current saved widget instance values.
-	 * @return void
+	 * @return string|null Always null; the parent contract allows a string.
 	 */
 	public function form( $instance ) {
 		$title = isset( $instance['title']) ? $instance['title'] : '';
 		$page  = isset( $instance['page']) ? $instance['page'] : '';
 		require plugin_dir_path( __FILE__) . 'partials/swarmify-widget-display.php';
+		return null;
+	}
+
+	private function site_default_responsive() {
+		return 'on' === Settings::create()->get( 'swarmify_default_responsive' ) ? 1 : 0;
 	}
 
 
@@ -163,7 +164,7 @@ class AdminWidget extends \WP_Widget {
 	public function update( $new_instance, $old_instance ) {
 		$instance                      = array();
 		$instance['title']             = ! empty( $new_instance['title']) ? sanitize_text_field( $new_instance['title']) : '';
-		$instance['swarmify_url']      = ! empty( $new_instance['swarmify_url']) ? esc_url_raw( $new_instance['swarmify_url']) : '';
+		$instance['swarmify_url']      = ! empty( $new_instance['swarmify_url']) ? esc_url_raw( $new_instance['swarmify_url'], array_merge( wp_allowed_protocols(), array( 'swarmify' ) ) ) : '';
 		$instance['swarmify_poster']   = ! empty( $new_instance['swarmify_poster']) ? esc_url_raw( $new_instance['swarmify_poster']) : '';
 		$instance['swarmify_autoplay'] = ! empty( $new_instance['swarmify_autoplay']) ? intval( $new_instance['swarmify_autoplay']) : 0;
 		$instance['swarmify_muted']    = ! empty( $new_instance['swarmify_muted']) ? intval( $new_instance['swarmify_muted']) : 0;

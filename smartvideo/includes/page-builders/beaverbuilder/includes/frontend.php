@@ -4,38 +4,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Disabled warning — only in BB editor, not on the frontend.
-if ( FLBuilderModel::is_builder_active() &&
-	( 'on' !== get_option( 'swarmify_status' ) || '' === get_option( 'swarmify_cdn_key', '' ) ) ) {
-	printf(
-		'<div style="background:#fcf0c0;border:1px solid #d4a72c;border-radius:4px;padding:8px 12px;margin-bottom:10px;font-size:13px;color:#6b5900">%s</div>',
-		esc_html__( 'SmartVideo is currently disabled. Go to the SmartVideo settings page to enable it.', 'swarmify' )
-	);
+if ( FLBuilderModel::is_builder_active() ) {
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- EditorNotice::render() escapes its output.
+	echo \Swarmify\Smartvideo\EditorNotice::render( \Swarmify\Smartvideo\Settings::create(), current_user_can( 'manage_options' ) );
 }
 
 // New single URL field (v2.4+).
 $swarmify_url = ! empty( $settings->video_url )
-	? \Swarmify\Smartvideo\VideoUrl::normalize( $settings->video_url )
+	? \Swarmify\Smartvideo\VideoUrl::normalize( $settings->video_url, false )
 	: '';
 
-// Backward compat: old source-type fields.
+// Backward compat: legacy 'media_library' has no case here, because the library lookup below reads the same $settings->video.
 if ( empty( $swarmify_url ) ) {
-	$video      = ! empty( $settings->video ) ? FLBuilderPhoto::get_attachment_data( $settings->video ) : null;
 	$video_type = isset( $settings->video_type ) ? $settings->video_type : '';
-	if ( 'media_library' === $video_type && isset( $video->url ) ) {
-		$swarmify_url = $video->url;
-	} elseif ( 'youtube' === $video_type ) {
-		$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings->youtube ?? '' );
+	if ( 'youtube' === $video_type ) {
+		$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings->youtube ?? '', false );
 	} elseif ( 'vimeo' === $video_type && ! empty( $settings->vimeo ) ) {
-		$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings->vimeo );
+		$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings->vimeo, false );
 	} elseif ( 'swarmify_url' === $video_type && ! empty( $settings->swarmify_url ) ) {
-		$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings->swarmify_url );
+		$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings->swarmify_url, false );
 	} elseif ( 'other_source' === $video_type && ! empty( $settings->other_source ) ) {
-		$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings->other_source );
+		$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $settings->other_source, false );
 	}
 }
 
-// Media library fallback (new modules where user picks from library).
 if ( empty( $swarmify_url ) ) {
 	$video = ! empty( $settings->video ) ? FLBuilderPhoto::get_attachment_data( $settings->video ) : null;
 	if ( isset( $video->url ) ) {
@@ -69,47 +61,38 @@ if ( empty( $swarmify_url ) ) {
 		// when the chooser is shown but no image was picked.
 		$poster_url = 'media_library' === $settings->poster ? ( $settings->poster_internal_src ?? '' ) : ( $settings->poster_external ?? '' );
 	}
-	\Swarmify\Smartvideo\SchemaCollector::add( $swarmify_url, $poster_url );
 
-	// Build attribute list — empty/disabled attrs are skipped so we never
-	// emit double-space runs inside the tag. Canonical order:
-	// src, poster, autoplay, muted, loop, controls, playsinline, width, height, class.
-	$attrs   = array();
-	$attrs[] = 'src="' . esc_url( $swarmify_url, array_merge( wp_allowed_protocols(), array( 'swarmify' ) ) ) . '"';
-	if ( ! empty( $poster_url ) ) {
-		$attrs[] = 'poster="' . esc_url( $poster_url ) . '"';
-	}
-	if ( '1' === ( $settings->autoplay ?? '' ) ) {
-		$attrs[] = 'autoplay';
-	}
-	if ( '1' === ( $settings->muted ?? '' ) ) {
-		$attrs[] = 'muted';
-	}
-	if ( '1' === ( $settings->loop ?? '' ) ) {
-		$attrs[] = 'loop';
-	}
-	if ( '1' === ( $settings->controls ?? '' ) ) {
-		$attrs[] = 'controls';
-	}
-	if ( '1' === ( $settings->inline ?? '' ) ) {
-		$attrs[] = 'playsinline';
-	}
-	$attrs[] = 'width="' . esc_attr( $sv_width ) . '"';
-	$attrs[] = 'height="' . esc_attr( $sv_height ) . '"';
-	if ( '1' === ( $settings->responsive ?? '' ) ) {
-		$attrs[] = 'class="swarm-fluid"';
+	$overlay_color = $settings->overlay_color ?? '';
+	if ( '' !== $overlay_color && '#' !== $overlay_color[0] ) {
+		$overlay_color = '#' . $overlay_color;
 	}
 
-	$smartvideo = '<smartvideo ' . implode( ' ', $attrs ) . '></smartvideo>';
+	$overlay_bg_color = $settings->overlay_bg_color ?? '';
+	if ( '' !== $overlay_bg_color && '#' !== $overlay_bg_color[0] ) {
+		$overlay_bg_color = '#' . $overlay_bg_color;
+	}
 
-	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributes are escaped at construction (esc_url/esc_attr); the facade wrapper escapes its own markup; the <smartvideo> tag is emitted deliberately, not passed through kses.
-	echo \Swarmify\Smartvideo\Facade::wrap(
-		$smartvideo,
-		array(
-			'src'      => $swarmify_url,
-			'poster'   => $poster_url,
-			'width'    => $sv_width,
-			'height'   => $sv_height,
-			'autoplay' => '1' === ( $settings->autoplay ?? '' ),
-		)
+	$atts = array(
+		'src'                => $swarmify_url,
+		'poster'             => $poster_url,
+		'width'              => $sv_width,
+		'height'             => $sv_height,
+		'tracks'             => \Swarmify\Smartvideo\CaptionTracks::from_builder( $settings->tracks ?? array() ),
+		'overlay_enabled'    => '1' === ( $settings->overlay_enabled ?? '' ) ? 'true' : 'false',
+		'overlay_text'       => $settings->overlay_text ?? '',
+		'overlay_url'        => $settings->overlay_url ?? '',
+		'overlay_color'      => $overlay_color,
+		'overlay_align'      => $settings->overlay_align ?? '',
+		'overlay_start'      => $settings->overlay_start ?? '',
+		'overlay_end'        => $settings->overlay_end ?? '',
+		'overlay_bg'         => '1' === ( $settings->overlay_bg ?? '1' ) ? 'true' : 'false',
+		'overlay_bg_color'   => $overlay_bg_color,
+		'overlay_bg_opacity' => $settings->overlay_bg_opacity ?? '',
 	);
+	foreach ( array( 'autoplay', 'muted', 'loop', 'controls', 'responsive' ) as $flag ) {
+		$atts[ $flag ] = '1' === ( $settings->$flag ?? '' ) ? 'true' : 'false';
+	}
+	$atts['playsinline'] = '1' === ( $settings->inline ?? '' ) ? 'true' : 'false';
+
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- render_tag() escapes its output.
+	echo \Swarmify\Smartvideo\Swarmify::render_tag( $atts, \Swarmify\Smartvideo\Settings::create(), array(), true );

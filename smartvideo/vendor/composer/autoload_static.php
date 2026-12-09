@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit096e08826a5304a311da4149d9a8031c
+class ComposerStaticInitb82210a7fc7cc0413461e5bb0e07db51
 {
     public static $prefixLengthsPsr4 = array (
         'S' =>
@@ -27,26 +27,37 @@ class ComposerStaticInit096e08826a5304a311da4149d9a8031c
         'Swarmify\\Smartvideo\\Admin' => __DIR__ . '/../..' . '/includes/Smartvideo/Admin.php',
         'Swarmify\\Smartvideo\\AdminWidget' => __DIR__ . '/../..' . '/includes/Smartvideo/AdminWidget.php',
         'Swarmify\\Smartvideo\\AspectRatio' => __DIR__ . '/../..' . '/includes/Smartvideo/AspectRatio.php',
+        'Swarmify\\Smartvideo\\BlockBindings' => __DIR__ . '/../..' . '/includes/Smartvideo/BlockBindings.php',
         'Swarmify\\Smartvideo\\BlockMarkup' => __DIR__ . '/../..' . '/includes/Smartvideo/BlockMarkup.php',
+        'Swarmify\\Smartvideo\\CaptionTracks' => __DIR__ . '/../..' . '/includes/Smartvideo/CaptionTracks.php',
+        'Swarmify\\Smartvideo\\CloudClient' => __DIR__ . '/../..' . '/includes/Smartvideo/CloudClient.php',
+        'Swarmify\\Smartvideo\\ContentDiscovery' => __DIR__ . '/../..' . '/includes/Smartvideo/ContentDiscovery.php',
+        'Swarmify\\Smartvideo\\CtaGate' => __DIR__ . '/../..' . '/includes/Smartvideo/CtaGate.php',
         'Swarmify\\Smartvideo\\DashboardWidget' => __DIR__ . '/../..' . '/includes/Smartvideo/DashboardWidget.php',
+        'Swarmify\\Smartvideo\\EditorNotice' => __DIR__ . '/../..' . '/includes/Smartvideo/EditorNotice.php',
         'Swarmify\\Smartvideo\\Facade' => __DIR__ . '/../..' . '/includes/Smartvideo/Facade.php',
         'Swarmify\\Smartvideo\\Kses' => __DIR__ . '/../..' . '/includes/Smartvideo/Kses.php',
         'Swarmify\\Smartvideo\\OverlayMarkup' => __DIR__ . '/../..' . '/includes/Smartvideo/OverlayMarkup.php',
+        'Swarmify\\Smartvideo\\PlayerConfig' => __DIR__ . '/../..' . '/includes/Smartvideo/PlayerConfig.php',
         'Swarmify\\Smartvideo\\PostMeta' => __DIR__ . '/../..' . '/includes/Smartvideo/PostMeta.php',
+        'Swarmify\\Smartvideo\\ReviewNotice' => __DIR__ . '/../..' . '/includes/Smartvideo/ReviewNotice.php',
         'Swarmify\\Smartvideo\\SchemaCollector' => __DIR__ . '/../..' . '/includes/Smartvideo/SchemaCollector.php',
         'Swarmify\\Smartvideo\\Settings' => __DIR__ . '/../..' . '/includes/Smartvideo/Settings.php',
         'Swarmify\\Smartvideo\\Swarmify' => __DIR__ . '/../..' . '/includes/Smartvideo/Swarmify.php',
         'Swarmify\\Smartvideo\\UploadAccelerator' => __DIR__ . '/../..' . '/includes/Smartvideo/UploadAccelerator.php',
+        'Swarmify\\Smartvideo\\Utm' => __DIR__ . '/../..' . '/includes/Smartvideo/Utm.php',
+        'Swarmify\\Smartvideo\\VideoInventory' => __DIR__ . '/../..' . '/includes/Smartvideo/VideoInventory.php',
         'Swarmify\\Smartvideo\\VideoThumbnail' => __DIR__ . '/../..' . '/includes/Smartvideo/VideoThumbnail.php',
         'Swarmify\\Smartvideo\\VideoUrl' => __DIR__ . '/../..' . '/includes/Smartvideo/VideoUrl.php',
+        'Swarmify\\Smartvideo\\WooProductVideo' => __DIR__ . '/../..' . '/includes/Smartvideo/WooProductVideo.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit096e08826a5304a311da4149d9a8031c::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit096e08826a5304a311da4149d9a8031c::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit096e08826a5304a311da4149d9a8031c::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitb82210a7fc7cc0413461e5bb0e07db51::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitb82210a7fc7cc0413461e5bb0e07db51::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitb82210a7fc7cc0413461e5bb0e07db51::$classMap;
 
         }, null, ClassLoader::class);
     }

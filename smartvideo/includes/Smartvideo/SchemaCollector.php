@@ -11,6 +11,9 @@ namespace Swarmify\Smartvideo;
  */
 class SchemaCollector {
 
+	// Keep footer rendering from waiting on unbounded remote lookups.
+	private const THUMBNAIL_LOOKUP_BUDGET = 3;
+
 	/** @var array[] Collected video entries. */
 	private static $videos = [];
 
@@ -38,20 +41,67 @@ class SchemaCollector {
 	 * @param array  $meta        Additional metadata (optional).
 	 */
 	public static function add( $src, $poster = '', $title = '', $description = '', $meta = [] ) {
-		if ( empty( $src ) ) {
+		// Excerpts summarize posts, often other posts (WPBakery grids), so their videos are not this page's.
+		if ( empty( $src ) || doing_filter( 'get_the_excerpt' ) || doing_filter( 'the_excerpt' ) ) {
 			return;
 		}
-		static $seen = [];
-		if ( isset( $seen[ $src ] ) ) {
+		if ( null !== self::registered( $src ) ) {
 			return;
 		}
-		$seen[ $src ]   = true;
 		self::$videos[] = array_merge( [
 			'src'         => $src,
 			'poster'      => $poster,
 			'title'       => $title,
 			'description' => $description,
 		], $meta );
+	}
+
+	public static function source_key( $src ) {
+		$youtube_id = VideoUrl::youtube_id( $src );
+		if ( null !== $youtube_id ) {
+			return 'youtube:' . $youtube_id;
+		}
+		if ( preg_match( VideoUrl::VIMEO_REGEX, $src, $match ) ) {
+			return 'vimeo:' . $match[1];
+		}
+		return 'url:' . $src;
+	}
+
+	/**
+	 * The contentUrl a registered source is published under, or '' when it gets no VideoObject.
+	 *
+	 * @param string $src Registered video source.
+	 * @return string
+	 */
+	public static function content_url( $src ) {
+		// swarmify:// resolves to a real URL only in the player — no
+		// contentUrl to build here.
+		if ( 0 === strpos( $src, 'swarmify://' ) ) {
+			return '';
+		}
+		return esc_url_raw( $src );
+	}
+
+	/**
+	 * Whether a registered video is published as a VideoObject: some collected video
+	 * has this source's identity (see source_key()) and a contentUrl.
+	 *
+	 * @param string $src Video source URL.
+	 * @return bool
+	 */
+	public static function is_published( $src ) {
+		$video = self::registered( $src );
+		return null !== $video && '' !== self::content_url( $video['src'] );
+	}
+
+	private static function registered( $src ) {
+		$source_key = self::source_key( $src );
+		foreach ( self::$videos as $video ) {
+			if ( self::source_key( $video['src'] ) === $source_key ) {
+				return $video;
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -107,24 +157,25 @@ class SchemaCollector {
 	 * @param string $src Video source URL.
 	 * @return string Thumbnail URL, or empty string.
 	 */
-	private static function get_video_thumbnail( $src ) {
-		if ( preg_match( VideoUrl::YT_REGEX, $src, $m ) ) {
-			return 'https://i.ytimg.com/vi/' . $m[1] . '/hqdefault.jpg';
+	private static function get_video_thumbnail( $src, &$remote_lookup_budget = null ) {
+		$youtube_id = VideoUrl::youtube_id( $src );
+		if ( null !== $youtube_id ) {
+			return 'https://i.ytimg.com/vi/' . $youtube_id . '/hqdefault.jpg';
 		}
 
 		// Vimeo: fetch thumbnail via oEmbed (cached), shared with the facade.
-		return VideoThumbnail::vimeo( $src );
+		return VideoThumbnail::vimeo( $src, $remote_lookup_budget );
 	}
 
 	/**
 	 * Output JSON-LD VideoObject(s) in the page footer.
 	 */
 	public static function output_schema() {
-		if ( 'on' !== get_option( 'swarmify_toggle_schema', 'on' ) ) {
+		if ( 'on' !== Settings::create()->get( 'swarmify_toggle_schema' ) ) {
 			return;
 		}
 
-		if ( ! is_singular() ) {
+		if ( ! is_singular() || PostMeta::is_disabled( get_queried_object_id() ) ) {
 			self::$videos = [];
 			return;
 		}
@@ -137,18 +188,19 @@ class SchemaCollector {
 		$page_title  = wp_get_document_title();
 		$upload_date = get_the_date( 'c', $post_id ) ?: gmdate( 'Y-m-d' );
 
-		$schema_items           = [];
-		static $url_to_id_cache = [];
+		$schema_items            = [];
+		static $url_to_id_cache  = [];
+		$post_description        = null;
+		$thumbnail_lookup_budget = self::THUMBNAIL_LOOKUP_BUDGET;
 		foreach ( self::$videos as $video ) {
-			$description = self::get_description_fallback( $video['description'], $post_id );
-
-			// swarmify:// resolves to a real URL only in the player — no
-			// contentUrl to build here.
-			$raw_src = $video['src'];
-			if ( 0 === strpos( $raw_src, 'swarmify://' ) ) {
-				continue;
+			if ( ! empty( $video['description'] ) ) {
+				$description = self::get_description_fallback( $video['description'], $post_id );
+			} else {
+				$post_description = $post_description ?? self::get_description_fallback( '', $post_id );
+				$description      = $post_description;
 			}
-			$content_url = esc_url_raw( $raw_src );
+
+			$content_url = self::content_url( $video['src'] );
 			if ( empty( $content_url ) ) {
 				continue;
 			}
@@ -180,7 +232,7 @@ class SchemaCollector {
 				}
 			}
 			if ( empty( $thumbnail ) ) {
-				$thumb_candidate = self::get_video_thumbnail( $video['src'] );
+				$thumb_candidate = self::get_video_thumbnail( $video['src'], $thumbnail_lookup_budget );
 				if ( ! empty( $thumb_candidate ) ) {
 					$thumbnail = esc_url_raw( $thumb_candidate );
 				}

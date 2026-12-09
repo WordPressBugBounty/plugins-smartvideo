@@ -1,10 +1,7 @@
-/**
- * SmartVideo Elementor editor — migrate old source-type fields into the new
- * unified video_url field when the widget panel is opened.
- */
 (function () {
-	// Track which element IDs we've already migrated this session.
 	const migrated = {};
+	let gateObserver = null;
+	let gateFrame = 0;
 
 	function waitForElementor() {
 		if (typeof elementor === 'undefined' || !elementor.hooks) {
@@ -15,6 +12,8 @@
 		elementor.hooks.addAction(
 			'panel/open_editor/widget/smartvideo',
 			function (panel, model) {
+				observeGatedControls();
+
 				const elId = model.get('id') || model.id;
 
 				if (migrated[elId]) {
@@ -51,11 +50,6 @@
 		);
 	}
 
-	/**
-	 * Returns the applied settings object if migration ran, false if skipped.
-	 * @param {Object} model Elementor element model.
-	 * @param {string} elId  Element ID.
-	 */
 	function migrateSettings(model, elId) {
 		const settings = model.get('settings');
 		if (!settings) {
@@ -63,12 +57,19 @@
 			return false;
 		}
 
-		if (settings.get('video_url')) {
+		if (
+			String(settings.get('video_url') || '').trim() ||
+			(settings.get('__dynamic__') || {}).video_url ||
+			'media_library' === settings.get('video_source_type')
+		) {
 			migrated[elId] = true;
 			return false;
 		}
 
-		const videoType = settings.get('video_type') || '';
+		const media = settings.get('media_library');
+		const videoType =
+			settings.get('video_type') ||
+			(media && media.url ? 'media_library' : '');
 		let derived = '';
 		let newSourceType = 'url';
 
@@ -127,12 +128,51 @@
 			}
 		}
 
-		// Fallback: direct model set.
 		for (const key in newSettings) {
 			settings.set(key, newSettings[key]);
 		}
 		migrated[elId] = true;
 		return newSettings;
+	}
+
+	// Elementor has no `disabled` argument on switcher, select, color or slider
+	// controls, so the panel disables the fields the widget tagged in PHP.
+	function disableGatedControls(controls) {
+		controls.querySelectorAll('.sv-cta-gated').forEach(function (control) {
+			control
+				.querySelectorAll('input, select, textarea, button')
+				.forEach(function (field) {
+					field.disabled = true;
+				});
+			control
+				.querySelectorAll('[tabindex]:not([tabindex="-1"])')
+				.forEach(function (field) {
+					field.setAttribute('tabindex', '-1');
+					field.setAttribute('aria-disabled', 'true');
+				});
+		});
+	}
+
+	// #elementor-controls is rebuilt on every panel tab switch without another
+	// open_editor hook, so the observer watches the whole panel.
+	function observeGatedControls() {
+		const panel = document.getElementById('elementor-panel');
+		if (gateObserver || !panel) {
+			return;
+		}
+
+		disableGatedControls(panel);
+
+		gateObserver = new MutationObserver(function () {
+			if (gateFrame) {
+				return;
+			}
+			gateFrame = requestAnimationFrame(function () {
+				gateFrame = 0;
+				disableGatedControls(panel);
+			});
+		});
+		gateObserver.observe(panel, { childList: true, subtree: true });
 	}
 
 	if (document.readyState === 'complete') {

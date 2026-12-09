@@ -27,7 +27,6 @@
     "z_index": "module.decoration.zIndex"
   },
   "module": {
-    "video_url": "videoUrl.innerContent.*",
     "video_src": "videoSource.innerContent.*",
     "media_library": "mediaLibrary.innerContent.*",
     "youtube": "youtubeUrl.innerContent.*",
@@ -45,6 +44,16 @@
     "loop": "loop.innerContent.*",
     "controls": "controls.innerContent.*",
     "playsinline": "playsinline.innerContent.*",
-    "responsive": "responsive.innerContent.*"
+    "responsive": "responsive.innerContent.*",
+    "overlay_enabled": "overlayEnabled.innerContent.*",
+    "overlay_text": "overlayText.innerContent.*",
+    "overlay_url": "overlayUrl.innerContent.*",
+    "overlay_color": "overlayColor.innerContent.*",
+    "overlay_align": "overlayAlign.innerContent.*",
+    "overlay_start": "overlayStart.innerContent.*",
+    "overlay_end": "overlayEnd.innerContent.*",
+    "overlay_bg": "overlayBg.innerContent.*",
+    "overlay_bg_color": "overlayBgColor.innerContent.*",
+    "overlay_bg_opacity": "overlayBgOpacity.innerContent.*"
   }
 }

@@ -1,15 +1,58 @@
-/* SmartVideo Elementor icon */
 .smartvideo-icon {
 	display: inline-block;
 	width: 1em;
 	height: 1em;
-	margin-left: .2em;
-	margin-right: .2em;
-	line-height: 1em;
+	margin-left: 0.2em;
+	margin-right: 0.2em;
+	line-height: 1;
 	text-align: center;
 	vertical-align: middle;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 47 47'%3E%3Cpath fill='%23ffde17' d='M23.05 0l-.006.004L23.04 0zm20.988 11.52v23.04l-21 11.52L2.04 34.56V11.52L23.045.004z'/%3E%3Cpath fill='%23333333' d='M15.52 13.43v19.39c0 2 1.32 2.87 2.93 1.93L35.5 24.82c1.62-.94 1.62-2.46 0-3.4L18.45 11.5c-.403-.238-.787-.362-1.137-.383-1.05-.062-1.793.805-1.793 2.313z'/%3E%3C/svg%3E");
+	/* stylelint-disable-next-line function-url-quotes -- the URI holds spaces and apostrophes, which an unquoted url() cannot. */
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 49 49'%3E%3Cpath fill='%23ffd84d' stroke='%236b5500' stroke-width='2' stroke-linejoin='round' d='M23.05 0l-.006.004L23.04 0zm20.988 11.52v23.04l-21 11.52L2.04 34.56V11.52L23.045.004z'/%3E%3Cpath fill='%23333333' d='M15.52 13.43v19.39c0 2 1.32 2.87 2.93 1.93L35.5 24.82c1.62-.94 1.62-2.46 0-3.4L18.45 11.5c-.403-.238-.787-.362-1.137-.383-1.05-.062-1.793.805-1.793 2.313z'/%3E%3C/svg%3E");
 	background-size: contain;
 	background-repeat: no-repeat;
 	background-position: center;
+}
+
+#elementor-panel .elementor-control-sv_cta_gate {
+	padding: 0;
+	margin-bottom: 15px;
+}
+
+#elementor-panel .elementor-control-sv_cta_gate .elementor-control-raw-html {
+	display: block;
+	padding: 12px 20px 14px;
+	border-bottom: 1px solid #e2e8f0;
+	background: #f8fafc;
+	color: #334155;
+	font-size: 12px;
+	line-height: 1.55;
+}
+
+#elementor-panel .elementor-control-sv_cta_gate a {
+	color: #8a6d00;
+	text-decoration: underline;
+}
+
+#elementor-panel .elementor-control-sv_cta_gate a:hover,
+#elementor-panel .elementor-control-sv_cta_gate a:active {
+	color: #6b5500;
+}
+
+#elementor-panel .elementor-control-sv_cta_gate a:focus-visible {
+	border-radius: 4px;
+	outline: 2px solid #6b5500;
+	outline-offset: 2px;
+}
+
+#elementor-panel .sv-cta-gated {
+	cursor: not-allowed;
+}
+
+#elementor-panel .sv-cta-gated .elementor-control-content {
+	pointer-events: none;
+}
+
+#elementor-panel .sv-cta-gated .elementor-control-input-wrapper {
+	opacity: 0.55;
 }

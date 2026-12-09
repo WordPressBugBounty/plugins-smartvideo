@@ -8,6 +8,14 @@ namespace Swarmify\Smartvideo;
 class Settings {
 	public const API_VERSION = 'v1';
 	public const PATH        = 'settings';
+	public const CDN_KEY_RE  = '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i';
+	// Must mean renderable: Facade::inline_style() emits a match verbatim, and a defined-but-invalid var suppresses the stylesheet's var() fallback.
+	// \A…\z rejects trailing newlines rather than accepting PCRE's partial end-of-string match with $.
+	public const COLOR_PATTERN = '/\A(?:#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\(\s*(?:25[0-5]|2[0-4]\d|1?\d?\d)\s*,\s*(?:25[0-5]|2[0-4]\d|1?\d?\d)\s*,\s*(?:25[0-5]|2[0-4]\d|1?\d?\d)\s*(?:,\s*(?:0|1|0?\.\d+))?\s*\)|hsla?\(\s*\d{1,3}\s*,\s*\d{1,3}%\s*,\s*\d{1,3}%\s*(?:,\s*(?:0|1|0?\.\d+))?\s*\))\z/i';
+
+	public const PLAYBACK_FLAGS = [ 'autoplay', 'muted', 'loop', 'controls', 'playsinline', 'responsive' ];
+
+	private const GA_INTERVAL_MAX = 100;
 
 	private const DEFAULTS = [
 		'swarmify_cdn_key'                    => '',
@@ -29,9 +37,9 @@ class Settings {
 		'swarmify_default_playsinline'        => 'off',
 		'swarmify_default_responsive'         => 'on',
 		'swarmify_toggle_conditional_loading' => 'standard',
+		'swarmify_toggle_deferred_loading'    => 'off',
 		'swarmify_toggle_beta_player'         => 'off',
-		// 2.4.0 ships every site on the legacy player; the new player is opt-in
-		// until a later release flips this default (staged rollout).
+		// Missing values and explicit resets retain Legacy; activation seeds Stable only on fresh sites.
 		'swarmify_toggle_legacy_player'       => 'on',
 		// Off until a player bundle honors data-swarm-no-poster; until then the
 		// facade double-fetches the poster and stacks two layers.
@@ -56,7 +64,7 @@ class Settings {
 
 	public $setting_list;
 
-	private $cache = null;
+	private $cache = [];
 
 	protected $plugin_name;
 	protected $version;
@@ -69,6 +77,15 @@ class Settings {
 		$this->plugin_name  = $plugin_name;
 		$this->version      = $version;
 		$this->setting_list = array_keys( self::DEFAULTS );
+	}
+
+	/**
+	 * WordPress-created builders and widgets cannot receive the plugin's instance.
+	 *
+	 * @return self
+	 */
+	public static function create() {
+		return new self( 'smartvideo', defined( 'SWARMIFY_PLUGIN_VERSION' ) ? SWARMIFY_PLUGIN_VERSION : '' );
 	}
 
 	/**
@@ -108,6 +125,27 @@ class Settings {
 			'sanitize_callback' => [ $this, 'sanitize_onoff' ],
 		];
 
+		$int_range = static function ( $min, $max ) {
+			return [
+				'validate_callback' => static function ( $param ) use ( $min, $max ) {
+					return '' === $param || ( is_numeric( $param ) && (int) $param >= $min && (int) $param <= $max );
+				},
+				'sanitize_callback' => static function ( $param ) {
+					return '' === $param ? '' : (int) $param;
+				},
+			];
+		};
+		$enum      = static function ( $values, $default_value ) {
+			return [
+				'validate_callback' => static function ( $param ) use ( $values ) {
+					return is_string( $param ) && ( '' === $param || in_array( $param, $values, true ) );
+				},
+				'sanitize_callback' => static function ( $param ) use ( $default_value ) {
+					return '' === $param ? $default_value : sanitize_text_field( $param );
+				},
+			];
+		};
+
 		$url_param_callbacks = [
 			'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
 				return '' === $param || ( is_string( $param ) && esc_url_raw( $param ) === $param );
@@ -115,29 +153,24 @@ class Settings {
 			'sanitize_callback' => 'esc_url_raw',
 		];
 
-		return [
+		$trimmed_text_callback = function ( $param ) {
+			return sanitize_text_field( trim( $param ) );
+		};
+
+		$args = [
 			'swarmify_cdn_key'                    => [
 				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
 					// Empty string clears the key.
-					return is_string( $param ) && ( '' === $param || preg_match( '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $param ) );
+					return is_string( $param ) && ( '' === trim( $param ) || 1 === preg_match( self::CDN_KEY_RE, trim( $param ) ) );
 				},
-				'sanitize_callback' => function ( $param ) {
-					return sanitize_text_field( trim( $param ) );
-				},
+				'sanitize_callback' => $trimmed_text_callback,
 			],
 			'swarmify_status'                     => $bool_param_callbacks,
 			'swarmify_toggle_youtube'             => $bool_param_callbacks,
 			'swarmify_toggle_youtube_cc'          => $bool_param_callbacks,
 			'swarmify_toggle_layout'              => $bool_param_callbacks,
 			'swarmify_toggle_bgvideo'             => $bool_param_callbacks,
-			'swarmify_theme_button'               => [
-				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
-					return is_string( $param ) && ( '' === $param || in_array( $param, [ 'default', 'rectangle', 'circle' ], true ) );
-				},
-				'sanitize_callback' => function ( $param ) {
-					return '' === $param ? self::DEFAULTS['swarmify_theme_button'] : sanitize_text_field( $param );
-				},
-			],
+			'swarmify_theme_button'               => $enum( [ 'default', 'rectangle', 'circle' ], self::DEFAULTS['swarmify_theme_button'] ),
 			'swarmify_toggle_uploadacceleration'  => $bool_param_callbacks,
 			'swarmify_toggle_schema'              => $bool_param_callbacks,
 			'swarmify_default_autoplay'           => $bool_param_callbacks,
@@ -149,7 +182,7 @@ class Settings {
 			'swarmify_theme_primarycolor'         => [
 				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
 					// Empty string means "use the default color"; rgba/hsla strings come from the WP ColorPicker.
-					return is_string( $param ) && ( '' === $param || preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $param ) || preg_match( '/^(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0|1|0?\.\d+))?\s*\)|hsla?\(\s*\d{1,3}\s*,\s*\d{1,3}%?\s*,\s*\d{1,3}%?\s*(,\s*(0|1|0?\.\d+))?\s*\))$/', $param ) );
+					return is_string( $param ) && ( '' === $param || preg_match( self::COLOR_PATTERN, $param ) );
 				},
 				'sanitize_callback' => function ( $param ) {
 					return '' === $param ? self::DEFAULTS['swarmify_theme_primarycolor'] : sanitize_text_field( $param );
@@ -157,47 +190,20 @@ class Settings {
 			],
 			'swarmify_watermark'                  => $url_param_callbacks,
 			'swarmify_ads_vasturl'                => $url_param_callbacks,
-			'swarmify_toggle_conditional_loading' => [
-				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
-					return is_string( $param ) && ( '' === $param || in_array( $param, [ 'off', 'standard', 'strict' ], true ) );
-				},
-				'sanitize_callback' => function ( $param ) {
-					return '' === $param ? self::DEFAULTS['swarmify_toggle_conditional_loading'] : sanitize_text_field( $param );
-				},
-			],
+			'swarmify_toggle_conditional_loading' => $enum( [ 'off', 'standard', 'strict' ], self::DEFAULTS['swarmify_toggle_conditional_loading'] ),
+			'swarmify_toggle_deferred_loading'    => $bool_param_callbacks,
 			'swarmify_toggle_beta_player'         => $bool_param_callbacks,
 			'swarmify_toggle_legacy_player'       => $bool_param_callbacks,
 			'swarmify_toggle_facade'              => $bool_param_callbacks,
 			'swarmify_theme_secondarycolor'       => [
 				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
-					return is_string( $param ) && ( '' === $param || preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $param ) || preg_match( '/^(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0|1|0?\.\d+))?\s*\)|hsla?\(\s*\d{1,3}\s*,\s*\d{1,3}%?\s*,\s*\d{1,3}%?\s*(,\s*(0|1|0?\.\d+))?\s*\))$/', $param ) );
+					return is_string( $param ) && ( '' === $param || preg_match( self::COLOR_PATTERN, $param ) );
 				},
 				'sanitize_callback' => 'sanitize_text_field',
 			],
-			'swarmify_theme_glasstint'            => [
-				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
-					return '' === $param || ( is_numeric( $param ) && (int) $param >= 0 && (int) $param <= 15 );
-				},
-				'sanitize_callback' => function ( $param ) {
-					return '' === $param ? '' : (int) $param;
-				},
-			],
-			'swarmify_theme_cornerradius'         => [
-				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
-					return '' === $param || ( is_numeric( $param ) && (int) $param >= 0 && (int) $param <= 24 );
-				},
-				'sanitize_callback' => function ( $param ) {
-					return '' === $param ? '' : (int) $param;
-				},
-			],
-			'swarmify_theme_button_radius'        => [
-				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
-					return '' === $param || ( is_numeric( $param ) && (int) $param >= 0 && (int) $param <= 24 );
-				},
-				'sanitize_callback' => function ( $param ) {
-					return '' === $param ? '' : (int) $param;
-				},
-			],
+			'swarmify_theme_glasstint'            => $int_range( 0, 15 ),
+			'swarmify_theme_cornerradius'         => $int_range( 0, 24 ),
+			'swarmify_theme_button_radius'        => $int_range( 0, 24 ),
 			'swarmify_toggle_keyboard'            => $bool_param_callbacks,
 			'swarmify_keyboard_seekstep'          => [
 				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
@@ -209,14 +215,7 @@ class Settings {
 			'swarmify_toggle_kb_fullscreen'       => $bool_param_callbacks,
 			'swarmify_toggle_kb_numbers'          => $bool_param_callbacks,
 			'swarmify_toggle_kb_captions'         => $bool_param_callbacks,
-			'swarmify_watermark_opacity'          => [
-				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
-					return '' === $param || ( is_numeric( $param ) && (int) $param >= 10 && (int) $param <= 100 );
-				},
-				'sanitize_callback' => function ( $param ) {
-					return '' === $param ? '' : (int) $param;
-				},
-			],
+			'swarmify_watermark_opacity'          => $int_range( 10, 100 ),
 			'swarmify_watermark_position'         => [
 				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
 					return '' === $param || in_array( $param, [ 'top-left', 'top-right', 'bottom-left', 'bottom-right' ], true );
@@ -226,7 +225,7 @@ class Settings {
 			'swarmify_toggle_ga'                  => $bool_param_callbacks,
 			'swarmify_ga_interval'                => [
 				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
-					return is_numeric( $param ) && (int) $param > 0;
+					return is_numeric( $param ) && (int) $param >= 1 && (int) $param <= self::GA_INTERVAL_MAX;
 				},
 				'sanitize_callback' => function ( $param ) {
 					return (int) $param;
@@ -236,15 +235,10 @@ class Settings {
 				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
 					return is_string( $param ) && 1 === preg_match( '/^(G-[A-Z0-9]{6,12})?$/', trim( $param ) );
 				},
-				'sanitize_callback' => function ( $param ) {
-					// WP skips validate_callback for a JSON null but still sanitizes it; returning null keeps the stored ID.
-					return is_string( $param ) ? sanitize_text_field( trim( $param ) ) : $param;
-				},
+				'sanitize_callback' => $trimmed_text_callback,
 			],
 			'swarmify_toggle_lazyload'            => [
-				'validate_callback' => function ( $param, $request, $key ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- REST validate_callback signature: WP always calls with (value, request, param).
-					return 'on' === $param || 'off' === $param || '' === $param;
-				},
+				'validate_callback' => [ $this, 'validate_onoff' ],
 				'sanitize_callback' => 'sanitize_text_field',
 			],
 			'_reset_keys'                         => [
@@ -256,6 +250,19 @@ class Settings {
 				},
 			],
 		];
+
+		// WP skips validate_callback for a JSON null but still sanitizes it; keeping it null makes set_plugin_settings skip it.
+		foreach ( $args as $key => $arg ) {
+			$sanitize                          = $arg['sanitize_callback'];
+			$args[ $key ]['sanitize_callback'] = function ( $param, $request, $name ) use ( $sanitize ) {
+				return null === $param ? null : call_user_func( $sanitize, $param, $request, $name );
+			};
+		}
+		return $args;
+	}
+
+	public function can_manage_settings() {
+		return current_user_can( 'manage_options' );
 	}
 
 	public function register_plugin_settings_routes() {
@@ -267,9 +274,7 @@ class Settings {
 			[
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_plugin_settings' ],
-				'permission_callback' => function () {
-					return current_user_can( 'manage_options' );
-				},
+				'permission_callback' => [ $this, 'can_manage_settings' ],
 			]
 		);
 
@@ -279,9 +284,7 @@ class Settings {
 			[
 				'methods'             => \WP_REST_Server::EDITABLE,
 				'callback'            => [ $this, 'set_plugin_settings' ],
-				'permission_callback' => function () {
-					return current_user_can( 'manage_options' );
-				},
+				'permission_callback' => [ $this, 'can_manage_settings' ],
 				'args'                => $this->update_rest_args(),
 			]
 		);
@@ -292,34 +295,63 @@ class Settings {
 			[
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_diagnostics' ],
-				'permission_callback' => function () {
-					return current_user_can( 'manage_options' );
-				},
+				'permission_callback' => [ $this, 'can_manage_settings' ],
+			]
+		);
+
+		register_rest_route(
+			$rest_namespace,
+			'videos',
+			[
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_video_inventory' ],
+				'permission_callback' => [ $this, 'can_manage_settings' ],
 			]
 		);
 	}
 	
 
 	/**
-	 * @param WP_REST_Request $request The current REST request.
-	 * @return WP_REST_Response
+	 * @param \WP_REST_Request $request The current REST request.
+	 * @return \WP_REST_Response
 	 */
 	public function get_plugin_settings( $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- REST callback signature: WP always calls with (request).
 		$data                 = $this->get_all();
 		$data['account_tier'] = ( new AccountTier( $this ) )->get();
+		$data['key_status']   = ( new AccountTier( $this ) )->key_status();
 		return new \WP_REST_Response( $data, 200 );
 	}
 
 	/**
-	 * @param WP_REST_Request $request The current REST request.
-	 * @return WP_REST_Response
+	 * @param \WP_REST_Request $request The current REST request; `refresh` bypasses the cache.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function get_video_inventory( $request ) {
+		$refresh = filter_var( $request->get_param( 'refresh' ), FILTER_VALIDATE_BOOLEAN );
+		try {
+			$inventory = VideoInventory::get( $refresh );
+		} catch ( \RuntimeException $e ) {
+			return new \WP_Error( 'smartvideo_inventory_failed', __( "Couldn't check your site for videos.", 'swarmify' ), [ 'status' => 500 ] );
+		}
+
+		return new \WP_REST_Response( $inventory, 200 );
+	}
+
+	/**
+	 * @param \WP_REST_Request $request The current REST request.
+	 * @return \WP_REST_Response
 	 */
 	public function set_plugin_settings( $request ) {
-		$reset_keys = $request->get_param( '_reset_keys' );
+		$reset_failed = false;
+		$reset_keys   = $request->get_param( '_reset_keys' );
 		if ( is_array( $reset_keys ) ) {
 			foreach ( $reset_keys as $key ) {
 				if ( in_array( $key, $this->setting_list, true ) ) {
-					delete_option( $key );
+					unset( $this->cache[ $key ] );
+					$missing = new \stdClass();
+					if ( ! delete_option( $key ) && get_option( $key, $missing ) !== $missing ) {
+						$reset_failed = true;
+					}
 				}
 			}
 		}
@@ -336,7 +368,8 @@ class Settings {
 				$params[ $key ] = $value;
 			}
 		}
-		if ( $this->update( $params ) ) {
+		$updated = $this->update( $params );
+		if ( $updated && ! $reset_failed ) {
 			return new \WP_REST_Response( array( 'success' => true ), 200 );
 		} else {
 			return new \WP_REST_Response( array( 'success' => false ), 500 );
@@ -350,13 +383,46 @@ class Settings {
 	 * @return mixed  Option value, or default/empty string when unknown.
 	 */
 	public function get( $key ) {
-		if ( null === $this->cache ) {
-			$this->cache = [];
-			foreach ( self::DEFAULTS as $k => $default ) {
-				$this->cache[ $k ] = get_option( $k, $default );
+		if ( ! array_key_exists( $key, $this->cache ) ) {
+			if ( ! array_key_exists( $key, self::DEFAULTS ) ) {
+				return '';
 			}
+			$value = get_option( $key, self::DEFAULTS[ $key ] );
+			// Intervals stored before the 1..GA_INTERVAL_MAX bound would otherwise fail the editor's validation and any resubmit.
+			if ( 'swarmify_ga_interval' === $key && is_numeric( $value ) && (int) $value > self::GA_INTERVAL_MAX ) {
+				$value = (string) self::GA_INTERVAL_MAX;
+			}
+			$this->cache[ $key ] = $value;
 		}
-		return $this->cache[ $key ] ?? ( self::DEFAULTS[ $key ] ?? '' );
+		return $this->cache[ $key ];
+	}
+
+	public function playback_defaults(): array {
+		$defaults = [];
+		foreach ( self::PLAYBACK_FLAGS as $flag ) {
+			$defaults[ $flag ] = 'on' === $this->get( 'swarmify_default_' . $flag );
+		}
+		return $defaults;
+	}
+
+	public static function playback_labels(): array {
+		return [
+			'autoplay'    => __( 'Autoplay', 'swarmify' ),
+			'muted'       => __( 'Muted', 'swarmify' ),
+			'loop'        => __( 'Loop', 'swarmify' ),
+			'controls'    => __( 'Controls', 'swarmify' ),
+			'playsinline' => __( 'Play inline', 'swarmify' ),
+			'responsive'  => __( 'Responsive', 'swarmify' ),
+		];
+	}
+
+	/**
+	 * Whether the plugin is switched on with a non-empty CDN key.
+	 *
+	 * @return bool
+	 */
+	public function is_active() {
+		return 'on' === $this->get( 'swarmify_status' ) && '' !== $this->get( 'swarmify_cdn_key' );
 	}
 
 	/**
@@ -365,10 +431,11 @@ class Settings {
 	 * @return array<string, mixed> All known setting key/value pairs.
 	 */
 	public function get_all() {
-		if ( null === $this->cache ) {
-			$this->get( $this->setting_list[0] );
+		$values = [];
+		foreach ( $this->setting_list as $key ) {
+			$values[ $key ] = $this->get( $key );
 		}
-		return $this->cache;
+		return $values;
 	}
 
 	/**
@@ -397,8 +464,22 @@ class Settings {
 				}
 			}
 		}
-		$this->cache = null;
+		$this->cache = [];
+		if ( ! empty( $options['swarmify_cdn_key'] ) ) {
+			$this->record_key_first_saved();
+		}
 		return ! $has_failure;
+	}
+
+	/**
+	 * Start the review-request clock the first time a CDN key is stored; installs that predate it start on their next admin load.
+	 *
+	 * @return void
+	 */
+	public function record_key_first_saved() {
+		if ( '' !== $this->get( 'swarmify_cdn_key' ) ) {
+			add_option( 'swarmify_key_first_saved', time(), '', false );
+		}
 	}
 
 	/**
@@ -413,7 +494,6 @@ class Settings {
 			'async-javascript/async-javascript.php'      => esc_html__( 'Async JavaScript -- may re-order script loading', 'swarmify' ),
 			'autoptimize/autoptimize.php'                => esc_html__( 'Autoptimize -- may combine or defer SmartVideo scripts', 'swarmify' ),
 			'breeze/breeze.php'                          => esc_html__( 'Cloudways Breeze -- may defer or combine scripts', 'swarmify' ),
-			'cloudflare/cloudflare.php'                  => esc_html__( 'Cloudflare -- may rewrite CDN URLs or enable Rocket Loader script deferral', 'swarmify' ),
 			'flying-press/flying-press.php'              => esc_html__( 'FlyingPress -- may delay script execution until user interaction', 'swarmify' ),
 			'hummingbird-performance/wp-hummingbird.php' => esc_html__( 'Hummingbird -- may defer or combine scripts', 'swarmify' ),
 			'jetpack-boost/jetpack-boost.php'            => esc_html__( 'Jetpack Boost -- may defer non-critical scripts', 'swarmify' ),
@@ -427,7 +507,6 @@ class Settings {
 			'swift-performance-lite/performance.php'     => esc_html__( 'Swift Performance -- may merge or defer scripts', 'swarmify' ),
 			'w3-total-cache/w3-total-cache.php'          => esc_html__( 'W3 Total Cache -- may minify or combine SmartVideo scripts', 'swarmify' ),
 			'wp-fastest-cache/wpFastestCache.php'        => esc_html__( 'WP Fastest Cache -- may combine JS files or defer loading', 'swarmify' ),
-			'wp-optimize/wp-optimize.php'                => esc_html__( 'WP-Optimize -- may defer or minify scripts', 'swarmify' ),
 			'wp-rocket/wp-rocket.php'                    => esc_html__( 'WP Rocket -- may defer or delay SmartVideo scripts', 'swarmify' ),
 			'wp-super-cache/wp-cache.php'                => esc_html__( 'WP Super Cache -- may serve cached pages with stale script references', 'swarmify' ),
 		];

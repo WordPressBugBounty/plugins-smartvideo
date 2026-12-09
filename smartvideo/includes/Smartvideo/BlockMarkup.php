@@ -66,11 +66,15 @@ class BlockMarkup {
 	public static function from_attributes( $attrs ) {
 		$is_legacy = false;
 
+		if ( array_key_exists( 'smartvideoEmbedLink', $attrs ) && ! is_string( $attrs['smartvideoEmbedLink'] ) ) {
+			unset( $attrs['smartvideoEmbedLink'] );
+		}
+
 		if ( ! array_key_exists( 'smartvideoEmbedLink', $attrs ) ) {
-			$source     = isset( $attrs['source'] ) ? $attrs['source'] : 'media_library';
+			$source     = isset( $attrs['source'] ) && is_string( $attrs['source'] ) ? $attrs['source'] : 'media_library';
 			$legacy_key = isset( self::LEGACY_SOURCE_KEYS[ $source ] ) ? self::LEGACY_SOURCE_KEYS[ $source ] : '';
 
-			if ( '' !== $legacy_key && isset( $attrs[ $legacy_key ] ) ) {
+			if ( '' !== $legacy_key && isset( $attrs[ $legacy_key ] ) && is_string( $attrs[ $legacy_key ] ) ) {
 				$attrs['smartvideoEmbedLink'] = self::frozen_embed_url( $attrs[ $legacy_key ] );
 				$is_legacy                    = true;
 			} elseif ( ! self::has_legacy_source_keys( $attrs ) ) {
@@ -78,7 +82,7 @@ class BlockMarkup {
 			}
 		}
 
-		$src = isset( $attrs['smartvideoEmbedLink'] ) ? (string) $attrs['smartvideoEmbedLink'] : '';
+		$src = isset( $attrs['smartvideoEmbedLink'] ) ? $attrs['smartvideoEmbedLink'] : '';
 		if ( '' !== $src ) {
 			$src = esc_url( $src, array_merge( wp_allowed_protocols(), array( 'swarmify' ) ) );
 		}
@@ -196,6 +200,75 @@ class BlockMarkup {
 		}
 
 		return substr_replace( $block_content, $element, $open, $length );
+	}
+
+	public static function add_tracks( $block_content, $attrs ) {
+		if ( ! is_array( $attrs ) || ! array_key_exists( 'tracks', $attrs ) ) {
+			return $block_content;
+		}
+
+		$open_match = array();
+		if ( ! preg_match( '/<smartvideo\b(?>[^<>"\']+|"[^"]*"|\'[^\']*\')*>/i', $block_content, $open_match, PREG_OFFSET_CAPTURE ) ) {
+			return $block_content;
+		}
+
+		$inner_start = $open_match[0][1] + strlen( $open_match[0][0] );
+		$close       = stripos( $block_content, '</smartvideo>', $inner_start );
+		if ( false === $close ) {
+			return $block_content;
+		}
+
+		$inner_length = $close - $inner_start;
+		$inner        = substr( $block_content, $inner_start, $inner_length );
+		$inner        = CaptionTracks::render( $attrs['tracks'] ) . self::remove_direct_tracks( $inner );
+
+		return substr_replace( $block_content, $inner, $inner_start, $inner_length );
+	}
+
+	private static function remove_direct_tracks( $content ) {
+		preg_match_all( '/<!--(?:(?!-->|<!--).)*-->|<\/?[a-z][a-z0-9:-]*\b(?>[^<>"\']+|"[^"]*"|\'[^\']*\')*>/is', $content, $tags, PREG_OFFSET_CAPTURE );
+
+		$open_elements = array();
+		$remove        = array();
+		$void_elements = array( 'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr' );
+		foreach ( $tags[0] as $match ) {
+			$tag    = $match[0];
+			$offset = $match[1];
+			if ( '<!--' === substr( $tag, 0, 4 ) || ! preg_match( '/^<(\/?)([a-z][a-z0-9:-]*)/i', $tag, $parts ) ) {
+				continue;
+			}
+
+			$name = strtolower( $parts[2] );
+			if ( '/' === $parts[1] ) {
+				if ( 'track' === $name && empty( $open_elements ) ) {
+					$remove[] = array( $offset, strlen( $tag ) );
+					continue;
+				}
+
+				for ( $index = count( $open_elements ) - 1; $index >= 0; --$index ) {
+					if ( $name === $open_elements[ $index ] ) {
+						$open_elements = array_slice( $open_elements, 0, $index );
+						break;
+					}
+				}
+				continue;
+			}
+
+			if ( 'track' === $name && empty( $open_elements ) ) {
+				$remove[] = array( $offset, strlen( $tag ) );
+				continue;
+			}
+
+			if ( ! preg_match( '/\/\s*>$/', $tag ) && ! in_array( $name, $void_elements, true ) ) {
+				$open_elements[] = $name;
+			}
+		}
+
+		for ( $index = count( $remove ) - 1; $index >= 0; --$index ) {
+			$content = substr_replace( $content, '', $remove[ $index ][0], $remove[ $index ][1] );
+		}
+
+		return $content;
 	}
 
 	private static function element_src( $element ) {

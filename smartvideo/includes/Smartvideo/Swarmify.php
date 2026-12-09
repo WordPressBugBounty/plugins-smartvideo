@@ -46,14 +46,6 @@ class Swarmify {
 	];
 
 	/**
-	 * Regex to detect YouTube/Vimeo iframes with a bare `src=` attribute.
-	 *
-	 * Requires whitespace before `src=` so lazy-loading attributes like
-	 * `data-src=` don't match.
-	 */
-	private const VIDEO_IFRAME_RE = '/<iframe[^>]*\ssrc=["\'][^"\']*(?:youtube\.com|youtu\.be|vimeo\.com|player\.vimeo\.com)[^"\']*["\']/';
-
-	/**
 	 * @since    1.0.0
 	 * @var      string    $plugin_name    The string used to uniquely identify this plugin.
 	 */
@@ -82,6 +74,11 @@ class Swarmify {
 	 */
 	protected $should_load_script = null;
 
+	protected $player_required    = false;
+	protected $page_disabled      = false;
+	protected $poster_preload     = '';
+	protected $has_autoplay_video = false;
+
 	protected $swarmdetect_handle = 'smartvideo_swarmdetect';
 
 	/**
@@ -108,6 +105,10 @@ class Swarmify {
 
 		$this->run_upgrade_migration();
 
+		add_action( 'add_option_swarmify_cdn_key', [ 'Swarmify\Smartvideo\AccountTier', 'flush_cache' ] );
+		add_action( 'update_option_swarmify_cdn_key', [ 'Swarmify\Smartvideo\AccountTier', 'flush_cache' ] );
+		add_action( 'delete_option_swarmify_cdn_key', [ 'Swarmify\Smartvideo\AccountTier', 'flush_cache' ] );
+
 		$this->load_config_from_constants();
 
 		if ( is_admin() ) {
@@ -120,97 +121,103 @@ class Swarmify {
 	}
 
 
+	private const TAG_DEFAULTS = array(
+		'src'                => '',
+		'poster'             => '',
+		'title'              => '',
+		'description'        => '',
+		'height'             => '',
+		'width'              => '',
+		'aspect_ratio'       => '',
+		'responsive'         => '',
+		'autoplay'           => '',
+		'muted'              => '',
+		'loop'               => '',
+		'controls'           => '',
+		'playsinline'        => '',
+		'preload'            => '',
+		'overlay_enabled'    => '',
+		'overlay_text'       => '',
+		'overlay_url'        => '',
+		'overlay_color'      => '',
+		'overlay_align'      => '',
+		'overlay_start'      => '',
+		'overlay_end'        => '',
+		'overlay_bg'         => 'true',
+		'overlay_bg_color'   => '',
+		'overlay_bg_opacity' => '',
+		'tracks'             => array(),
+	);
+
 	/**
 	 * Render the [smartvideo] shortcode into a <smartvideo> HTML tag.
 	 *
 	 * @param  array $atts Shortcode attributes (src, poster, dimensions, autoplay, etc.).
-	 * @return string Rendered <smartvideo> markup, or an empty placeholder when src is missing.
+	 * @return string Rendered <smartvideo> markup, or '' when src is missing.
 	 */
 	public function smartvideo_shortcode( $atts ) {
-		$atts         = shortcode_atts(
-			array(
-				'src'                => '',
-				'poster'             => '',
-				'height'             => '',
-				'width'              => '',
-				'aspect_ratio'       => '',
-				'responsive'         => '',
-				'autoplay'           => '',
-				'muted'              => '',
-				'loop'               => '',
-				'controls'           => '',
-				'playsinline'        => '',
-				'preload'            => '',
-				'overlay_enabled'    => '',
-				'overlay_text'       => '',
-				'overlay_url'        => '',
-				'overlay_color'      => '',
-				'overlay_align'      => '',
-				'overlay_start'      => '',
-				'overlay_end'        => '',
-				'overlay_bg'         => 'true',
-				'overlay_bg_color'   => '',
-				'overlay_bg_opacity' => '',
-			),
-			$atts,
-			'smartvideo'
-		);
-		$swarmify_url = $atts['src'];
+		$atts           = (array) $atts;
+		$atts['tracks'] = CaptionTracks::from_shortcode( $atts );
+		return self::render_tag( $atts, $this->settings, [], true );
+	}
+
+	/**
+	 * Render a <smartvideo> tag from raw attribute values.
+	 *
+	 * Builder integrations call this rather than assembling a [smartvideo] string:
+	 * values arrive as PHP data, so author text carrying a quote or a bracket
+	 * survives instead of having to be stripped to keep the shortcode parseable.
+	 *
+	 * @param  array    $atts           Raw attributes keyed as in TAG_DEFAULTS; absent keys take the default.
+	 * @param  Settings $settings       Supplies the site-wide playback and overlay defaults.
+	 * @param  array    $facade_context Optional facade context overrides, including priority.
+	 * @param  bool     $src_as_given   Emit src as given instead of normalized. The player names the CDN file
+	 *                                  after src, so callers that pass the URL 2.4.9 emitted must keep it.
+	 * @return string Rendered <smartvideo> markup, or '' when src is missing.
+	 */
+	public static function render_tag( array $atts, Settings $settings, array $facade_context = [], bool $src_as_given = false ) {
+		$atts         = shortcode_atts( self::TAG_DEFAULTS, $atts, 'smartvideo' );
+		$swarmify_url = VideoUrl::normalize( $atts['src'] );
 		if ( empty( $swarmify_url ) ) {
 			// Render nothing, not a placeholder — unlike the builder
 			// modules, the shortcode can't tell it is being edited.
 			return '';
 		}
 		if ( '' !== $atts['aspect_ratio'] && 'custom' !== $atts['aspect_ratio'] ) {
-			list( $width, $height ) = AspectRatio::resolve( $atts['aspect_ratio'] );
+			list( $width, $height ) = AspectRatio::resolve( $atts['aspect_ratio'], $atts['width'], $atts['height'] );
 		} else {
 			$width  = $atts['width'];
 			$height = $atts['height'];
 		}
 
-		$default_autoplay    = 'on' === $this->settings->get( 'swarmify_default_autoplay' );
-		$default_muted       = 'on' === $this->settings->get( 'swarmify_default_muted' );
-		$default_loop        = 'on' === $this->settings->get( 'swarmify_default_loop' );
-		$default_controls    = 'on' === $this->settings->get( 'swarmify_default_controls' );
-		$default_playsinline = 'on' === $this->settings->get( 'swarmify_default_playsinline' );
-		$default_responsive  = 'on' === $this->settings->get( 'swarmify_default_responsive' );
-
-		$sc_bool     = function ( $val, $default_value = false ) {
-			return '' !== $val ? 'true' === $val : $default_value;
+		$defaults    = $settings->playback_defaults();
+		$flag        = function ( $k ) use ( $atts, $defaults ) {
+			return '' !== $atts[ $k ] ? 'true' === $atts[ $k ] : $defaults[ $k ];
 		};
+		$responsive  = $flag( 'responsive' );
 		$preload_raw = '' !== $atts['preload'] ? $atts['preload'] : 'auto';
 		$preload     = in_array( $preload_raw, array( 'auto', 'metadata', 'none' ), true ) ? $preload_raw : 'auto';
 
-		$tag_attrs = [ 'src' => esc_url( $swarmify_url, array_merge( wp_allowed_protocols(), array( 'swarmify' ) ) ) ];
+		$tag_attrs = [ 'src' => esc_url( $src_as_given ? $atts['src'] : $swarmify_url, array_merge( wp_allowed_protocols(), array( 'swarmify' ) ) ) ];
 		if ( '' !== $width ) {
 			$tag_attrs['width'] = esc_attr( $width );
 		}
 		if ( '' !== $height ) {
 			$tag_attrs['height'] = esc_attr( $height );
 		}
-		if ( $sc_bool( $atts['responsive'], $default_responsive ) ) {
+		if ( $responsive ) {
 			$tag_attrs['class'] = 'swarm-fluid';
+			$style              = AspectRatio::style( $width, $height );
+			if ( '' !== $style ) {
+				$tag_attrs['style'] = $style;
+			}
 		}
-		if ( '' !== $atts['poster'] ) {
-			$tag_attrs['poster'] = esc_url( $atts['poster'] );
+		$poster = esc_url( $atts['poster'] );
+		if ( '' !== $poster ) {
+			$tag_attrs['poster'] = $poster;
 		}
 
-		$booleans = [];
-		if ( $sc_bool( $atts['autoplay'], $default_autoplay ) ) {
-			$booleans[] = 'autoplay';
-		}
-		if ( $sc_bool( $atts['muted'], $default_muted ) ) {
-			$booleans[] = 'muted';
-		}
-		if ( $sc_bool( $atts['loop'], $default_loop ) ) {
-			$booleans[] = 'loop';
-		}
-		if ( $sc_bool( $atts['controls'], $default_controls ) ) {
-			$booleans[] = 'controls';
-		}
-		if ( $sc_bool( $atts['playsinline'], $default_playsinline ) ) {
-			$booleans[] = 'playsinline';
-		}
+		$booleans = array_filter( [ 'autoplay', 'muted', 'loop', 'controls', 'playsinline' ], $flag );
 		if ( 'auto' !== $preload ) {
 			$tag_attrs['preload'] = esc_attr( $preload );
 		}
@@ -228,16 +235,9 @@ class Swarmify {
 			'overlayBgOpacity' => $atts['overlay_bg_opacity'],
 		];
 
-		$setup_array = OverlayMarkup::build(
-			$overlay_args,
-			'on' === $this->settings->get( 'swarmify_toggle_legacy_player' ),
-			( new AccountTier( $this->settings ) )->get_cached()
-		);
-		if ( null !== $setup_array ) {
-			$setup_json = wp_json_encode( $setup_array, JSON_HEX_AMP );
-			if ( false !== $setup_json ) {
-				$tag_attrs['data-swarm-setup'] = esc_attr( $setup_json );
-			}
+		$setup_attr = OverlayMarkup::setup_attr( $overlay_args, $settings );
+		if ( '' !== $setup_attr ) {
+			$tag_attrs['data-swarm-setup'] = $setup_attr;
 		}
 
 		$parts = [];
@@ -246,20 +246,21 @@ class Swarmify {
 		}
 		$parts = array_merge( $parts, $booleans );
 
-		SchemaCollector::add( $swarmify_url, '' !== $atts['poster'] ? $atts['poster'] : '' );
+		SchemaCollector::add( $swarmify_url, '' !== $atts['poster'] ? $atts['poster'] : '', $atts['title'], $atts['description'] );
 
-		$smartvideo = '<smartvideo ' . implode( ' ', $parts ) . '></smartvideo>';
+		$smartvideo = '<smartvideo ' . implode( ' ', $parts ) . '>' . CaptionTracks::render( $atts['tracks'] ) . '</smartvideo>';
 
 		return Facade::wrap(
 			$smartvideo,
-			[
-				'src'      => $swarmify_url,
-				'poster'   => $atts['poster'],
-				'width'    => $width,
-				'height'   => $height,
-				'autoplay' => $sc_bool( $atts['autoplay'], $default_autoplay ),
-			],
-			$this->settings
+			array_merge( [
+				'src'        => $swarmify_url,
+				'poster'     => $poster,
+				'width'      => $width,
+				'height'     => $height,
+				'autoplay'   => $flag( 'autoplay' ),
+				'responsive' => $responsive,
+			], $facade_context ),
+			$settings
 		);
 	}
 
@@ -272,9 +273,9 @@ class Swarmify {
 
 		if ( defined( 'SWARMIFY_CDN_KEY' ) ) {
 			$key = constant( 'SWARMIFY_CDN_KEY' );
-			if ( is_string( $key ) && preg_match( '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $key ) ) {
+			if ( is_string( $key ) && preg_match( Settings::CDN_KEY_RE, $key ) ) {
 				if ( get_option( 'swarmify_cdn_key', '' ) !== $key ) {
-					update_option( 'swarmify_cdn_key', $key );
+					$this->settings->update( [ 'swarmify_cdn_key' => $key ] );
 				}
 			}
 		}
@@ -293,9 +294,14 @@ class Swarmify {
 		add_action( 'admin_enqueue_scripts', [ $admin, 'register_scripts' ] );
 		add_action( 'admin_menu', [ $admin, 'register_page' ] );
 		add_action( 'admin_init', [ $admin, 'activation_redirect' ] );
+		add_action( 'admin_init', [ $this->settings, 'record_key_first_saved' ] );
 		add_action( 'admin_notices', [ $admin, 'admin_notices' ] );
 		add_action( 'admin_notices', [ $this, 'maybe_show_player_notice' ] );
-		add_action( 'wp_ajax_smartvideo_dismiss_player_notice', [ $this, 'dismiss_player_notice' ] );
+		add_action( 'wp_ajax_smartvideo_dismiss_notice', [ $this, 'dismiss_notice' ] );
+
+		$review_notice = new ReviewNotice( $admin, $this->settings );
+		add_action( 'admin_notices', [ $review_notice, 'render' ] );
+		add_action( 'wp_ajax_smartvideo_snooze_review_notice', [ $review_notice, 'snooze' ] );
 
 		add_action( 'media_buttons', [ $admin, 'add_video_button' ], 15 );
 		add_action( 'admin_footer', [ $admin, 'add_video_lightbox_html' ] );
@@ -306,6 +312,7 @@ class Swarmify {
 		// here; register_meta lives in the public hooks.
 		add_action( 'add_meta_boxes', [ $this->post_meta, 'add_meta_box' ] );
 		add_action( 'save_post', [ $this->post_meta, 'save_meta_box' ] );
+		add_filter( 'display_post_states', [ $this->post_meta, 'add_post_state' ], 10, 2 );
 
 		$dashboard_widget = new DashboardWidget();
 		add_action( 'wp_dashboard_setup', [ $dashboard_widget, 'register' ] );
@@ -321,20 +328,38 @@ class Swarmify {
 		add_action( 'wp_footer', [ 'Swarmify\Smartvideo\SchemaCollector', 'output_schema' ], 20 );
 		add_action( 'template_redirect', [ $this, 'check_should_load_script' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_swarmify_script' ] );
+		add_action( 'siteorigin_widgets_render_preview_sow-smartvideo', [ $this, 'enqueue_swarmify_script' ] );
+		add_action( 'smartvideo_player_required', [ $this, 'on_player_required' ] );
 		add_action( 'enqueue_block_assets', [ $this, 'enqueue_swarmify_script_admin' ] );
 		add_filter( 'wp_inline_script_attributes', [ $this, 'add_inline_swarmdetect_script_attributes' ] );
 		add_filter( 'embed_oembed_html', [ __CLASS__, 'embed_aspect_ratio_html' ], 10, 2 );
+		add_filter( 'embed_oembed_html', [ __CLASS__, 'signal_provider_embed' ], 10, 2 );
+		add_filter( 'oembed_result', [ __CLASS__, 'signal_provider_embed' ], 10, 2 );
+		add_filter( 'render_block_core/video', [ __CLASS__, 'signal_video' ] );
+		add_filter( 'wp_video_shortcode', [ __CLASS__, 'signal_video' ] );
+		foreach ( [ 'render_block_core/html', 'widget_text_content', 'widget_custom_html_content', 'the_content' ] as $hook ) {
+			add_filter( $hook, [ __CLASS__, 'signal_from_html' ], PHP_INT_MAX - 1 );
+		}
 		add_filter( 'render_block_core/embed', [ __CLASS__, 'embed_aspect_class_block' ], 10, 2 );
+		add_filter( 'elementor/frontend/builder_content_data', [ $this, 'signal_elementor_document' ] );
+		add_filter( 'elementor/element/is_dynamic_content', [ $this, 'elementor_video_is_dynamic' ], 10, 3 );
+		add_filter( 'render_block_core/embed', [ $this, 'collect_embed_schema' ], 11 );
+		add_filter( 'the_content', [ $this, 'collect_embed_schema' ], 99 );
 
 		// Admin-only, but registered here: REST requests are not is_admin().
 		add_action( 'rest_api_init', [ $this->settings, 'register_plugin_settings_routes' ] );
 
-		add_action( 'add_option_swarmify_cdn_key', [ 'Swarmify\Smartvideo\AccountTier', 'flush_cache' ] );
-		add_action( 'update_option_swarmify_cdn_key', [ 'Swarmify\Smartvideo\AccountTier', 'flush_cache' ] );
+		// Block-editor saves arrive over REST, so this can't wait for is_admin().
+		add_action( 'save_post', [ 'Swarmify\Smartvideo\VideoInventory', 'flush_on_save' ], 10, 2 );
+		add_action( 'deleted_post', [ 'Swarmify\Smartvideo\VideoInventory', 'flush_on_save' ], 10, 2 );
+		foreach ( [ 'added_post_meta', 'updated_post_meta', 'deleted_post_meta' ] as $meta_action ) {
+			add_action( $meta_action, [ 'Swarmify\Smartvideo\VideoInventory', 'flush_on_meta' ], 10, 3 );
+		}
+		add_action( 'smartvideo_fill_video_inventory', [ 'Swarmify\Smartvideo\VideoInventory', 'fill' ] );
 
-		// Must fire on REST requests too — the Gutenberg sidebar reads and
-		// writes the per-page disable toggle.
-		add_action( 'init', [ $this->post_meta, 'register_meta' ] );
+		// Must fire on REST requests too, and late enough to cover post types
+		// a theme registers on init at the default priority.
+		add_action( 'init', [ $this->post_meta, 'register_meta' ], 99 );
 
 		add_action( 'widgets_init', [ $this, 'load_widget' ] );
 
@@ -346,387 +371,55 @@ class Swarmify {
 		// Ahead of every other render_block filter: they all read the element, and
 		// on a kses-stripped post there is none until this puts it back.
 		add_filter( 'render_block_smartvideo/block-smartvideo-guten', [ $this, 'render_block_repair_body' ], 9, 2 );
+		BlockBindings::register();
+		add_filter( 'render_block_smartvideo/block-smartvideo-guten', [ $this, 'render_block_drop_empty' ], 9 );
 
+		add_filter( 'render_block_smartvideo/block-smartvideo-guten', [ $this, 'render_block_add_tracks' ], 10, 2 );
 		// Gutenberg blocks render statically, so their schema has to be read off the block output.
-		add_filter( 'render_block_smartvideo/block-smartvideo-guten', [ $this, 'collect_gutenberg_schema' ], 10, 2 );
-		add_filter( 'render_block_smartvideo/smartvideo', [ $this, 'collect_gutenberg_schema' ], 10, 2 );
+		add_filter( 'render_block_smartvideo/block-smartvideo-guten', [ $this, 'collect_gutenberg_schema' ], 10, 3 );
 		add_filter( 'render_block_smartvideo/block-smartvideo-guten', [ $this, 'render_block_add_cta' ], 11, 2 );
 		add_filter( 'render_block_smartvideo/block-smartvideo-guten', [ $this, 'render_block_add_facade' ], 12, 2 );
-		add_filter( 'render_block_smartvideo/smartvideo', [ $this, 'render_block_add_facade' ], 12, 2 );
+		add_filter( 'render_block_smartvideo/block-smartvideo-guten', [ $this, 'render_block_require_player' ], 13 );
 	}
 
 
 
-	/**
-	 * Determine whether the current page needs the SmartVideo script.
-	 * Runs on template_redirect so the queried object is available.
-	 *
-	 * Any new frontend enqueue must check $this->should_load_script
-	 * (see enqueue_swarmify_script()).
-	 */
+	/** Predicts head loading; enqueue_swarmify_script() and on_player_required() share the asset queue. */
 	public function check_should_load_script() {
-		$is_singular = is_singular();
-		$is_disabled = $is_singular && PostMeta::is_disabled();
-
-		// Conditional loading modes:
-		//   'off'      — always load (default)
-		//   'standard' — load on pages with any video content
-		//   'strict'   — load only when enabled features will act on the content
-		$mode = $this->settings->get( 'swarmify_toggle_conditional_loading' );
-
-		// Strict mode also has to know which content the player will convert
-		// on its own, not just explicit SmartVideo tags.
-		$auto_yt  = 'on' === $this->settings->get( 'swarmify_toggle_youtube' );
-		$bg_video = 'on' === $this->settings->get( 'swarmify_toggle_bgvideo' );
-
-		$contents = array();
-		$post_id  = 0;
-		if ( $is_singular ) {
-			$post = get_queried_object();
-			if ( $post instanceof \WP_Post ) {
-				$contents[] = get_post_field( 'post_content', $post->ID );
-			}
-			$post_id = get_queried_object_id();
-		} else {
-			global $wp_query;
-			if ( ! empty( $wp_query->posts ) ) {
-				foreach ( $wp_query->posts as $p ) {
-					$contents[] = $p->post_content;
-				}
-			}
+		// Both consumers (enqueue_swarmify_script, add_preconnect_link) re-check
+		// these before using the result, so scanning while the plugin is off is
+		// pure waste.
+		if ( 'on' !== $this->settings->get( 'swarmify_status' )
+			|| '' === $this->settings->get( 'swarmify_cdn_key' ) ) {
+			return;
 		}
 
-		// A synced pattern leaves only a `wp:block` ref in the post content,
-		// so pull in what it points at.
-		$contents = self::expand_block_refs( $contents );
-
-		// Page builders store their content in postmeta, not post_content.
-		$elementor_data = '';
-		$bb_data        = null;
-		$bricks_data    = null;
-		if ( $is_singular && $post_id ) {
-			if ( class_exists( '\Elementor\Plugin' ) ) {
-				$elementor_data = (string) get_post_meta( $post_id, '_elementor_data', true );
-			}
-			if ( class_exists( 'FLBuilder' ) ) {
-				$bb_raw  = get_post_meta( $post_id, '_fl_builder_data', true );
-				$bb_data = is_array( $bb_raw ) ? $bb_raw : null;
-			}
-			if ( defined( 'BRICKS_VERSION' ) ) {
-				$bricks_raw  = get_post_meta( $post_id, '_bricks_page_content_2', true );
-				$bricks_data = is_array( $bricks_raw ) ? $bricks_raw : null;
-			}
-		}
-
-		$this->should_load_script = $this->evaluate_should_load(
-			$contents,
-			$mode,
-			$auto_yt,
-			$bg_video,
-			$is_disabled,
-			$elementor_data,
-			$bb_data,
-			$bricks_data,
-			defined( '__BREAKDANCE_VERSION' )
-		);
-	}
-
-	/**
-	 * Append the content of synced patterns (wp:block refs) to the scan list.
-	 *
-	 * Patterns can nest, so newly-resolved content is queued for another pass.
-	 *
-	 * @param string[] $contents Post-content strings gathered for the scan.
-	 * @return string[] Original contents plus each referenced pattern's content.
-	 */
-	protected static function expand_block_refs( array $contents ) {
-		$seen  = array();
-		$queue = $contents;
-		while ( $queue ) {
-			$content = array_shift( $queue );
-			if ( ! is_string( $content ) ||
-				! preg_match_all( '/wp:block\s+{[^}]*"ref"\s*:\s*(\d+)/', $content, $matches ) ) {
-				continue;
-			}
-			foreach ( $matches[1] as $ref_id ) {
-				if ( isset( $seen[ $ref_id ] ) || count( $seen ) >= 20 ) {
-					continue;
-				}
-				$seen[ $ref_id ] = true;
-				$ref_content     = get_post_field( 'post_content', (int) $ref_id );
-				if ( is_string( $ref_content ) && '' !== $ref_content ) {
-					$contents[] = $ref_content;
-					$queue[]    = $ref_content;
-				}
-			}
-		}
-		return $contents;
-	}
-
-	/**
-	 * Decide whether the swarmdetect script should load for the current request,
-	 * given already-gathered context.
-	 *
-	 * @param string[]   $contents       Post-content strings to scan.
-	 * @param string     $mode           Conditional-loading mode: '', 'off', 'standard', 'strict'.
-	 * @param bool       $auto_yt        YouTube auto-convert feature enabled.
-	 * @param bool       $bg_video       Background-video auto-convert feature enabled.
-	 * @param bool       $is_disabled    Per-page disable toggle (singular pages only).
-	 * @param string     $elementor_data Raw _elementor_data JSON ('' when none / Elementor inactive).
-	 * @param array|null $bb_data        _fl_builder_data node array (null when none / Beaver inactive).
-	 * @param array|null $bricks_data    _bricks_page_content_2 element array (null when none / Bricks inactive).
-	 * @param bool       $breakdance     Breakdance is running on this site.
-	 * @return bool
-	 */
-	protected function evaluate_should_load( array $contents, $mode, $auto_yt, $bg_video, $is_disabled, $elementor_data = '', ?array $bb_data = null, ?array $bricks_data = null, $breakdance = false ) {
-		// Per-page disable wins over everything.
+		$is_singular         = is_singular();
+		$is_disabled         = $is_singular && PostMeta::is_disabled();
+		$this->page_disabled = $is_disabled;
 		if ( $is_disabled ) {
-			return false;
+			$this->player_required    = false;
+			$this->should_load_script = false;
+			$this->has_autoplay_video = false;
+			$this->poster_preload     = '';
+			return;
 		}
 
-		// Breakdance builds a page from documents this scan can't reach — other
-		// posts, wp_options presets, site-wide custom code — so it fails open.
-		if ( $breakdance ) {
-			return true;
+		$result                   = ( new ContentDiscovery( $this->settings ) )->scan_request( $is_singular );
+		$this->should_load_script = $result['should_load_script'];
+		$this->has_autoplay_video = $result['has_autoplay_video'];
+		if ( $this->should_load_script && $is_singular ) {
+			$this->poster_preload = $result['poster_preload'];
 		}
-
-		if ( 'off' === $mode ) {
-			return true;
-		}
-
-		if ( apply_filters( 'smartvideo_force_load_script', false ) ) {
-			return true;
-		}
-
-		if ( is_active_widget( false, false, 'smartvideo_widget' ) ) {
-			return true;
-		}
-
-		// --- Content scan ---
-		static $smartvideo_marker_re = '/\[smartvideo[\s\]]|\[smartvideo_divi_module|wp:smartvideo\/|<smartvideo[\s>]/';
-		static $video_url_re         = '/youtube\.com|youtu\.be|vimeo\.com/';
-		static $video_element_re     = '/<video[\s>]/i';
-		static $divi_video_re        = '/\[et_pb_video|wp:divi\/video/';
-		// The /i is safe: every sub-pattern is a lowercase marker or hostname.
-		static $standard_union_re = '/youtube\.com|youtu\.be|vimeo\.com|wp:core\/embed|\[et_pb_video|wp:divi\/video|<iframe[^>]*\ssrc=["\'][^"\']*(?:youtube\.com|youtu\.be|vimeo\.com|player\.vimeo\.com)[^"\']*["\']|<video[\s>]/i';
-
-		foreach ( $contents as $content ) {
-			if ( preg_match( $smartvideo_marker_re, $content ) ) {
-				return true;
-			}
-
-			if ( 'strict' === $mode ) {
-				if ( $auto_yt && preg_match( $video_url_re, $content ) ) {
-					return true;
-				}
-				if ( $bg_video &&
-					( preg_match( $video_element_re, $content ) ||
-						preg_match( $divi_video_re, $content ) ) ) {
-					return true;
-				}
-			}
-
-			if ( 'standard' === $mode ) {
-				if ( preg_match( $standard_union_re, $content ) ) {
-					return true;
-				}
-				// A post-content block renders another post's content, which
-				// isn't visible here, so load rather than guess.
-				if ( preg_match( '/wp:post-content/', $content ) ) {
-					return true;
-				}
-			}
-		}
-
-		// --- Builder metadata scan ---
-		// Each builder is checked against its own parsed data first, then
-		// whatever is left falls through to a string scan below.
-		$fallback_data = array();
-
-		if ( $elementor_data ) {
-			// Kept out of $fallback_data — Elementor's stored default field
-			// values would make the string scan fire on videos that aren't there.
-			$el_decoded = json_decode( $elementor_data, true );
-			if ( is_array( $el_decoded ) &&
-				$this->scan_elementor_widgets( $el_decoded, $mode, $auto_yt, $bg_video ) ) {
-				return true;
-			}
-		}
-
-		if ( is_array( $bb_data ) ) {
-			$fallback_data[] = $bb_data;
-			foreach ( $bb_data as $node ) {
-				if ( ! isset( $node->type ) || 'module' !== $node->type || ! isset( $node->settings->type ) ) {
-					continue;
-				}
-				// Beaver Builder stores either the file slug or the class
-				// name, depending on the version that saved the page.
-				if ( in_array( $node->settings->type, [ 'class-beaverbuilder-smartvideo', 'SmartVideo' ], true ) ) {
-					return true;
-				}
-				if ( 'video' === $node->settings->type ) {
-					$vtype = $node->settings->video_type ?? '';
-					if ( $bg_video && in_array( $vtype, [ 'media_library', '' ], true ) ) {
-						return true;
-					}
-					if ( $auto_yt && 'embed' === $vtype ) {
-						return true;
-					}
-					if ( 'standard' === $mode ) {
-						return true;
-					}
-				}
-			}
-		}
-
-		if ( is_array( $bricks_data ) ) {
-			$fallback_data[] = $bricks_data;
-			foreach ( $bricks_data as $element ) {
-				if ( ! isset( $element['name'] ) ) {
-					continue;
-				}
-				if ( 'smartvideo' === $element['name'] ) {
-					return true;
-				}
-				// Bricks stores a bare YouTube ID with no URL, so the
-				// string scan below would miss its own video element.
-				if ( 'video' === $element['name'] ) {
-					$vtype = $element['settings']['videoType'] ?? '';
-					if ( $bg_video && 'file' === $vtype ) {
-						return true;
-					}
-					if ( $auto_yt && in_array( $vtype, [ 'youtube', 'vimeo' ], true ) ) {
-						return true;
-					}
-					if ( 'standard' === $mode ) {
-						return true;
-					}
-				}
-			}
-		}
-
-		if ( $fallback_data ) {
-			$meta_content = '';
-			foreach ( $fallback_data as $data ) {
-				$meta_content .= maybe_serialize( $data );
-			}
-			if ( preg_match( $smartvideo_marker_re, $meta_content ) ) {
-				return true;
-			}
-
-			if ( 'strict' === $mode ) {
-				if ( $auto_yt && preg_match( $video_url_re, $meta_content ) ) {
-					return true;
-				}
-				if ( $bg_video &&
-					preg_match( $video_element_re, $meta_content ) ) {
-					return true;
-				}
-			}
-
-			if ( 'standard' === $mode ) {
-				if ( preg_match( $standard_union_re, $meta_content ) ) {
-					return true;
-				}
-			}
-		}
-
-		return false;
 	}
 
-	/**
-	 * Recursively scan Elementor widget tree for video content.
-	 *
-	 * Elementor keeps default field values (e.g. a YouTube URL) even when the
-	 * widget is set to another video type, so this checks each widget's actual
-	 * video_type rather than scanning the raw data as a string.
-	 *
-	 * @param array  $elements Elementor elements array (sections/columns/widgets).
-	 * @param string $mode     'standard' or 'strict'.
-	 * @param bool   $auto_yt  Whether YouTube auto-conversion is on.
-	 * @param bool   $bg_video Whether background video conversion is on.
-	 * @param int    $depth    Current recursion depth.
-	 * @return bool True if the script should load.
-	 */
-	private function scan_elementor_widgets( $elements, $mode, $auto_yt, $bg_video, $depth = 0 ) {
-		// Cap the depth so a hand-crafted _elementor_data tree can't blow the
-		// PHP stack on a public page render.
-		if ( $depth > 32 ) {
-			return false;
-		}
-		foreach ( $elements as $element ) {
-			$widget_type = $element['widgetType'] ?? '';
 
-			if ( 'smartvideo' === $widget_type ) {
-				return true;
-			}
-
-			if ( 'video' === $widget_type ) {
-				// Elementor defaults to 'youtube' when video_type is unset.
-				$video_type = $element['settings']['video_type'] ?? 'youtube';
-				if ( in_array( $video_type, [ 'youtube', 'vimeo' ], true ) ) {
-					if ( $auto_yt || 'standard' === $mode ) {
-						return true;
-					}
-				}
-				if ( 'hosted' === $video_type ) {
-					if ( $bg_video || 'standard' === $mode ) {
-						return true;
-					}
-				}
-			}
-
-			// These widgets can hold arbitrary video embeds — the
-			// accordion/toggle/tabs ones run shortcodes in their item content.
-			if ( in_array( $widget_type, [ 'html', 'shortcode', 'text-editor', 'accordion', 'toggle', 'tabs' ], true ) ) {
-				$settings_text = wp_json_encode( $element['settings'] ?? [] );
-				if ( strpos( $settings_text, '<smartvideo' ) !== false ||
-					strpos( $settings_text, '[smartvideo' ) !== false ) {
-					return true;
-				}
-				if ( 'standard' === $mode || $auto_yt ) {
-					if ( preg_match( '/youtube\.com|youtu\.be|vimeo\.com/', $settings_text ) ) {
-						return true;
-					}
-				}
-				if ( 'standard' === $mode || $bg_video ) {
-					if ( stripos( $settings_text, '<video' ) !== false ||
-						preg_match( self::VIDEO_IFRAME_RE, $settings_text ) ) {
-						return true;
-					}
-				}
-			}
-
-			if ( ! empty( $element['settings']['background_video_link'] ) ) {
-				if ( $bg_video || 'standard' === $mode ) {
-					return true;
-				}
-			}
-
-			if ( ! empty( $element['elements'] ) ) {
-				if ( $this->scan_elementor_widgets( $element['elements'], $mode, $auto_yt, $bg_video, $depth + 1 ) ) {
-					return true;
-				}
-			}
-		}
-		return false;
-	}
-
-	/**
-	 * Load the player for the block editor, canvas included.
-	 *
-	 * The canvas is an iframe with its own script scope, and core replays only
-	 * `enqueue_block_assets` into it (`_wp_get_iframed_editor_assets()`), so
-	 * nothing enqueued for the admin document converts the preview
-	 * <smartvideo> there — the block face collapses to 0 height. This hook
-	 * fires on both passes, which also covers cores that don't iframe.
-	 */
 	public function enqueue_swarmify_script_admin() {
-		// Fires on the front end too, where conditional loading owns the decision.
 		if ( ! is_admin() || ! Admin::is_block_editor_screen() ) {
 			return;
 		}
 
+		// enqueue_block_assets is replayed into the iframed block-editor canvas.
 		$this->enqueue_swarmify_script();
 	}
 
@@ -754,26 +447,58 @@ class Swarmify {
 	/**
 	 * Build the inline loader that injects the player bundle into the head.
 	 *
-	 * Reproduces the swarmdetect shim's SWARMIFY_LOADED guard: sites that also
-	 * carry a hand-pasted shim snippet would otherwise start two players — the
-	 * two shims used to mutually exclude each other through this same flag.
-	 *
 	 * @param  string $script_src Absolute URL of the player bundle to inject.
+	 * @param  bool   $deferred  Wait for a nearby video, interaction, or timeout before injection.
 	 * @return string JavaScript suitable for wp_add_inline_script().
 	 */
-	public static function player_loader_js( $script_src ) {
-		// Unescaped slashes keep the URL readable and greppable in page source
-		// (the release gate scripts match it there).
+	public static function player_loader_js( $script_src, $deferred = false ) {
 		$src_literal = wp_json_encode( $script_src, JSON_UNESCAPED_SLASHES );
-
-		return '(function(){if(window.SWARMIFY_LOADED){return;}window.SWARMIFY_LOADED=true;'
-			. 'var s=document.createElement("script");'
+		$inject      = 'window.SWARMIFY_LOADED=true;var s=document.createElement("script");'
 			. 's.src=' . $src_literal . ';'
 			. 's.async=true;'
 			. 's.setAttribute("data-cfasync","false");'
 			. 's.setAttribute("data-no-defer","");'
 			. 's.setAttribute("data-no-optimize","");'
-			. 'document.head.appendChild(s);})();';
+			. 'document.head.appendChild(s);';
+
+		if ( ! $deferred ) {
+			return '(function(){if(window.SWARMIFY_LOADED){return;}' . $inject . '})();';
+		}
+
+		$selector_literal = wp_json_encode( 'smartvideo,video,iframe[src*="youtube"],iframe[src*="youtu.be"],iframe[src*="vimeo"]' );
+
+		return '(function(){if(window.SWARMIFY_LOADED){return;}window.SWARMIFY_DEFERRED=true;'
+			. 'var done=false,observer=null,mutations=null,timer,selector=' . $selector_literal . ';'
+			. 'function stop(){if(observer){observer.disconnect();}if(mutations){mutations.disconnect();}'
+			. 'if(timer){clearTimeout(timer);}document.removeEventListener("pointerdown",load);'
+			. 'document.removeEventListener("keydown",load);document.removeEventListener("touchstart",load);'
+			. 'document.removeEventListener("DOMContentLoaded",start);}'
+			. 'function load(){if(done){return;}done=true;stop();if(!window.SWARMIFY_LOADED){'
+			. $inject . '}window.dispatchEvent(new window.Event("swarmify:player-requested"));}'
+			. 'function target(node){var autoplay=node.hasAttribute("autoplay");'
+			. 'if("IFRAME"===node.tagName&&!autoplay){try{autoplay='
+			. 'new URL(node.getAttribute("src"),document.baseURI).searchParams.get("autoplay")==="1";'
+			. '}catch(error){return;}}'
+			. 'if(autoplay){load();}else if(observer){observer.observe(node);}}'
+			. 'function watch(node){if(done||!node||node.nodeType!==1){return;}'
+			. 'if(node.matches&&node.matches(selector)){target(node);}'
+			. 'if(node.querySelectorAll){var found=node.querySelectorAll(selector);'
+			. 'for(var i=0;i<found.length&&!done;i++){target(found[i]);}}}'
+			. 'function start(){if(done){return;}if("IntersectionObserver" in window){'
+			. 'observer=new IntersectionObserver(function(entries){for(var i=0;i<entries.length;i++){'
+			. 'if(entries[i].isIntersecting){load();return;}}},{rootMargin:"600px"});}'
+			. 'watch(document.documentElement);if(done){return;}'
+			. 'mutations=new MutationObserver(function(records){for(var i=0;i<records.length;i++){'
+			. 'var record=records[i];if("attributes"===record.type){watch(record.target);}else{'
+			. 'var nodes=record.addedNodes;for(var j=0;j<nodes.length;j++){watch(nodes[j]);}}}});'
+			. 'mutations.observe(document.documentElement,{attributes:true,attributeFilter:["src","autoplay"],'
+			. 'childList:true,subtree:true});}'
+			. 'document.addEventListener("pointerdown",load,{once:true});'
+			. 'document.addEventListener("keydown",load,{once:true});'
+			. 'document.addEventListener("touchstart",load,{once:true,passive:true});'
+			. 'timer=setTimeout(load,10000);'
+			. 'if("loading"===document.readyState){document.addEventListener("DOMContentLoaded",start,{once:true});}'
+			. 'else{start();}})();';
 	}
 
 	/**
@@ -787,16 +512,15 @@ class Swarmify {
 	 *
 	 * @since 2.4.1
 	 *
-	 * @param  string $html Cached oEmbed markup.
-	 * @param  string $url  The embedded URL.
-	 * @return string
+	 * @param  mixed $html Cached oEmbed markup.
+	 * @param  mixed $url  The embedded URL.
+	 * @return mixed
 	 */
 	public static function embed_aspect_ratio_html( $html, $url ) {
 		if ( ! is_string( $html ) || ! is_string( $url ) ) {
 			return $html;
 		}
-		if ( ! preg_match( VideoUrl::YT_REGEX, $url )
-			&& ! preg_match( '%^https?://(?:[a-z0-9-]+\.)*vimeo\.com/%i', $url ) ) {
+		if ( ! self::is_provider_url( $url ) ) {
 			return $html;
 		}
 		$iframe = self::iframe_dimensions( $html );
@@ -823,16 +547,16 @@ class Swarmify {
 	 *
 	 * @since 2.4.2
 	 *
-	 * @param  string $block_content Rendered block markup.
-	 * @param  array  $block         Parsed block. Unused.
-	 * @return string
+	 * @param  mixed $block_content Rendered block markup.
+	 * @param  array $block         Parsed block. Unused.
+	 * @return mixed
 	 */
 	public static function embed_aspect_class_block( $block_content, $block ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- render_block_{block-name} filter signature registered with accepted_args=2; WP always passes (content, block).
 		if ( ! is_string( $block_content ) || false === strpos( $block_content, 'wp-embed-aspect-' ) ) {
 			return $block_content;
 		}
 		// This video plugin must not rewrite unrelated providers' embed markup.
-		if ( ! preg_match( self::VIDEO_IFRAME_RE, $block_content ) ) {
+		if ( ! preg_match( VideoInventory::VIDEO_IFRAME_RE, $block_content ) ) {
 			return $block_content;
 		}
 		if ( ! preg_match( '/\bwp-embed-aspect-[0-9]+-[0-9]+\b/', $block_content, $current ) ) {
@@ -844,8 +568,8 @@ class Swarmify {
 		}
 		[ , $width, $height ] = $iframe;
 
-		// Truncate like JS toFixed(2) rather than round(), whose pre-rounding turns 426x240
-		// into 16:9 where core's getClassNames drops the classes instead.
+		// Rounds the true binary value the way JS toFixed(2) does. round()'s pre-rounding
+		// turns 426x240 into 16:9, where core's getClassNames drops the classes instead.
 		$ratio  = (float) sprintf( '%.2f', $width / $height );
 		$wanted = null;
 		$found  = false;
@@ -894,289 +618,230 @@ class Swarmify {
 	 * Enqueue the swarmoptions payload and the player-bundle loader.
 	 */
 	public function enqueue_swarmify_script() {
-		$cdn_key         = $this->settings->get( 'swarmify_cdn_key' );
-		$swarmify_status = $this->settings->get( 'swarmify_status' );
+		if ( ! $this->settings->is_active() ) {
+			return;
+		}
+		// Breakdance canvas static previews reuse the facade stylesheet for the big-play button.
+		if ( self::in_breakdance_canvas() ) {
+			$this->enqueue_facade_styles();
+			return;
+		}
 
-		if ( 'on' === $swarmify_status && '' !== $cdn_key ) {
-			// Breakdance canvas static previews reuse the facade stylesheet for the big-play button.
-			// The iframe param is forgeable, so it only counts alongside edit permission.
-			if ( function_exists( 'Breakdance\isRequestFromBuilderIframe' ) && \Breakdance\isRequestFromBuilderIframe()
-				&& function_exists( 'Breakdance\Permissions\hasMinimumPermission' ) && \Breakdance\Permissions\hasMinimumPermission( 'edit' ) ) {
-				$this->enqueue_facade_styles();
+		if ( ! is_admin() && false === $this->should_load_script && ! $this->player_required ) {
+			$in_builder = ( function_exists( 'et_core_is_fb_enabled' ) && et_core_is_fb_enabled() ) ||
+				( class_exists( '\FLBuilderModel' ) && \FLBuilderModel::is_builder_active() ) ||
+				( function_exists( 'bricks_is_builder' ) && bricks_is_builder() ) ||
+				( function_exists( 'dslc_is_editor_active' ) && dslc_is_editor_active( 'access' ) ) ||
+				( function_exists( 'pagelayer_is_live' ) && pagelayer_is_live() ) ||
+				( class_exists( '\ZionBuilder\Plugin' ) && \ZionBuilder\Plugin::instance()->editor->preview->is_preview_mode() ) ||
+				( class_exists( '\Themify_Builder_Model' ) && current_user_can( 'edit_posts' ) && \Themify_Builder_Model::is_front_builder_activate() ) ||
+				( class_exists( '\Elementor\Plugin' ) && isset( $_GET['elementor-preview'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only builder-preview detection.
+			if ( ! $in_builder ) {
 				return;
 			}
+		}
+		$this->enqueue_player_assets();
+	}
 
-			if ( ! is_admin() && false === $this->should_load_script ) {
-				// Builder edit modes render as frontend pages, and their
-				// unsaved content can't be scanned, so always load there.
-				$in_builder = ( function_exists( 'et_core_is_fb_enabled' ) && et_core_is_fb_enabled() ) ||
-								( class_exists( '\FLBuilderModel' ) && \FLBuilderModel::is_builder_active() ) ||
-								( function_exists( 'bricks_is_builder' ) && bricks_is_builder() ) ||
-								( class_exists( '\Elementor\Plugin' ) && isset( $_GET['elementor-preview'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only builder-preview detection, no state change.
-				if ( ! $in_builder ) {
-					return;
-				}
-			}
+	// The iframe param is forgeable, so it only counts alongside edit permission.
+	public static function in_breakdance_canvas() {
+		return function_exists( 'Breakdance\isRequestFromBuilderIframe' ) && \Breakdance\isRequestFromBuilderIframe()
+			&& function_exists( 'Breakdance\Permissions\hasMinimumPermission' ) && \Breakdance\Permissions\hasMinimumPermission( 'edit' );
+	}
 
-			$youtube            = $this->settings->get( 'swarmify_toggle_youtube' );
-			$youtube_cc         = $this->settings->get( 'swarmify_toggle_youtube_cc' );
-			$layout             = $this->settings->get( 'swarmify_toggle_layout' );
-			$bgoptimize         = $this->settings->get( 'swarmify_toggle_bgvideo' );
-			$theme_primarycolor = $this->settings->get( 'swarmify_theme_primarycolor' );
-			$theme_button       = $this->settings->get( 'swarmify_theme_button' );
-			$watermark          = $this->settings->get( 'swarmify_watermark' );
-			$ads_vasturl        = $this->settings->get( 'swarmify_ads_vasturl' );
+	private function register_player_assets() {
+		if ( ! wp_script_is( $this->swarmdetect_handle, 'registered' ) ) {
 
-			$legacy_player = 'on' === $this->settings->get( 'swarmify_toggle_legacy_player' );
+			$swarmoptions_js = ( new PlayerConfig( $this->settings ) )->inline_script();
+			$legacy_player   = 'on' === $this->settings->get( 'swarmify_toggle_legacy_player' );
+			$bgoptimize      = $this->settings->get( 'swarmify_toggle_bgvideo' );
 
-			if ( $legacy_player ) {
-				// Configure legacy pre-2.4 `autoreplace` object
-				$autoreplaceObject                  = new \stdClass();
-				$autoreplaceObject->youtube         = ( 'on' === $youtube );
-				$autoreplaceObject->youtubecaptions = ( 'on' === $youtube_cc );
-				$autoreplaceObject->videotag        = ( 'on' === $bgoptimize );
-
-				$layout_status = ( 'on' === $layout ) ? 'iframe' : 'video';
-
-				// Configure legacy pre-2.4 `theme` object
-				$themeObject = new \stdClass();
-				if ( $theme_primarycolor ) {
-					$themeObject->primaryColor = $theme_primarycolor;
-				}
-				// Anything else is left unset, which gives the player's default
-				// hexagon button.
-				if ( 'rectangle' === $theme_button || 'circle' === $theme_button ) {
-					$themeObject->button = $theme_button;
-				}
-
-				// Configure legacy pre-2.4 `plugins` object
-				$pluginsObject = new \stdClass();
-				if ( $ads_vasturl && '' !== $ads_vasturl ) {
-					$swarmadsObject           = new \stdClass();
-					$swarmadsObject->adTagUrl = $ads_vasturl;
-					$pluginsObject->swarmads  = $swarmadsObject;
-				}
-				if ( $watermark && '' !== $watermark ) {
-					$watermarkObject          = new \stdClass();
-					$watermarkObject->file    = $watermark;
-					$watermarkObject->opacity = 0.75;
-					$watermarkObject->xpos    = 100;
-					$watermarkObject->ypos    = 100;
-					$pluginsObject->watermark = $watermarkObject;
-				}
-
-				$swarmoptions = array(
-					'swarmcdnkey'       => $cdn_key,
-					'autoreplace'       => $autoreplaceObject,
-					'theme'             => $themeObject,
-					'plugins'           => $pluginsObject,
-					'iframeReplacement' => $layout_status,
-				);
-			} else {
-				// Cached-only read: frontend renders must never HTTP to the
-				// tier endpoint; null (expired/unknown) fails open.
-				$tier   = ( new AccountTier( $this->settings ) )->get_cached();
-				$is_pro = ( 'pro' === $tier || null === $tier );
-
-				$layout_status = ( 'on' === $layout ) ? 'iframe' : 'video';
-
-				// Configure `autoreplace` object
-				$autoreplaceObject                  = new \stdClass();
-				$autoreplaceObject->youtube         = ( 'on' === $youtube );
-				$autoreplaceObject->vimeo           = ( 'on' === $youtube ); // Vimeo mirrors YouTube
-				$autoreplaceObject->youtubecaptions = ( 'on' === $youtube_cc );
-				$autoreplaceObject->videotag        = ( 'on' === $bgoptimize );
-				// The top-level `iframeReplacement` below is YouTube-only; Vimeo's
-				// mode lives here, so the one toggle has to feed both.
-				$autoreplaceObject->vimeoIframeReplacement = $layout_status;
-
-				// Configure `theme` object
-				$themeObject = new \stdClass();
-				if ( $theme_primarycolor ) {
-					$themeObject->primaryColor = $theme_primarycolor;
-				}
-
-				$secondarycolor = $this->settings->get( 'swarmify_theme_secondarycolor' );
-				if ( '' !== $secondarycolor ) {
-					$themeObject->secondaryColor = $secondarycolor;
-				}
-
-				$glasstint = $this->settings->get( 'swarmify_theme_glasstint' );
-				if ( '' !== $glasstint ) {
-					$themeObject->glassTint = (int) $glasstint;
-				}
-
-				$cornerradius = $this->settings->get( 'swarmify_theme_cornerradius' );
-				if ( '' !== $cornerradius ) {
-					$themeObject->cornerRadius = $cornerradius . 'px';
-				}
-
-				$button_radius = $this->settings->get( 'swarmify_theme_button_radius' );
-				if ( '' !== $button_radius ) {
-					$shape = $this->settings->get( 'swarmify_theme_button' );
-					if ( '' === $shape || 'default' === $shape ) {
-						$shape = 'hexagon';
-					}
-					$buttonObject               = new \stdClass();
-					$buttonObject->shape        = $shape;
-					$buttonObject->borderRadius = $button_radius . 'px';
-					$themeObject->button        = $buttonObject;
-				} elseif ( 'rectangle' === $theme_button || 'circle' === $theme_button ) {
-					$themeObject->button = $theme_button;
-				}
-
-				// Configure `plugins` object
-				$pluginsObject = new \stdClass();
-
-				if ( $ads_vasturl && '' !== $ads_vasturl ) {
-					$swarmadsObject           = new \stdClass();
-					$swarmadsObject->adTagUrl = $ads_vasturl;
-					$pluginsObject->swarmads  = $swarmadsObject;
-				}
-
-				if ( $watermark && '' !== $watermark ) {
-					$watermarkObject       = new \stdClass();
-					$watermarkObject->file = $watermark;
-
-					$opt_opacity  = $this->settings->get( 'swarmify_watermark_opacity' );
-					$opt_position = $this->settings->get( 'swarmify_watermark_position' );
-
-					$is_touched = ( '' !== $opt_opacity || '' !== $opt_position );
-
-					if ( $is_touched && $is_pro ) {
-						$watermarkObject->opacity = ( '' !== $opt_opacity ) ? (int) $opt_opacity : 75;
-						$pos_key                  = ( '' !== $opt_position ) ? $opt_position : 'bottom-right';
-						$wm_pos_map               = [
-							'top-left'     => [
-								'xpos' => 0,
-								'ypos' => 0,
-							],
-							'top-right'    => [
-								'xpos' => 100,
-								'ypos' => 0,
-							],
-							'bottom-left'  => [
-								'xpos' => 0,
-								'ypos' => 100,
-							],
-							'bottom-right' => [
-								'xpos' => 100,
-								'ypos' => 100,
-							],
-						];
-						$pos                      = $wm_pos_map[ $pos_key ] ?? $wm_pos_map['bottom-right'];
-						$watermarkObject->xpos    = $pos['xpos'];
-						$watermarkObject->ypos    = $pos['ypos'];
-					} else {
-						$watermarkObject->opacity = 0.75;
-						$watermarkObject->xpos    = 100;
-						$watermarkObject->ypos    = 100;
-					}
-
-					$pluginsObject->watermark = $watermarkObject;
-				}
-
-				$toggle_keyboard = $this->settings->get( 'swarmify_toggle_keyboard' );
-				if ( 'off' === $toggle_keyboard ) {
-					$keyboardObject          = new \stdClass();
-					$keyboardObject->enabled = false;
-					$pluginsObject->keyboard = $keyboardObject;
-				} else {
-					$keyboard_deviations = [];
-
-					$seekstep = $this->settings->get( 'swarmify_keyboard_seekstep' );
-					if ( '' !== $seekstep && '5' !== (string) $seekstep ) {
-						$keyboard_deviations['seekStep'] = (int) $seekstep;
-					}
-
-					$kb_mute = $this->settings->get( 'swarmify_toggle_kb_mute' );
-					if ( 'off' === $kb_mute ) {
-						$keyboard_deviations['enableMute'] = false;
-					}
-
-					$kb_fullscreen = $this->settings->get( 'swarmify_toggle_kb_fullscreen' );
-					if ( 'off' === $kb_fullscreen ) {
-						$keyboard_deviations['enableFullscreen'] = false;
-					}
-
-					$kb_numbers = $this->settings->get( 'swarmify_toggle_kb_numbers' );
-					if ( 'off' === $kb_numbers ) {
-						$keyboard_deviations['enableNumbers'] = false;
-					}
-
-					$kb_captions = $this->settings->get( 'swarmify_toggle_kb_captions' );
-					if ( 'off' === $kb_captions ) {
-						$keyboard_deviations['enableCaptions'] = false;
-					}
-
-					if ( ! empty( $keyboard_deviations ) ) {
-						$pluginsObject->keyboard = (object) $keyboard_deviations;
-					}
-				}
-
-				$swarmoptions = array(
-					'swarmcdnkey'       => $cdn_key,
-					'autoreplace'       => $autoreplaceObject,
-					'theme'             => $themeObject,
-					'plugins'           => $pluginsObject,
-					'iframeReplacement' => $layout_status,
-				);
-
-				$toggle_ga = $this->settings->get( 'swarmify_toggle_ga' );
-				if ( 'on' === $toggle_ga ) {
-					$gaObject                         = new \stdClass();
-					$ga_interval                      = $this->settings->get( 'swarmify_ga_interval' );
-					$gaObject->percentsPlayedInterval = ( '' !== $ga_interval ) ? (int) $ga_interval : 10;
-					$measurement_id                   = $this->settings->get( 'swarmify_ga_measurement_id' );
-					if ( '' !== $measurement_id ) {
-						$gaObject->measurementId = $measurement_id;
-					}
-					$swarmoptions['ga'] = $gaObject;
-				}
-
-				$toggle_lazyload = $this->settings->get( 'swarmify_toggle_lazyload' );
-				if ( '' !== $toggle_lazyload ) {
-					$performanceObject           = new \stdClass();
-					$performanceObject->lazyLoad = ( 'on' === $toggle_lazyload );
-					$swarmoptions['performance'] = $performanceObject;
-				}
-			}
-
-			$swarmoptions_js = 'var swarmoptions = ' . wp_json_encode( $swarmoptions ) . ';';
-
-			$use_beta_player = 'on' === $this->settings->get( 'swarmify_toggle_beta_player' );
-			$script_src      = self::player_script_src( $use_beta_player, $legacy_player );
+			$use_beta_player  = 'on' === $this->settings->get( 'swarmify_toggle_beta_player' );
+			$script_src       = self::player_script_src( $use_beta_player, $legacy_player );
+			$deferred_loading = 'on' === $this->settings->get( 'swarmify_toggle_deferred_loading' )
+				&& 'on' !== $bgoptimize && ! $this->has_autoplay_video && ! is_admin();
 
 			// Registered without a src: the handle carries the two inline
 			// scripts (swarmoptions, then the loader) and prints no tag of its
 			// own — the loader injects the bundle tag itself.
 			wp_register_script( $this->swarmdetect_handle, false, array(), $this->version, false );
-			wp_enqueue_script( $this->swarmdetect_handle );
 
 			wp_add_inline_script( $this->swarmdetect_handle, $swarmoptions_js, 'before' );
-			wp_add_inline_script( $this->swarmdetect_handle, self::player_loader_js( $script_src ) );
+			wp_add_inline_script( $this->swarmdetect_handle, self::player_loader_js( $script_src, $deferred_loading ) );
 
 			// oEmbed gives YouTube/Vimeo iframes small fixed dimensions, which
 			// they keep when swarmdetect leaves the iframe in place, so force
 			// them responsive.
 			wp_register_style( 'smartvideo-frontend', false, array(), $this->version );
-			wp_enqueue_style( 'smartvideo-frontend' );
 			wp_add_inline_style( 'smartvideo-frontend',
 				'smartvideo{display:block}'
 				. 'smartvideo.swarm-fluid{width:100%;aspect-ratio:16/9}'
+				// The player sets --player-aspect from the tag's width and height.
+				. 'video-js.swarm-fluid{display:block;position:relative;overflow:hidden;width:100%;height:auto;aspect-ratio:var(--player-aspect,16/9)}'
+				. 'video-js.swarm-fluid>.vjs-tech,video-js.swarm-fluid>.vjs-poster{position:absolute;inset:0;width:100%;height:100%}'
+				. 'video-js.swarm-fluid>.vjs-poster img{width:100%;height:100%;object-fit:contain}'
+				. 'video-js.swarm-fluid .vjs-hidden{display:none}'
 				. 'smartvideo:not(.swarm-fluid){max-width:100%}'
 				// Bricks 2.x containers are flex; its widthless element wrapper
 				// shrinks to the fluid player's 0 intrinsic width.
 				. '.brxe-smartvideo{width:100%}'
 				. 'iframe.swarm-iframe'
 				. '{ width: 100% !important; height: auto !important; aspect-ratio: auto 16/9; }'
+				. '.sv-cta-link:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #0f172a}'
 			);
 
-			$facade_active = ! $legacy_player && 'on' === $this->settings->get( 'swarmify_toggle_facade' );
-			if ( $facade_active ) {
-				$this->enqueue_facade_assets();
-			}       
+			if ( Facade::enabled( $this->settings ) ) {
+				$this->register_facade_assets();
+			}
 		}
+	}
+
+	private function enqueue_player_assets() {
+		$this->register_player_assets();
+		wp_enqueue_script( $this->swarmdetect_handle );
+		wp_enqueue_style( 'smartvideo-frontend' );
+		if ( Facade::enabled( $this->settings ) ) {
+			wp_enqueue_style( 'smartvideo-facade' );
+			wp_enqueue_script( 'smartvideo-facade' );
+		}
+	}
+
+	private function accepts_player_kind( $kind ) {
+		if ( ! $this->settings->is_active() || $this->page_disabled ) {
+			return false;
+		}
+		if ( 'strict' === $this->settings->get( 'swarmify_toggle_conditional_loading' )
+			&& ( ( 'provider' === $kind && 'on' !== $this->settings->get( 'swarmify_toggle_youtube' ) )
+				|| ( 'video' === $kind && 'on' !== $this->settings->get( 'swarmify_toggle_bgvideo' ) ) ) ) {
+			return false;
+		}
+		return true;
+	}
+
+	public function on_player_required( $kind = 'smartvideo' ) {
+		if ( ! $this->accepts_player_kind( $kind ) || self::in_breakdance_canvas() ) {
+			return;
+		}
+
+		$this->player_required = true;
+		if ( did_action( 'wp_enqueue_scripts' ) ) {
+			$this->enqueue_player_assets();
+		}
+		if ( did_action( 'wp_print_footer_scripts' ) ) {
+			$styles  = array( 'smartvideo-frontend' );
+			$scripts = array( $this->swarmdetect_handle );
+			if ( Facade::enabled( $this->settings ) ) {
+				$styles[]  = 'smartvideo-facade';
+				$scripts[] = 'smartvideo-facade';
+			}
+			wp_print_styles( $styles );
+			wp_print_scripts( $scripts );
+		}
+	}
+
+	private static function is_provider_url( $url ) {
+		return is_string( $url ) && ( preg_match( VideoUrl::YT_REGEX, VideoUrl::decode_ampersands( $url ) )
+			|| preg_match( '%^https?://(?:[a-z0-9-]+\.)*vimeo\.com/%i', $url ) );
+	}
+
+	public static function signal_provider_embed( $html, $url ) {
+		if ( is_string( $html ) && self::is_provider_url( $url ) ) {
+			do_action( 'smartvideo_player_required', 'provider' );
+		}
+		return $html;
+	}
+
+	public static function signal_video( $content ) {
+		if ( is_string( $content ) ) {
+			do_action( 'smartvideo_player_required', 'video' );
+		}
+		return $content;
+	}
+
+	public static function signal_elementor_element( $element ) {
+		if ( ! is_object( $element ) || ! method_exists( $element, 'get_data' ) ) {
+			return $element;
+		}
+		$raw = $element->get_data();
+		if ( ! is_array( $raw ) ) {
+			return $element;
+		}
+		self::signal_elementor_data( $raw );
+		return $element;
+	}
+
+	private static function signal_elementor_data( array $raw ) {
+		$provider = ContentDiscovery::elementor_element_has_provider_video( $raw );
+		$video    = 'video' === ( $raw['widgetType'] ?? '' ) && 'hosted' === ( $raw['settings']['video_type'] ?? '' );
+		$bg       = $raw['settings']['background_video_link'] ?? '';
+		if ( is_string( $bg ) && '' !== $bg ) {
+			if ( self::is_provider_url( $bg ) ) {
+				$provider = true;
+			} else {
+				$video = true;
+			}
+		}
+		if ( $provider ) {
+			do_action( 'smartvideo_player_required', 'provider' );
+		}
+		if ( $video ) {
+			do_action( 'smartvideo_player_required', 'video' );
+		}
+	}
+
+	public function signal_elementor_document( $data ) {
+		if ( ! is_array( $data ) || ( ! $this->accepts_player_kind( 'provider' ) && ! $this->accepts_player_kind( 'video' ) ) ) {
+			return $data;
+		}
+		self::signal_elementor_tree( $data );
+		return $data;
+	}
+
+	private static function signal_elementor_tree( array $elements ) {
+		foreach ( $elements as $raw ) {
+			if ( ! is_array( $raw ) ) {
+				continue;
+			}
+			self::signal_elementor_data( $raw );
+			if ( is_array( $raw['elements'] ?? null ) ) {
+				self::signal_elementor_tree( $raw['elements'] );
+			}
+		}
+	}
+
+	public function elementor_video_is_dynamic( $is_dynamic, $raw_data, $element ) {
+		if ( is_array( $raw_data ) && is_object( $element ) && 'video' === ( $raw_data['widgetType'] ?? '' ) ) {
+			if ( ContentDiscovery::elementor_element_has_provider_video( $raw_data ) && $this->accepts_player_kind( 'provider' ) ) {
+				return true;
+			}
+			if ( 'hosted' === ( $raw_data['settings']['video_type'] ?? '' ) && $this->accepts_player_kind( 'video' ) ) {
+				return true;
+			}
+		}
+		return $is_dynamic;
+	}
+
+	public static function signal_from_html( $html ) {
+		if ( ! is_string( $html ) ) {
+			return $html;
+		}
+		if ( false !== stripos( $html, '<smartvideo' ) && preg_match( '/<smartvideo[\s>]/i', $html ) ) {
+			do_action( 'smartvideo_player_required', 'smartvideo' );
+		}
+		if ( false !== stripos( $html, '<iframe' ) && preg_match( VideoInventory::VIDEO_IFRAME_RE, $html ) ) {
+			do_action( 'smartvideo_player_required', 'provider' );
+		}
+		if ( false !== stripos( $html, '<video' ) && preg_match( '/<video[\s>]/i', $html ) ) {
+			do_action( 'smartvideo_player_required', 'video' );
+		}
+		return $html;
+	}
+
+	public function render_block_require_player( $block_content ) {
+		if ( false !== stripos( $block_content, '<smartvideo' ) ) {
+			do_action( 'smartvideo_player_required', 'smartvideo' );
+		}
+		return $block_content;
 	}
 
 	/**
@@ -1209,24 +874,12 @@ class Swarmify {
 		return $attributes;
 	}
 
-	/**
-	 * Enqueue the poster-facade stylesheets.
-	 *
-	 * The vendored artifact is pinned to a swarmcdn-browser player build
-	 * (assets/facade/PIN); facade-base.css is built from src/.
-	 *
-	 * @since 2.4.0
-	 *
-	 * @return array The build/facade.asset.php metadata.
-	 */
 	private function enqueue_facade_styles() {
-		wp_enqueue_style(
-			'smartvideo-facade-artifact',
-			plugins_url( '/assets/facade/facade.84a3697.css', SMARTVIDEO_PLUGIN_FILE ),
-			array(),
-			$this->version
-		);
+		$this->register_facade_styles();
+		wp_enqueue_style( 'smartvideo-facade' );
+	}
 
+	private function register_facade_styles() {
 		$asset_path = dirname( SMARTVIDEO_PLUGIN_FILE ) . '/build/facade.asset.php';
 		$asset      = file_exists( $asset_path )
 			? require $asset_path
@@ -1235,10 +888,10 @@ class Swarmify {
 				'version'      => $this->version,
 			);
 
-		wp_enqueue_style(
+		wp_register_style(
 			'smartvideo-facade',
 			plugins_url( '/build/facade.css', SMARTVIDEO_PLUGIN_FILE ),
-			array( 'smartvideo-facade-artifact' ),
+			array(),
 			$asset['version']
 		);
 		wp_style_add_data( 'smartvideo-facade', 'rtl', 'replace' );
@@ -1246,15 +899,10 @@ class Swarmify {
 		return $asset;
 	}
 
-	/**
-	 * Enqueue the poster-facade stylesheets and handoff script.
-	 *
-	 * @since 2.4.0
-	 */
-	private function enqueue_facade_assets() {
-		$asset = $this->enqueue_facade_styles();
+	private function register_facade_assets() {
+		$asset = $this->register_facade_styles();
 
-		wp_enqueue_script(
+		wp_register_script(
 			'smartvideo-facade',
 			plugins_url( '/build/facade.js', SMARTVIDEO_PLUGIN_FILE ),
 			$asset['dependencies'],
@@ -1264,21 +912,28 @@ class Swarmify {
 	}
 
 	/**
-	 * Print preconnect/dns-prefetch link tags for the SwarmCDN asset host.
+	 * Print video-page connection hints and the first explicit poster preload.
 	 *
 	 * @return void
 	 */
 	public function add_preconnect_link() {
-		if ( false === $this->should_load_script ) {
+		if ( false === $this->should_load_script && ! $this->player_required ) {
 			return;
 		}
-		$cdn_key         = $this->settings->get( 'swarmify_cdn_key' );
-		$swarmify_status = $this->settings->get( 'swarmify_status' );
-		if ( 'on' !== $swarmify_status || '' === $cdn_key ) {
+		if ( ! $this->settings->is_active() ) {
 			return;
 		}
 		echo '<link rel="preconnect" href="https://assets.swarmcdn.com" crossorigin>' . "\n";
 		echo '<link rel="dns-prefetch" href="https://assets.swarmcdn.com">' . "\n";
+		if ( post_password_required() ) {
+			return;
+		}
+		$poster = apply_filters( 'smartvideo_preload_poster', $this->poster_preload );
+		$href   = empty( $poster ) ? '' : esc_url( $poster );
+		if ( '' !== $href ) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by esc_url() when $href is assigned
+			echo '<link rel="preload" as="image" href="' . $href . '" fetchpriority="high">' . "\n";
+		}
 	}
 
 	/** Render-time only: post_content is never rewritten, so the editor keeps flagging the block until a re-save. */
@@ -1286,28 +941,74 @@ class Swarmify {
 		return BlockMarkup::repair_body( $block_content, isset( $block['attrs'] ) ? $block['attrs'] : array() );
 	}
 
+	public function render_block_add_tracks( $block_content, $block ) {
+		return BlockMarkup::add_tracks( $block_content, isset( $block['attrs'] ) ? $block['attrs'] : array() );
+	}
+
+	/** A block with no video renders nothing, like the shortcode and the builders (render_tag). */
+	public function render_block_drop_empty( $block_content ) {
+		return preg_match( '/<smartvideo\b[^<>]*\ssrc="\s*"/i', $block_content ) ? '' : $block_content;
+	}
+
 	/**
 	 * Scan Gutenberg static block output for <smartvideo> tags and register
 	 * them with SchemaCollector. These blocks render statically, so their
 	 * output is the only place the server sees the video.
 	 */
-	public function collect_gutenberg_schema( $block_content, $block ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- render_block_{block-name} filter signature registered with accepted_args=2; WP always passes (content, block).
-		if ( preg_match( '/<smartvideo[^>]+src="([^"]*)"/', $block_content, $src_match ) ) {
-			$src = $src_match[1];
+	public function collect_gutenberg_schema( $block_content, $block, $instance = null ) {
+		$attributes = null !== $instance ? $instance->attributes : ( $block['attrs'] ?? array() );
+		$tags       = new \WP_HTML_Tag_Processor( $block_content );
+		if ( $tags->next_tag( array( 'tag_name' => 'SMARTVIDEO' ) ) ) {
+			$src = $tags->get_attribute( 'src' );
+			if ( ! is_string( $src ) ) {
+				return $block_content;
+			}
 
 			// No contentUrl for swarmify:// — the resolved CDN file is the only candidate, and publishing it hands scrapers a directly playable URL.
 			if ( 0 === strpos( $src, 'swarmify://' ) ) {
 				return $block_content;
 			}
 
-			$poster = '';
-			if ( preg_match( '/poster="([^"]*)"/', $block_content, $poster_match ) ) {
-				$poster = esc_url_raw( $poster_match[1] );
-			}
+			$poster      = $tags->get_attribute( 'poster' );
+			$title       = $attributes['seoTitle'] ?? '';
+			$description = $attributes['seoDescription'] ?? '';
 
-			SchemaCollector::add( esc_url_raw( $src ), $poster );
+			SchemaCollector::add(
+				esc_url_raw( $src ),
+				is_string( $poster ) ? esc_url_raw( $poster ) : '',
+				is_string( $title ) ? $title : '',
+				is_string( $description ) ? $description : ''
+			);
 		}
 		return $block_content;
+	}
+
+	public function collect_embed_schema( $html ) {
+		if ( ! is_string( $html ) || false === stripos( $html, '<iframe' )
+			|| is_admin() || ! is_singular() || is_feed() || wp_is_serving_rest_request()
+			|| ! $this->settings->is_active()
+			|| 'on' !== $this->settings->get( 'swarmify_toggle_youtube' )
+			|| 'on' !== $this->settings->get( 'swarmify_toggle_schema' )
+			|| PostMeta::is_disabled( get_queried_object_id() ) ) {
+			return $html;
+		}
+
+		$tags = new \WP_HTML_Tag_Processor( $html );
+		while ( $tags->next_tag( array( 'tag_name' => 'IFRAME' ) ) ) {
+			$src = $tags->get_attribute( 'src' );
+			if ( ! is_string( $src ) ) {
+				continue;
+			}
+			$src        = esc_url_raw( $src );
+			$youtube_id = VideoUrl::youtube_id( $src );
+			if ( ! ( null !== $youtube_id && preg_match( '%^(?:https?:)?//[^/]+/(?:embed|v|e)/' . $youtube_id . '(?:[?#]|$)%i', $src ) )
+				&& ! preg_match( '%^(?:https?:)?//player\.vimeo\.com/video/[0-9]+(?:[?#].*)?$%i', $src ) ) {
+				continue;
+			}
+			$title = $tags->get_attribute( 'title' );
+			SchemaCollector::add( $src, '', is_string( $title ) ? $title : '' );
+		}
+		return $html;
 	}
 
 	/**
@@ -1320,19 +1021,10 @@ class Swarmify {
 			return $block_content;
 		}
 
-		$legacy_mode = 'on' === $this->settings->get( 'swarmify_toggle_legacy_player' );
-		$cached_tier = ( new AccountTier( $this->settings ) )->get_cached();
-
-		$setup_array = OverlayMarkup::build( $block['attrs'] ?? [], $legacy_mode, $cached_tier );
-		if ( null === $setup_array ) {
+		$setup_attr = OverlayMarkup::setup_attr( $block['attrs'] ?? [], $this->settings );
+		if ( '' === $setup_attr ) {
 			return $block_content;
 		}
-
-		$setup_json = wp_json_encode( $setup_array, JSON_HEX_AMP );
-		if ( false === $setup_json ) {
-			return $block_content;
-		}
-		$setup_attr = esc_attr( $setup_json );
 
 		// preg_replace_callback: the JSON is author-controlled text — as a
 		// preg_replace() replacement string, `$`+digit in it would be eaten
@@ -1355,30 +1047,40 @@ class Swarmify {
 	 * @since 2.4.0
 	 */
 	public function render_block_add_facade( $block_content, $block ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- render_block_{block-name} filter signature registered with accepted_args=2; WP always passes (content, block).
-		if ( ! preg_match( '/<smartvideo\b[^>]*><\/smartvideo>/i', $block_content, $tag_match ) ) {
-			return $block_content;
-		}
-		$tag = $tag_match[0];
+		$close  = strripos( $block_content, '</smartvideo>' );
+		$offset = 0;
+		do {
+			if ( false === $close || ! preg_match( '/<smartvideo\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>/i', $block_content, $open, PREG_OFFSET_CAPTURE, $offset ) ) {
+				return $block_content;
+			}
+			$offset   = $open[0][1] + 1;
+			$open_end = $open[0][1] + strlen( $open[0][0] );
+		} while ( $open_end > $close );
+		$opening_tag = $open[0][0];
+		$tag_end     = stripos( $block_content, '</smartvideo>', $open_end ) + strlen( '</smartvideo>' );
+		$tag         = substr( $block_content, $open[0][1], $tag_end - $open[0][1] );
 
-		$src = preg_match( '/\ssrc="([^"]*)"/i', $tag, $m ) ? $m[1] : '';
-		if ( '' === $src ) {
+		$src = preg_match( '/\ssrc="([^"]*)"/i', $opening_tag, $m ) ? $m[1] : '';
+		if ( '' === trim( $src ) ) {
 			return $block_content;
 		}
-		$poster = preg_match( '/\sposter="([^"]*)"/i', $tag, $m ) ? $m[1] : '';
-		$width  = preg_match( '/\swidth="([^"]*)"/i', $tag, $m ) ? $m[1] : '';
-		$height = preg_match( '/\sheight="([^"]*)"/i', $tag, $m ) ? $m[1] : '';
+		$poster = preg_match( '/\sposter="([^"]*)"/i', $opening_tag, $m ) ? $m[1] : '';
+		$width  = preg_match( '/\swidth="([^"]*)"/i', $opening_tag, $m ) ? $m[1] : '';
+		$height = preg_match( '/\sheight="([^"]*)"/i', $opening_tag, $m ) ? $m[1] : '';
 		// The block's save() serializes the boolean attr as autoplay="" — match
 		// both the bare and empty-value forms.
-		$autoplay = (bool) preg_match( '/\sautoplay(?:="[^"]*")?(?=[\s>])/i', $tag );
+		$autoplay   = (bool) preg_match( '/\sautoplay(?:="[^"]*")?(?=[\s>])/i', $opening_tag );
+		$responsive = (bool) preg_match( '/\sclass="(?:[^"]*\s)?swarm-fluid[\s"]/i', $opening_tag );
 
 		$wrapped = Facade::wrap(
 			$tag,
 			[
-				'src'      => $src,
-				'poster'   => $poster,
-				'width'    => $width,
-				'height'   => $height,
-				'autoplay' => $autoplay,
+				'src'        => $src,
+				'poster'     => $poster,
+				'width'      => $width,
+				'height'     => $height,
+				'autoplay'   => $autoplay,
+				'responsive' => $responsive,
 			],
 			$this->settings
 		);
@@ -1422,48 +1124,55 @@ class Swarmify {
 	 * @since 2.4.0
 	 */
 	public function maybe_show_player_notice() {
-		if ( ! current_user_can( 'manage_options' ) || ! get_option( 'smartvideo_show_player_notice' ) ) {
+		$screen = get_current_screen();
+		if ( $screen && 'toplevel_page_SmartVideo' === $screen->id ) {
 			return;
 		}
-		if ( get_user_meta( get_current_user_id(), 'smartvideo_player_notice_dismissed', true ) ) {
+		if ( ! Admin::player_notice_pending() ) {
 			return;
 		}
-		$nonce = wp_create_nonce( 'smartvideo_dismiss_player_notice' );
-		// The same migration that sets this flag moves ex-beta sites to the new
-		// player, so the two cohorts need opposite copy.
-		$message = 'on' === $this->settings->get( 'swarmify_toggle_legacy_player' )
-			? __( 'SmartVideo keeps playing your videos on the classic player, so nothing changes on your site today. A faster new player is ready whenever you are — set "Player version" to Stable in SmartVideo settings to switch over.', 'swarmify' )
-			: __( 'SmartVideo now plays your videos on the new player — the one you were testing as the beta player, no longer a beta. If you need the old behavior back, set "Player version" to Legacy in SmartVideo settings.', 'swarmify' );
 		?>
-		<div class="notice notice-info is-dismissible" id="smartvideo-player-notice" data-nonce="<?php echo esc_attr( $nonce ); ?>">
-			<p><?php echo esc_html( $message ); ?></p>
+		<div class="notice notice-info is-dismissible" data-smartvideo-notice="player" data-nonce="<?php echo esc_attr( wp_create_nonce( 'smartvideo_dismiss_notice' ) ); ?>">
+			<p>
+			<?php
+			// The same migration that sets this flag moves ex-beta sites to the new
+			// player, so the two cohorts need opposite copy.
+			printf(
+				'on' === $this->settings->get( 'swarmify_toggle_legacy_player' )
+					/* translators: 1: opening <a> tag, 2: closing </a> */
+					? esc_html__( 'SmartVideo still plays your videos on the classic player, so nothing has changed on your site. A faster new player is ready: set Player → Version to Stable. %1$sOpen player settings%2$s', 'swarmify' )
+					/* translators: 1: opening <a> tag, 2: closing </a> */
+					: esc_html__( 'SmartVideo now plays your videos on the new player you tested as the beta. To go back to the classic player, set Player → Version to Legacy. %1$sOpen player settings%2$s', 'swarmify' ),
+				'<a href="' . esc_url( admin_url( 'admin.php?page=SmartVideo.php#sv-group-player' ) ) . '">',
+				'</a>'
+			);
+			?>
+			</p>
 		</div>
-		<script>
-		document.addEventListener( 'click', function ( e ) {
-			var notice = document.getElementById( 'smartvideo-player-notice' );
-			if ( ! notice || ! e.target.closest || ! e.target.closest( '#smartvideo-player-notice .notice-dismiss' ) ) {
-				return;
-			}
-			var body = new URLSearchParams();
-			body.append( 'action', 'smartvideo_dismiss_player_notice' );
-			body.append( '_ajax_nonce', notice.getAttribute( 'data-nonce' ) );
-			fetch( window.ajaxurl, { method: 'POST', credentials: 'same-origin', body: body } ).catch( function () {} );
-		} );
-		</script>
 		<?php
+		Admin::print_notice_dismiss_script();
 	}
 
 	/**
-	 * Persist per-user dismissal of the player-update notice.
+	 * Persist per-user dismissal of a SmartVideo notice (the player update, auto-conversion suggestion, review request, setup reminder, or no-video reminder).
+	 *
+	 * Responds with JSON success only once the dismissal is stored, so callers can tell a saved choice from a failed one.
 	 *
 	 * @since 2.4.0
 	 */
-	public function dismiss_player_notice() {
-		check_ajax_referer( 'smartvideo_dismiss_player_notice' );
-		if ( current_user_can( 'manage_options' ) ) {
-			update_user_meta( get_current_user_id(), 'smartvideo_player_notice_dismissed', 1 );
+	public function dismiss_notice() {
+		check_ajax_referer( 'smartvideo_dismiss_notice' );
+		$notice = isset( $_POST['notice'] ) ? sanitize_key( wp_unslash( $_POST['notice'] ) ) : '';
+		if ( ! current_user_can( 'manage_options' ) || ! in_array( $notice, array( 'player', 'autoconvert', 'review', 'setup', 'novideo' ), true ) ) {
+			wp_send_json_error( null, 403 );
 		}
-		wp_die();
+		$user_id  = get_current_user_id();
+		$meta_key = 'smartvideo_' . $notice . '_notice_dismissed';
+		// update_user_meta() also returns false when the value is already stored.
+		if ( false === update_user_meta( $user_id, $meta_key, 1 ) && ! get_user_meta( $user_id, $meta_key, true ) ) {
+			wp_send_json_error( null, 500 );
+		}
+		wp_send_json_success();
 	}
 
 	/**

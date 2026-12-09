@@ -82,17 +82,10 @@ class Admin {
 			true
 		);
 
-		wp_enqueue_style(
-			'smartvideo-google-fonts',
-			'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
-			array(),
-			$this->version
-		);
-
 		wp_register_style(
 			self::ADMIN_HANDLE,
 			plugins_url( '/build/index.css', SMARTVIDEO_PLUGIN_FILE ),
-			array( 'wp-components', 'smartvideo-google-fonts' ),
+			array( 'wp-components' ),
 			$this->version
 		);
 		wp_style_add_data( self::ADMIN_HANDLE, 'rtl', 'replace' );
@@ -109,14 +102,25 @@ class Admin {
 			'smartvideoPlugin',
 			array(
 				'baseUrl'         => plugins_url( '', SMARTVIDEO_PLUGIN_FILE ),
+				'siteUrl'         => home_url(),
 				'assetUrl'        => plugins_url( '/assets', SMARTVIDEO_PLUGIN_FILE ),
 				'settingsUrl'     => $this->settings->url(),
+				'dashboardUrl'    => CloudClient::dashboard_url(),
+				'accountUrl'      => CloudClient::dashboard_url( 'account' ),
+				'libraryUrl'      => CloudClient::dashboard_url( 'library' ),
+				'playerUrl'       => CloudClient::dashboard_url( 'player' ),
+				'analyticsUrl'    => CloudClient::dashboard_url( 'analytics' ),
+				'newPageUrl'      => admin_url( 'post-new.php?post_type=page' ),
 				'initialSettings' => $this->settings->get_all(),
 				'playerScriptSrc' => Swarmify::player_script_src(
 					'on' === $this->settings->get( 'swarmify_toggle_beta_player' ),
 					'on' === $this->settings->get( 'swarmify_toggle_legacy_player' )
 				),
 				'accountTier'     => $account_tier,
+				'keyStatus'       => ( new AccountTier( $this->settings ) )->key_status(),
+				'playerNotice'    => self::player_notice_pending(),
+				'noticeNonce'     => wp_create_nonce( 'smartvideo_dismiss_notice' ),
+				'reviewKeySaved'  => $this->review_key_saved_at(),
 				'version'         => $this->version,
 				'textDomain'      => 'swarmify',
 				// Prefills the support beacon's contact fields on swarmify.com.
@@ -124,6 +128,23 @@ class Admin {
 				'userEmail'       => $current_user->user_email,
 			)
 		);
+	}
+
+	public static function player_notice_pending(): bool {
+		return current_user_can( 'manage_options' ) && get_option( 'smartvideo_show_player_notice' ) && ! get_user_meta( get_current_user_id(), 'smartvideo_player_notice_dismissed', true );
+	}
+
+	/**
+	 * When the CDN key was first saved, as a Unix timestamp; 0 if unknown, or if this user dismissed or snoozed the review request.
+	 *
+	 * @return int
+	 */
+	public function review_key_saved_at() {
+		$saved_at = (int) get_option( 'swarmify_key_first_saved', 0 );
+		if ( ! $saved_at || get_user_meta( get_current_user_id(), 'smartvideo_review_notice_dismissed', true ) || (int) get_user_meta( get_current_user_id(), 'smartvideo_review_notice_snoozed_until', true ) > time() ) {
+			return 0;
+		}
+		return $saved_at;
 	}
 
 	/**
@@ -173,18 +194,34 @@ EOSVG;
 		return $screen && $screen->is_block_editor();
 	}
 
+	private static function is_classic_editor_screen( $page ) {
+		return in_array( $page, array( 'post.php', 'post-new.php' ), true ) && ! self::is_block_editor_screen();
+	}
+
 	/**
-	 * Enqueue classic editor styles on post edit screens.
+	 * Whether this admin screen renders classic SmartVideo UI (the editor dialog
+	 * or the SmartVideo widget form), which share swarmify-admin.css/.js.
+	 *
+	 * @param  string $hook Current admin page hook suffix.
+	 * @return bool
+	 */
+	private static function needs_classic_admin_assets( $hook ) {
+		// The widgets screen reports itself as a block editor since WP 5.8, yet it
+		// still renders the legacy widget form, so it must not consult that flag.
+		if ( in_array( $hook, array( 'widgets.php', 'customize.php' ), true ) ) {
+			return true;
+		}
+
+		return self::is_classic_editor_screen( $hook );
+	}
+
+	/**
 	 *
 	 * @param  string $hook Current admin page hook suffix.
 	 * @return void
 	 */
 	public function enqueue_classic_editor_styles( $hook ) {
-		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
-			return;
-		}
-
-		if ( self::is_block_editor_screen() ) {
+		if ( ! self::needs_classic_admin_assets( $hook ) ) {
 			return;
 		}
 
@@ -200,27 +237,25 @@ EOSVG;
 	 * @return void
 	 */
 	public function enqueue_classic_editor_scripts( $hook ) {
-		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		if ( ! self::needs_classic_admin_assets( $hook ) ) {
 			return;
 		}
 
-		if ( self::is_block_editor_screen() ) {
-			return;
-		}
+		$script_asset_path = dirname( SMARTVIDEO_PLUGIN_FILE ) . '/build/swarmify-admin.asset.php';
+		$script_asset      = file_exists( $script_asset_path )
+			? require $script_asset_path
+			: array(
+				'dependencies' => array(),
+				'version'      => $this->version,
+			);
 
-		wp_enqueue_script( self::CLASSIC_EDITOR_HANDLE, plugin_dir_url( __FILE__ ) . 'js/swarmify-admin.js', array( 'jquery', 'wp-color-picker' ), $this->version, false );
+		wp_enqueue_script( self::CLASSIC_EDITOR_HANDLE, plugins_url( '/build/swarmify-admin.js', SMARTVIDEO_PLUGIN_FILE ), array_merge( array( 'jquery', 'wp-color-picker', 'wp-i18n' ), $script_asset['dependencies'] ), $script_asset['version'], false );
+		wp_set_script_translations( self::CLASSIC_EDITOR_HANDLE, 'swarmify' );
 
 		wp_localize_script(
 			self::CLASSIC_EDITOR_HANDLE,
 			'smartvideoDefaults',
-			array(
-				'autoplay'    => ( 'on' === $this->settings->get( 'swarmify_default_autoplay' ) ),
-				'muted'       => ( 'on' === $this->settings->get( 'swarmify_default_muted' ) ),
-				'loop'        => ( 'on' === $this->settings->get( 'swarmify_default_loop' ) ),
-				'controls'    => ( 'on' === $this->settings->get( 'swarmify_default_controls' ) ),
-				'playsinline' => ( 'on' === $this->settings->get( 'swarmify_default_playsinline' ) ),
-				'responsive'  => ( 'on' === $this->settings->get( 'swarmify_default_responsive' ) ),
-			)
+			$this->settings->playback_defaults()
 		);
 	}
 
@@ -242,59 +277,132 @@ EOSVG;
 
 
 
-	/**
-	 * Render dismissible admin notices when the CDN key is missing or features are disabled.
-	 *
-	 * @return void
-	 */
 	public function admin_notices() {
-		// Don't show notices on the SmartVideo settings page itself.
-		$screen = get_current_screen();
-		if ( $screen && 'toplevel_page_SmartVideo' === $screen->id ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		// The settings page shows this state itself and updates it live.
+		$screen    = get_current_screen();
+		$screen_id = $screen ? $screen->id : '';
+		if ( 'toplevel_page_SmartVideo' === $screen_id ) {
 			return;
 		}
 
 		$cdn_key      = $this->settings->get( 'swarmify_cdn_key' );
-		$status       = $this->settings->get( 'swarmify_status' );
-		$settings_url = esc_url( admin_url( 'admin.php?page=SmartVideo.php' ) );
+		$settings_url = admin_url( 'admin.php?page=SmartVideo.php' );
 
-		if ( '' === $cdn_key ) {
+		if ( ! $this->settings->is_active() ) {
+			if ( ! in_array( $screen_id, array( 'dashboard', 'plugins' ), true ) ) {
+				return;
+			}
+			if ( '' === $cdn_key ) {
+				if ( get_user_meta( get_current_user_id(), 'smartvideo_setup_notice_dismissed', true ) ) {
+					return;
+				}
+
+				printf(
+					'<div class="notice notice-warning is-dismissible" data-smartvideo-notice="setup" data-nonce="%s"><p>%s</p></div>',
+					esc_attr( wp_create_nonce( 'smartvideo_dismiss_notice' ) ),
+					sprintf(
+						/* translators: 1: opening <a> tag, 2: closing </a> */
+						esc_html__( 'Connect your Swarmify account to start playing videos with SmartVideo. %1$sConnect account%2$s', 'swarmify' ),
+						'<a href="' . esc_url( $settings_url ) . '">',
+						'</a>'
+					)
+				);
+				self::print_notice_dismiss_script();
+				return;
+			}
+
 			printf(
-				'<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
+				'<div class="notice notice-warning"><p>%s</p></div>',
 				sprintf(
-					/* translators: 1: opening <strong>, 2: closing </strong>, 3: opening <a> tag, 4: closing </a> */
-					esc_html__( '%1$sSmartVideo%2$s needs your CDN key to work. %3$sSet it up now%4$s', 'swarmify' ),
-					'<strong>',
-					'</strong>',
+					/* translators: 1: opening <a> tag, 2: closing </a> */
+					esc_html__( 'SmartVideo is turned off, so videos added with SmartVideo are hidden from visitors. %1$sTurn it on%2$s', 'swarmify' ),
 					'<a href="' . esc_url( $settings_url ) . '">',
 					'</a>'
 				)
 			);
-		} elseif ( 'on' !== $status ) {
-			printf(
-				'<div class="notice notice-info is-dismissible"><p>%s</p></div>',
-				sprintf(
-					/* translators: 1: opening <strong>, 2: closing </strong>, 3: opening <a> tag, 4: closing </a> */
-					esc_html__( '%1$sSmartVideo%2$s is currently disabled. %3$sEnable it%4$s to start optimizing your videos.', 'swarmify' ),
-					'<strong>',
-					'</strong>',
-					'<a href="' . esc_url( $settings_url ) . '">',
-					'</a>'
-				)
-			);
-		} elseif ( 'on' !== $this->settings->get( 'swarmify_toggle_youtube' ) ) {
-			printf(
-				'<div class="notice notice-info is-dismissible"><p>%s</p></div>',
-				sprintf(
-					/* translators: 1: opening <strong>, 2: closing </strong>, 3: opening <a> tag, 4: closing </a> */
-					esc_html__( '%1$sSmartVideo%2$s can automatically replace YouTube and Vimeo embeds with a faster, ad-free player. %3$sTurn it on%4$s', 'swarmify' ),
-					'<strong>',
-					'</strong>',
-					'<a href="' . esc_url( $settings_url ) . '">',
-					'</a>'
-				)
-			);
+			return;
 		}
+
+		$this->maybe_print_novideo_notice( $screen_id );
+
+		if ( 'on' === $this->settings->get( 'swarmify_toggle_youtube' ) || get_user_meta( get_current_user_id(), 'smartvideo_autoconvert_notice_dismissed', true ) ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-info is-dismissible" data-smartvideo-notice="autoconvert" data-nonce="%s"><p>%s</p></div>',
+			esc_attr( wp_create_nonce( 'smartvideo_dismiss_notice' ) ),
+			sprintf(
+				/* translators: 1: opening <strong>, 2: closing </strong>, 3: opening <a> tag, 4: closing </a> */
+				esc_html__( '%1$sSmartVideo%2$s can automatically replace YouTube and Vimeo embeds with a faster, ad-free player. %3$sTurn it on%4$s', 'swarmify' ),
+				'<strong>',
+				'</strong>',
+				'<a href="' . esc_url( $settings_url . '#sv-group-conversions' ) . '">',
+				'</a>'
+			)
+		);
+		self::print_notice_dismiss_script();
+	}
+
+	private function maybe_print_novideo_notice( $screen_id ) {
+		if ( ! in_array( $screen_id, array( 'dashboard', 'plugins' ), true ) ) {
+			return;
+		}
+
+		$saved_at = (int) get_option( 'swarmify_key_first_saved', 0 );
+		if ( ! $saved_at || time() - $saved_at < 3 * DAY_IN_SECONDS || get_user_meta( get_current_user_id(), 'smartvideo_novideo_notice_dismissed', true ) ) {
+			return;
+		}
+
+		// Only the Dashboard schedules an inventory scan; the Plugins screen reads the cache.
+		if ( 'empty' !== VideoInventory::state( $this->settings, 'dashboard' === $screen_id ) ) {
+			return;
+		}
+
+		printf(
+			'<div class="notice notice-warning is-dismissible" data-smartvideo-notice="novideo" data-nonce="%s"><p>%s</p></div>',
+			esc_attr( wp_create_nonce( 'smartvideo_dismiss_notice' ) ),
+			sprintf(
+				/* translators: 1: opening <a> tag, 2: closing </a> */
+				esc_html__( 'SmartVideo is connected, but no page on your site has a video yet. %1$sAdd your first video%2$s', 'swarmify' ),
+				'<a href="' . esc_url( admin_url( 'post-new.php?post_type=page' ) ) . '">',
+				'</a>'
+			)
+		);
+		self::print_notice_dismiss_script();
+	}
+
+	/**
+	 * Print the script that persists a SmartVideo notice's dismissal, once per page.
+	 *
+	 * Pairs with Swarmify::dismiss_notice(); the notice carries data-smartvideo-notice and data-nonce.
+	 *
+	 * @return void
+	 */
+	public static function print_notice_dismiss_script() {
+		static $printed = false;
+		if ( $printed ) {
+			return;
+		}
+		$printed = true;
+		?>
+		<script>
+		document.addEventListener( 'click', function ( e ) {
+			var notice = e.target.closest && e.target.closest( '[data-smartvideo-notice]' );
+			if ( ! notice || ! e.target.closest( '.notice-dismiss' ) ) {
+				return;
+			}
+			var body = new URLSearchParams();
+			body.append( 'action', 'smartvideo_dismiss_notice' );
+			body.append( 'notice', notice.getAttribute( 'data-smartvideo-notice' ) );
+			body.append( '_ajax_nonce', notice.getAttribute( 'data-nonce' ) );
+			fetch( window.ajaxurl, { method: 'POST', credentials: 'same-origin', body: body } ).catch( function () {} );
+		} );
+		</script>
+		<?php
 	}
 
 	/**
@@ -303,7 +411,8 @@ EOSVG;
 	 * @return void
 	 */
 	public function add_video_button() {
-		if ( self::is_block_editor_screen() ) {
+		global $pagenow;
+		if ( ! self::is_classic_editor_screen( $pagenow ) ) {
 			return;
 		}
 		echo '<a href="" class="button swarmify_add_button" onclick="event.preventDefault();document.getElementById(\'swarmify-dialog\').showModal();"><img src="' . esc_url( plugin_dir_url( __FILE__ ) ) . 'images/smartvideo_icon.png" alt="">' . esc_html__( 'Add SmartVideo', 'swarmify' ) . '</a>';
@@ -316,10 +425,7 @@ EOSVG;
 	 */
 	public function add_video_lightbox_html() {
 		global $pagenow;
-		if ( ! in_array( $pagenow, array( 'post.php', 'post-new.php' ), true ) ) {
-			return;
-		}
-		if ( self::is_block_editor_screen() ) {
+		if ( ! self::is_classic_editor_screen( $pagenow ) ) {
 			return;
 		}
 		require __DIR__ . '/partials/add-video-lightbox-display.php';

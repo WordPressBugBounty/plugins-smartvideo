@@ -5,6 +5,10 @@ namespace Swarmify\Smartvideo;
 class DashboardWidget {
 
 	public function enqueue_styles() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
 		$screen = get_current_screen();
 		if ( $screen && 'dashboard' === $screen->id ) {
 			wp_enqueue_style(
@@ -17,6 +21,10 @@ class DashboardWidget {
 	}
 
 	public function register() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
 		wp_add_dashboard_widget(
 			'smartvideo_status',
 			__( 'SmartVideo', 'swarmify' ),
@@ -25,12 +33,12 @@ class DashboardWidget {
 	}
 
 	public function render() {
-		$cdn_key = get_option( 'swarmify_cdn_key', '' );
-		$status  = get_option( 'swarmify_status', 'off' );
-		$youtube = get_option( 'swarmify_toggle_youtube', 'off' );
-		$bgvideo = get_option( 'swarmify_toggle_bgvideo', 'off' );
-		$is_on   = 'on' === $status && '' !== $cdn_key;
-		$has_key = '' !== $cdn_key;
+		$settings = Settings::create();
+		$cdn_key  = $settings->get( 'swarmify_cdn_key' );
+		$youtube  = $settings->get( 'swarmify_toggle_youtube' );
+		$bgvideo  = $settings->get( 'swarmify_toggle_bgvideo' );
+		$is_on    = $settings->is_active();
+		$has_key  = '' !== $cdn_key;
 
 		$settings_url = admin_url( 'admin.php?page=SmartVideo.php' );
 		?>
@@ -42,7 +50,7 @@ class DashboardWidget {
 
 			<ul class="sv-dash-items">
 				<li>
-					<span class="sv-dash-label"><?php esc_html_e( 'CDN Key', 'swarmify' ); ?></span>
+					<span class="sv-dash-label"><?php esc_html_e( 'API key', 'swarmify' ); ?></span>
 					<?php if ( $has_key ) : ?>
 						<span class="sv-dash-val sv-dash-val--on"><?php esc_html_e( 'Connected', 'swarmify' ); ?></span>
 					<?php else : ?>
@@ -65,7 +73,7 @@ class DashboardWidget {
 
 			<div class="sv-dash-actions">
 				<a class="sv-dash-btn sv-dash-btn--primary" href="<?php echo esc_url( $settings_url ); ?>"><?php esc_html_e( 'Settings', 'swarmify' ); ?> &rarr;</a>
-				<a class="sv-dash-btn sv-dash-btn--secondary" href="https://support.swarmify.com/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Help & FAQs', 'swarmify' ); ?></a>
+				<a class="sv-dash-btn sv-dash-btn--secondary" href="<?php echo esc_url( Utm::url( 'https://swarmify.com/help/', 'admin-widget', 'docs' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Help & FAQs', 'swarmify' ); ?></a>
 			</div>
 		</div>
 		<?php

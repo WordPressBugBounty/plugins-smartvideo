@@ -4,7 +4,6 @@ import {
 	FormatBreakpointStateAttr,
 	InternalAttrs,
 	type Element,
-	type Module,
 } from '@divi/types';
 
 /**
@@ -45,6 +44,7 @@ export interface SmartVideoAttrs extends InternalAttrs {
 	// New schema (declared in module.json, source of truth for new modules).
 	videoUrl?: StringAttr;
 	mediaLibrary?: StringAttr;
+	videoTitle?: StringAttr;
 	// Legacy schema (NOT in module.json; populated only via D4→D5 conversion).
 	// edit.tsx and RenderCallbackTrait.php still read these as a fallback so
 	// converted-from-D4 modules continue to render. Full removal is deferred
@@ -72,6 +72,9 @@ export interface SmartVideoAttrs extends InternalAttrs {
 	controls?: StringAttr;
 	playsinline?: StringAttr;
 	responsive?: StringAttr;
+
+	overlayEnabled?: StringAttr;
+	overlayBg?: StringAttr;
 }
 
 export type SmartVideoEditProps = ModuleEditProps<SmartVideoAttrs>;

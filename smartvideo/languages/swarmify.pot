@@ -2,7 +2,7 @@
 # This file is distributed under the AGPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SmartVideo 2.4.9\n"
+"Project-Id-Version: SmartVideo 2.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/swarmify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -13,29 +13,42 @@ msgstr ""
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: swarmify\n"
 
+#: includes/page-builders/divi5-builder/src/components/smartvideo/edit.tsx
+#: includes/Smartvideo/AspectRatio.php:71
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.jsx:76
+msgid "No video selected"
+msgstr ""
+
 #. Plugin Name of the plugin
 #: SmartVideo.php
 #: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:14
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:103
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:127
 #: includes/page-builders/bricks/element-smartvideo.php:19
 #: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:20
-#: includes/page-builders/elementor/class-elementor-swarmify.php:110
+#: includes/page-builders/elementor/class-elementor-swarmify.php:109
 #: includes/page-builders/elementor/elementorsmartvideo.php:26
-#: includes/page-builders/gutenberg/src/init.php:131
-#: includes/Smartvideo/Admin.php:144
-#: includes/Smartvideo/Admin.php:145
-#: includes/Smartvideo/DashboardWidget.php:22
-#: includes/Smartvideo/PostMeta.php:40
-#: src/gutenberg-block/index.js:150
-#: src/gutenberg-block/index.js:167
-#: src/gutenberg-sidebar.js:25
-#: src/index.js:2566
+#: includes/page-builders/gutenberg/src/init.php:139
+#: includes/page-builders/livecomposer/class-livecomposer-smartvideo.php:16
+#: includes/page-builders/pagelayer/pagelayer-smartvideo.php:44
+#: includes/page-builders/siteorigin/widgets/smartvideo/smartvideo.php:23
+#: includes/page-builders/themify/modules/module-smartvideo.php:5
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo.php:27
+#: includes/page-builders/zionbuilder/element-smartvideo.php:15
+#: includes/Smartvideo/Admin.php:165
+#: includes/Smartvideo/Admin.php:166
+#: includes/Smartvideo/DashboardWidget.php:30
+#: includes/Smartvideo/PostMeta.php:57
+#: src/gutenberg-block/edit.js:582
+#: src/gutenberg-block/index.js:162
+#: src/gutenberg-block/index.js:182
+#: src/gutenberg-sidebar.js:58
+#: src/index.js:709
 msgid "SmartVideo"
 msgstr ""
 
 #. Description of the plugin
 #: SmartVideo.php
-msgid "SmartVideo makes building a beautiful, professional video experience for your site effortless."
+msgid "Ad-free video hosting and playback. Replace YouTube and Vimeo embeds with SmartVideo, or upload your own videos."
 msgstr ""
 
 #. Author of the plugin
@@ -45,589 +58,1288 @@ msgstr ""
 
 #. Author URI of the plugin
 #: SmartVideo.php
-msgid "https://swarmify.com/?smartvideo_wordpress_plugin"
+msgid "https://swarmify.com/?utm_source=wp-plugin&utm_medium=plugin-list&utm_campaign=signup"
 msgstr ""
 
 #: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:15
-#: src/gutenberg-block/index.js:151
+#: includes/page-builders/siteorigin/widgets/smartvideo/smartvideo.php:24
+#: src/gutenberg-block/index.js:163
 msgid "Effortless, unlimited video player"
 msgstr ""
 
 #: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:17
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:296
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:484
 msgid "Basic"
 msgstr ""
 
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:72
-msgid "General"
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:79
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:107
-#: includes/page-builders/bricks/element-smartvideo.php:70
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:110
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:123
-#: includes/page-builders/elementor/elementorsmartvideo.php:108
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:25
-#: includes/Smartvideo/partials/swarmify-widget-display.php:71
-#: src/gutenberg-block/edit.js:289
-msgid "Video URL"
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:80
-#: includes/page-builders/bricks/element-smartvideo.php:72
-#: includes/page-builders/elementor/elementorsmartvideo.php:110
-msgid "https://www.youtube.com/watch?v=... or any video URL"
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:81
-#: includes/page-builders/bricks/element-smartvideo.php:73
-msgid "Paste a YouTube, Vimeo, Swarmify, or direct video URL"
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:85
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:124
-#: includes/page-builders/bricks/element-smartvideo.php:79
-#: src/gutenberg-block/edit.js:310
-msgid "Choose from Media Library"
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:86
-msgid "A video in the MP4 format. Most modern browsers support this format."
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:91
-msgid "Add a poster"
-msgstr ""
-
 #: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:93
-#: includes/page-builders/bricks/element-smartvideo.php:91
-#: includes/page-builders/elementor/elementorsmartvideo.php:154
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:42
-#: src/gutenberg-block/edit.js:327
-msgid "Automatic"
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:409
+#: includes/page-builders/bricks/element-smartvideo.php:268
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:323
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:154
+#: includes/page-builders/elementor/elementorsmartvideo.php:432
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:142
+#: src/gutenberg-block/CtaPanel.js:102
+msgid "Enable call to action"
 msgstr ""
 
 #: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:94
-#: includes/page-builders/bricks/element-smartvideo.php:92
-#: includes/page-builders/elementor/elementorsmartvideo.php:155
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:28
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:43
-#: src/gutenberg-block/edit.js:331
-msgid "Media library"
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:414
+#: includes/page-builders/bricks/element-smartvideo.php:271
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:324
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:155
+#: includes/page-builders/elementor/elementorsmartvideo.php:433
+#: src/gutenberg-block/CtaPanel.js:103
+msgid "Show a text or link overlay on this video."
 msgstr ""
 
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:95
-#: includes/page-builders/bricks/element-smartvideo.php:93
-#: includes/page-builders/elementor/elementorsmartvideo.php:156
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:44
-#: src/gutenberg-block/edit.js:335
-msgid "Other"
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:110
-msgctxt "Video preview/fallback image."
-msgid "Poster"
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:114
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:163
-msgid "Poster link"
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:123
-#: includes/page-builders/elementor/elementorsmartvideo.php:238
-#: includes/Smartvideo/partials/swarmify-widget-display.php:54
-#: src/gutenberg-block/edit.js:368
-msgid "Basic options"
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:129
-#: includes/page-builders/bricks/element-smartvideo.php:121
-#: includes/page-builders/elementor/elementorsmartvideo.php:200
-#: src/gutenberg-block/edit.js:372
-msgid "Aspect Ratio"
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:140
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:207
-#: includes/page-builders/bricks/element-smartvideo.php:140
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:175
-#: includes/page-builders/elementor/elementorsmartvideo.php:211
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:75
-#: src/gutenberg-block/edit.js:411
-msgid "Height"
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:146
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:194
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:260
-#: includes/page-builders/bricks/element-smartvideo.php:131
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:190
-#: includes/page-builders/elementor/elementorsmartvideo.php:223
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:71
-#: src/gutenberg-block/edit.js:404
-msgid "Width"
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:152
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:231
-#: includes/page-builders/bricks/element-smartvideo.php:151
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:204
-#: includes/page-builders/elementor/elementorsmartvideo.php:246
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:85
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:89
-#: src/gutenberg-block/edit.js:418
-#: src/index.js:1773
-#: src/index.js:1785
-msgid "Autoplay"
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:153
-#: includes/page-builders/bricks/element-smartvideo.php:154
-#: includes/page-builders/elementor/elementorsmartvideo.php:247
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:86
-#: src/gutenberg-block/edit.js:419
-msgid "Automatically start playing when the video is visible. Most browsers require 'Muted' to be enabled."
-msgstr ""
-
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:156
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:169
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:182
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:195
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:208
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:221
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:207
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:219
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:231
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:245
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:257
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:269
-#: includes/page-builders/elementor/elementorsmartvideo.php:250
-#: includes/page-builders/elementor/elementorsmartvideo.php:264
-#: includes/page-builders/elementor/elementorsmartvideo.php:277
-#: includes/page-builders/elementor/elementorsmartvideo.php:302
-#: includes/page-builders/elementor/elementorsmartvideo.php:316
-#: includes/page-builders/elementor/elementorsmartvideo.php:329
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:97
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:176
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:242
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:347
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:360
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:373
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:386
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:399
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:412
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:242
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:254
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:266
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:280
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:292
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:304
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:327
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:427
+#: includes/page-builders/elementor/elementorsmartvideo.php:260
+#: includes/page-builders/elementor/elementorsmartvideo.php:275
+#: includes/page-builders/elementor/elementorsmartvideo.php:288
+#: includes/page-builders/elementor/elementorsmartvideo.php:312
+#: includes/page-builders/elementor/elementorsmartvideo.php:326
+#: includes/page-builders/elementor/elementorsmartvideo.php:339
+#: includes/page-builders/elementor/elementorsmartvideo.php:436
+#: includes/page-builders/elementor/elementorsmartvideo.php:558
+#: includes/page-builders/livecomposer/class-livecomposer-smartvideo.php:56
+#: includes/page-builders/pagelayer/pagelayer-smartvideo.php:34
+#: includes/page-builders/themify/class-themify-smartvideo.php:66
 msgid "No"
 msgstr ""
 
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:157
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:170
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:183
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:196
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:209
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:222
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:208
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:220
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:232
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:246
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:258
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:270
-#: includes/page-builders/elementor/elementorsmartvideo.php:249
-#: includes/page-builders/elementor/elementorsmartvideo.php:263
-#: includes/page-builders/elementor/elementorsmartvideo.php:276
-#: includes/page-builders/elementor/elementorsmartvideo.php:301
-#: includes/page-builders/elementor/elementorsmartvideo.php:315
-#: includes/page-builders/elementor/elementorsmartvideo.php:328
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:98
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:177
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:243
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:348
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:361
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:374
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:387
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:400
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:413
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:243
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:255
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:267
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:281
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:293
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:305
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:328
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:428
+#: includes/page-builders/elementor/elementorsmartvideo.php:259
+#: includes/page-builders/elementor/elementorsmartvideo.php:274
+#: includes/page-builders/elementor/elementorsmartvideo.php:287
+#: includes/page-builders/elementor/elementorsmartvideo.php:311
+#: includes/page-builders/elementor/elementorsmartvideo.php:325
+#: includes/page-builders/elementor/elementorsmartvideo.php:338
+#: includes/page-builders/elementor/elementorsmartvideo.php:435
+#: includes/page-builders/elementor/elementorsmartvideo.php:557
+#: includes/page-builders/livecomposer/class-livecomposer-smartvideo.php:60
+#: includes/page-builders/pagelayer/pagelayer-smartvideo.php:35
+#: includes/page-builders/themify/class-themify-smartvideo.php:65
 msgid "Yes"
 msgstr ""
 
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:118
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:424
+#: includes/page-builders/bricks/element-smartvideo.php:284
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:338
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:156
+#: includes/page-builders/elementor/elementorsmartvideo.php:446
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:151
+#: src/gutenberg-block/CtaPanel.js:115
+msgid "Text"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:119
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:429
+#: includes/page-builders/bricks/element-smartvideo.php:287
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:339
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:157
+#: includes/page-builders/elementor/elementorsmartvideo.php:448
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:154
+#: src/gutenberg-block/CtaPanel.js:119
+msgid "Plain text only, 200 characters max."
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:124
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:438
+#: includes/page-builders/bricks/element-smartvideo.php:294
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:349
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:158
+#: includes/page-builders/elementor/elementorsmartvideo.php:462
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:159
+#: src/gutenberg-block/CtaPanel.js:126
+msgid "Link URL (optional)"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:126
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:444
+#: includes/page-builders/bricks/element-smartvideo.php:297
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:350
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:159
+#: includes/page-builders/elementor/elementorsmartvideo.php:465
+#: src/gutenberg-block/CtaPanel.js:130
+msgid "Opens in a new tab. Leave blank for text-only. Very long URLs are shortened when the video renders."
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:130
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:453
+#: includes/page-builders/bricks/element-smartvideo.php:304
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:360
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:160
+#: includes/page-builders/elementor/elementorsmartvideo.php:477
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:220
+#: src/gutenberg-block/CtaPanel.js:139
+msgid "Text color"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:136
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:466
+#: includes/page-builders/bricks/element-smartvideo.php:313
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:370
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:161
+#: includes/page-builders/elementor/elementorsmartvideo.php:494
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:166
+#: src/gutenberg-block/CtaPanel.js:150
+msgid "Position"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:139
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:473
+#: includes/page-builders/bricks/element-smartvideo.php:316
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:373
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:162
+#: includes/page-builders/elementor/elementorsmartvideo.php:498
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:170
+#: src/gutenberg-block/CtaPanel.js:154
+msgid "Top"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:140
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:477
+#: includes/page-builders/bricks/element-smartvideo.php:317
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:374
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:163
+#: includes/page-builders/elementor/elementorsmartvideo.php:499
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:171
+#: src/gutenberg-block/CtaPanel.js:157
+#: src/settings/AppearanceSettings.js:244
+msgid "Top left"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:141
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:481
+#: includes/page-builders/bricks/element-smartvideo.php:318
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:375
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:164
+#: includes/page-builders/elementor/elementorsmartvideo.php:500
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:172
+#: src/gutenberg-block/CtaPanel.js:161
+#: src/settings/AppearanceSettings.js:251
+msgid "Top right"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:142
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:485
+#: includes/page-builders/bricks/element-smartvideo.php:319
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:376
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:165
+#: includes/page-builders/elementor/elementorsmartvideo.php:501
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:173
+#: src/gutenberg-block/CtaPanel.js:165
+msgid "Bottom"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:143
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:489
+#: includes/page-builders/bricks/element-smartvideo.php:320
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:377
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:166
+#: includes/page-builders/elementor/elementorsmartvideo.php:502
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:174
+#: src/gutenberg-block/CtaPanel.js:169
+#: src/settings/AppearanceSettings.js:258
+msgid "Bottom left"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:144
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:493
+#: includes/page-builders/bricks/element-smartvideo.php:321
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:378
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:167
+#: includes/page-builders/elementor/elementorsmartvideo.php:503
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:175
+#: src/gutenberg-block/CtaPanel.js:173
+#: src/settings/AppearanceSettings.js:265
+msgid "Bottom right"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:149
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:505
+#: includes/page-builders/bricks/element-smartvideo.php:330
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:388
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:168
+#: includes/page-builders/elementor/elementorsmartvideo.php:515
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:188
+#: src/gutenberg-block/CtaPanel.js:179
+msgid "Show from"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:152
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:512
+#: includes/page-builders/bricks/element-smartvideo.php:333
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:393
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:169
+#: includes/page-builders/elementor/elementorsmartvideo.php:519
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:192
+#: src/gutenberg-block/CtaPanel.js:185
+msgid "On play"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:153
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:516
+#: includes/page-builders/bricks/element-smartvideo.php:334
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:394
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:170
+#: includes/page-builders/elementor/elementorsmartvideo.php:520
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:193
+#: src/gutenberg-block/CtaPanel.js:189
+msgid "3 seconds"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:154
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:520
+#: includes/page-builders/bricks/element-smartvideo.php:335
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:395
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:171
+#: includes/page-builders/elementor/elementorsmartvideo.php:521
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:194
+#: src/gutenberg-block/CtaPanel.js:193
+#: src/settings/KeyboardSettings.js:63
+msgid "5 seconds"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:155
 #: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:165
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:232
-#: includes/page-builders/bricks/element-smartvideo.php:160
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:216
-#: includes/page-builders/elementor/elementorsmartvideo.php:260
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:96
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:100
-#: src/gutenberg-block/edit.js:428
-#: src/index.js:1801
-#: src/index.js:1813
-msgid "Muted"
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:524
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:547
+#: includes/page-builders/bricks/element-smartvideo.php:336
+#: includes/page-builders/bricks/element-smartvideo.php:349
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:396
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:411
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:172
+#: includes/page-builders/elementor/elementorsmartvideo.php:522
+#: includes/page-builders/elementor/elementorsmartvideo.php:539
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:195
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:207
+#: src/gutenberg-block/CtaPanel.js:197
+#: src/gutenberg-block/CtaPanel.js:213
+#: src/settings/KeyboardSettings.js:67
+msgid "10 seconds"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:160
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:536
+#: includes/page-builders/bricks/element-smartvideo.php:345
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:406
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:173
+#: includes/page-builders/elementor/elementorsmartvideo.php:534
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:202
+#: src/gutenberg-block/CtaPanel.js:203
+msgid "Hide after"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:161
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:559
+#: includes/page-builders/bricks/element-smartvideo.php:354
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:407
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:174
+#: includes/page-builders/elementor/elementorsmartvideo.php:543
+#: src/gutenberg-block/CtaPanel.js:224
+msgid "Ignored when it is at or before the show-from time."
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:164
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:543
+#: includes/page-builders/bricks/element-smartvideo.php:348
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:410
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:175
+#: includes/page-builders/elementor/elementorsmartvideo.php:538
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:206
+#: src/gutenberg-block/CtaPanel.js:209
+msgid "Until end"
 msgstr ""
 
 #: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:166
-#: includes/page-builders/bricks/element-smartvideo.php:163
-#: includes/page-builders/elementor/elementorsmartvideo.php:261
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:97
-#: src/gutenberg-block/edit.js:429
-msgid "Start playback with audio muted."
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:551
+#: includes/page-builders/bricks/element-smartvideo.php:350
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:412
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:176
+#: includes/page-builders/elementor/elementorsmartvideo.php:540
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:208
+#: src/gutenberg-block/CtaPanel.js:217
+#: src/settings/KeyboardSettings.js:71
+msgid "15 seconds"
 msgstr ""
 
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:178
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:233
-#: includes/page-builders/bricks/element-smartvideo.php:169
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:228
-#: includes/page-builders/elementor/elementorsmartvideo.php:273
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:107
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:111
-#: src/gutenberg-block/edit.js:438
-#: src/index.js:1829
-#: src/index.js:1841
-msgid "Loop"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:167
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:555
+#: includes/page-builders/bricks/element-smartvideo.php:351
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:413
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:177
+#: includes/page-builders/elementor/elementorsmartvideo.php:541
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:209
+#: src/gutenberg-block/CtaPanel.js:221
+msgid "20 seconds"
 msgstr ""
 
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:179
-#: includes/page-builders/bricks/element-smartvideo.php:172
-#: includes/page-builders/elementor/elementorsmartvideo.php:274
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:108
-#: src/gutenberg-block/edit.js:439
-msgid "Restart the video automatically when it reaches the end."
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:172
+#: includes/page-builders/bricks/element-smartvideo.php:361
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:423
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:178
+#: includes/page-builders/elementor/elementorsmartvideo.php:554
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:228
+#: src/gutenberg-block/CtaPanel.js:232
+msgid "Background"
 msgstr ""
 
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:191
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:234
-#: includes/page-builders/bricks/element-smartvideo.php:178
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:242
-#: includes/page-builders/elementor/elementorsmartvideo.php:298
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:121
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:125
-#: src/gutenberg-block/edit.js:453
-#: src/index.js:1857
-#: src/index.js:1869
-msgid "Controls"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:173
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:424
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:179
+#: includes/page-builders/elementor/elementorsmartvideo.php:555
+#: src/gutenberg-block/CtaPanel.js:233
+msgid "Show a solid background behind the text."
 msgstr ""
 
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:192
-#: includes/page-builders/bricks/element-smartvideo.php:181
-#: includes/page-builders/elementor/elementorsmartvideo.php:299
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:122
-#: src/gutenberg-block/edit.js:454
-msgid "Show player controls (play, pause, volume, etc.)."
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:182
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:582
+#: includes/page-builders/bricks/element-smartvideo.php:374
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:438
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:180
+#: includes/page-builders/elementor/elementorsmartvideo.php:571
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:238
+#: src/gutenberg-block/CtaPanel.js:246
+msgid "Background color"
 msgstr ""
 
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:204
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:235
-#: includes/page-builders/bricks/element-smartvideo.php:187
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:254
-#: includes/page-builders/elementor/elementorsmartvideo.php:312
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:132
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:136
-#: src/gutenberg-block/edit.js:463
-#: src/index.js:1885
-#: src/index.js:1897
-msgid "Play inline"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:188
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:595
+#: includes/page-builders/bricks/element-smartvideo.php:386
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:449
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:181
+#: includes/page-builders/elementor/elementorsmartvideo.php:589
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:246
+#: src/gutenberg-block/CtaPanel.js:261
+msgid "Background opacity"
 msgstr ""
 
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:205
-#: includes/page-builders/bricks/element-smartvideo.php:190
-#: includes/page-builders/elementor/elementorsmartvideo.php:313
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:133
-#: src/gutenberg-block/edit.js:464
-msgid "Keep the video inline on iOS instead of opening in fullscreen."
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:209
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:384
+msgid "Caption track"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:212
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:263
+msgid "General"
 msgstr ""
 
 #: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:217
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:236
-#: includes/page-builders/bricks/element-smartvideo.php:196
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:266
-#: includes/page-builders/elementor/elementorsmartvideo.php:325
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:143
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:147
-#: src/gutenberg-block/edit.js:473
-#: src/index.js:1913
-#: src/index.js:1925
-msgid "Responsive"
+msgid "WebVTT file URL"
 msgstr ""
 
-#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:218
-#: includes/page-builders/bricks/element-smartvideo.php:199
-#: includes/page-builders/elementor/elementorsmartvideo.php:326
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:144
-#: src/gutenberg-block/edit.js:474
-msgid "Make the video responsive to fill its container width while maintaining aspect ratio."
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:221
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:347
+#: includes/page-builders/bricks/element-smartvideo.php:228
+#: includes/page-builders/elementor/elementorsmartvideo.php:358
+msgid "Language"
 msgstr ""
 
-#: includes/page-builders/beaverbuilder/includes/frontend.php:12
-#: includes/page-builders/breakdance/elements/SmartVideo/ssr.php:32
-#: includes/page-builders/bricks/element-smartvideo.php:216
-#: includes/page-builders/divi5-builder/modules/SmartVideo/SmartVideoTrait/RenderCallbackTrait.php:210
-#: includes/page-builders/elementor/elementorsmartvideo.php:351
-msgid "SmartVideo is currently disabled. Go to the SmartVideo settings page to enable it."
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:225
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:351
+#: includes/page-builders/bricks/element-smartvideo.php:232
+#: includes/page-builders/elementor/elementorsmartvideo.php:359
+msgid "Label"
 msgstr ""
 
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:144
-#: includes/page-builders/bricks/element-smartvideo.php:43
-#: includes/page-builders/elementor/elementorsmartvideo.php:141
-#: src/gutenberg-block/edit.js:319
-msgid "Poster"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:229
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:357
+#: includes/page-builders/bricks/element-smartvideo.php:236
+#: includes/page-builders/elementor/elementorsmartvideo.php:369
+msgid "Kind"
 msgstr ""
 
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:164
-#: includes/page-builders/bricks/element-smartvideo.php:110
-#: includes/page-builders/elementor/elementorsmartvideo.php:179
-#: src/gutenberg-block/edit.js:360
-msgid "Poster URL"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:233
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:424
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:326
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:364
+#: includes/page-builders/bricks/element-smartvideo.php:58
+#: includes/page-builders/bricks/element-smartvideo.php:240
+#: includes/page-builders/elementor/elementorsmartvideo.php:347
+#: includes/page-builders/elementor/elementorsmartvideo.php:373
+#: src/gutenberg-block/CaptionPanel.js:129
+#: src/gutenberg-block/CaptionPanel.js:199
+msgid "Captions"
 msgstr ""
 
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:181
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:60
-msgid "Aspect ratio"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:234
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:368
+#: includes/page-builders/bricks/element-smartvideo.php:241
+#: includes/page-builders/elementor/elementorsmartvideo.php:374
+#: src/gutenberg-block/CaptionPanel.js:130
+msgid "Subtitles"
 msgstr ""
 
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:229
-#: includes/page-builders/bricks/element-smartvideo.php:53
-msgid "Playback"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:238
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:377
+#: includes/page-builders/bricks/element-smartvideo.php:245
+#: includes/page-builders/elementor/elementorsmartvideo.php:381
+msgid "Default"
 msgstr ""
 
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:258
-msgid "Container"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:270
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:131
+#: includes/page-builders/bricks/element-smartvideo.php:79
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:74
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:127
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:140
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:113
+#: includes/page-builders/elementor/elementorsmartvideo.php:109
+#: includes/page-builders/livecomposer/class-livecomposer-smartvideo.php:22
+#: includes/page-builders/pagelayer/pagelayer-smartvideo.php:11
+#: includes/page-builders/siteorigin/widgets/smartvideo/smartvideo.php:42
+#: includes/page-builders/themify/class-themify-smartvideo.php:36
+#: includes/page-builders/visualcomposer/class-visualcomposer-smartvideo.php:44
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:51
+#: includes/page-builders/zionbuilder/element-smartvideo.php:39
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:25
+#: includes/Smartvideo/partials/swarmify-widget-display.php:71
+#: includes/Smartvideo/WooProductVideo.php:57
+#: src/gutenberg-block/edit.js:291
+msgid "Video URL"
 msgstr ""
 
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:263
-msgid "Align"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:271
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:136
+#: includes/page-builders/bricks/element-smartvideo.php:81
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:117
+#: includes/page-builders/elementor/elementorsmartvideo.php:111
+msgid "https://www.youtube.com/watch?v=... or any video URL"
 msgstr ""
 
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:270
-msgid "Left"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:272
+#: includes/page-builders/bricks/element-smartvideo.php:82
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:114
+#: includes/page-builders/siteorigin/widgets/smartvideo/smartvideo.php:43
+msgid "Paste a YouTube, Vimeo, Swarmify, or direct video URL. To use a file from your Media Library, clear this field."
 msgstr ""
 
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:274
-msgid "Center"
-msgstr ""
-
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:278
-msgid "Right"
-msgstr ""
-
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:295
-msgid "Spacing"
-msgstr ""
-
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:297
-msgid "Margin top"
-msgstr ""
-
-#: includes/page-builders/breakdance/elements/SmartVideo/element.php:298
-msgid "Margin bottom"
-msgstr ""
-
-#: includes/page-builders/breakdance/elements/SmartVideo/ssr.php:34
-msgid "SmartVideo has no CDN key yet. Connect your account on the SmartVideo settings page."
-msgstr ""
-
-#: includes/page-builders/bricks/element-smartvideo.php:38
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:52
-msgid "Video source"
-msgstr ""
-
-#: includes/page-builders/bricks/element-smartvideo.php:48
-msgid "Dimensions"
-msgstr ""
-
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:276
+#: includes/page-builders/beaverbuilder/includes/caption-file.php:3
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:165
 #: includes/page-builders/bricks/element-smartvideo.php:88
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:134
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:118
+#: includes/page-builders/siteorigin/widgets/smartvideo/smartvideo.php:48
+#: includes/page-builders/themify/class-themify-smartvideo.php:40
+#: includes/page-builders/visualcomposer/class-visualcomposer-smartvideo.php:45
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:58
+#: includes/page-builders/zionbuilder/element-smartvideo.php:51
+#: includes/Smartvideo/WooProductVideo.php:61
+#: src/gutenberg-block/edit.js:309
+msgid "Choose from Media Library"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:277
+msgid "A video in the MP4 format. Most modern browsers support this format."
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:282
+#: includes/page-builders/bricks/element-smartvideo.php:104
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:151
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:122
+#: includes/page-builders/elementor/elementorsmartvideo.php:163
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:64
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:40
 msgid "Poster source"
 msgstr ""
 
-#: includes/page-builders/bricks/element-smartvideo.php:102
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:148
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:284
+#: includes/page-builders/bricks/element-smartvideo.php:107
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:154
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:124
+#: includes/page-builders/elementor/elementorsmartvideo.php:167
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:68
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:42
+#: src/gutenberg-block/edit.js:326
+msgid "Automatic"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:285
+#: includes/page-builders/bricks/element-smartvideo.php:108
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:155
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:125
+#: includes/page-builders/elementor/elementorsmartvideo.php:168
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:69
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:28
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:43
+#: src/gutenberg-block/edit.js:330
+msgid "Media library"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:286
+#: includes/page-builders/bricks/element-smartvideo.php:109
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:156
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:126
+#: includes/page-builders/elementor/elementorsmartvideo.php:169
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:70
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:44
+#: src/gutenberg-block/edit.js:334
+msgid "Other"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:301
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:222
+#: includes/page-builders/bricks/element-smartvideo.php:118
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:165
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:109
+#: includes/page-builders/elementor/elementorsmartvideo.php:177
+#: includes/page-builders/livecomposer/class-livecomposer-smartvideo.php:23
+#: includes/page-builders/pagelayer/pagelayer-smartvideo.php:12
+#: includes/page-builders/siteorigin/widgets/smartvideo/smartvideo.php:54
+#: includes/page-builders/themify/class-themify-smartvideo.php:41
+#: includes/page-builders/visualcomposer/class-visualcomposer-smartvideo.php:47
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:76
+#: includes/page-builders/zionbuilder/element-smartvideo.php:52
 msgid "Poster image"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:53
-msgid "Select `Another source` if your video is hosted somewhere else (like Amazon S3, Google Drive, Dropbox, etc.), paste the URL ending in \".mp4\""
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:305
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:242
+#: includes/page-builders/bricks/element-smartvideo.php:126
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:180
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:128
+#: includes/page-builders/elementor/atomic-smartvideo.php:60
+#: includes/page-builders/elementor/elementorsmartvideo.php:192
+#: includes/page-builders/visualcomposer/class-visualcomposer-smartvideo.php:46
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:86
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:51
+#: src/gutenberg-block/edit.js:383
+msgid "Poster URL"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:56
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:137
-#: includes/page-builders/elementor/elementorsmartvideo.php:100
-msgid "Media Library"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:314
+#: includes/page-builders/elementor/elementorsmartvideo.php:248
+#: includes/Smartvideo/partials/swarmify-widget-display.php:54
+#: src/gutenberg-block/edit.js:391
+msgid "Basic options"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:57
-msgid "Youtube"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:320
+#: includes/page-builders/bricks/element-smartvideo.php:135
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:192
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:130
+#: includes/page-builders/elementor/elementorsmartvideo.php:211
+#: includes/page-builders/livecomposer/class-livecomposer-smartvideo.php:25
+#: includes/page-builders/pagelayer/pagelayer-smartvideo.php:14
+#: includes/page-builders/themify/class-themify-smartvideo.php:51
+#: includes/page-builders/visualcomposer/class-visualcomposer-smartvideo.php:57
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:101
+#: includes/page-builders/zionbuilder/element-smartvideo.php:77
+msgid "Aspect Ratio"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:58
-msgid "Vimeo"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:331
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:272
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:635
+#: includes/page-builders/bricks/element-smartvideo.php:145
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:222
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:138
+#: includes/page-builders/elementor/elementorsmartvideo.php:222
+#: includes/page-builders/livecomposer/class-livecomposer-smartvideo.php:26
+#: includes/page-builders/pagelayer/pagelayer-smartvideo.php:15
+#: includes/page-builders/siteorigin/widgets/smartvideo/smartvideo.php:61
+#: includes/page-builders/themify/class-themify-smartvideo.php:38
+#: includes/page-builders/visualcomposer/class-visualcomposer-smartvideo.php:55
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:109
+#: includes/page-builders/zionbuilder/element-smartvideo.php:41
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:72
+#: src/gutenberg-block/edit.js:429
+msgid "Width"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:59
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:138
-msgid "Another source"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:337
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:285
+#: includes/page-builders/bricks/element-smartvideo.php:154
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:204
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:140
+#: includes/page-builders/elementor/elementorsmartvideo.php:234
+#: includes/page-builders/livecomposer/class-livecomposer-smartvideo.php:27
+#: includes/page-builders/pagelayer/pagelayer-smartvideo.php:16
+#: includes/page-builders/siteorigin/widgets/smartvideo/smartvideo.php:66
+#: includes/page-builders/themify/class-themify-smartvideo.php:39
+#: includes/page-builders/visualcomposer/class-visualcomposer-smartvideo.php:56
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:120
+#: includes/page-builders/zionbuilder/element-smartvideo.php:42
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:76
+#: src/gutenberg-block/edit.js:438
+msgid "Height"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:68
-msgid "Video File"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:343
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:309
+#: includes/page-builders/bricks/element-smartvideo.php:163
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:239
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:142
+#: includes/page-builders/elementor/atomic-smartvideo.php:62
+#: includes/page-builders/elementor/elementorsmartvideo.php:256
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:86
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:90
+#: includes/Smartvideo/Settings.php:410
+#: src/gutenberg-block/edit.js:445
+#: src/settings/VideoDefaultsSettings.js:27
+#: src/settings/VideoDefaultsSettings.js:35
+msgid "Autoplay"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:72
-msgid "Upload a video"
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:344
+#: includes/page-builders/bricks/element-smartvideo.php:166
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:143
+#: includes/page-builders/elementor/elementorsmartvideo.php:257
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:87
+#: src/gutenberg-block/edit.js:446
+msgid "Automatically start playing when the video is visible. Most browsers require 'Muted' to be enabled."
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:356
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:310
+#: includes/page-builders/bricks/element-smartvideo.php:172
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:251
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:144
+#: includes/page-builders/elementor/atomic-smartvideo.php:63
+#: includes/page-builders/elementor/elementorsmartvideo.php:271
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:97
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:101
+#: includes/Smartvideo/Settings.php:411
+#: src/gutenberg-block/edit.js:461
+#: src/settings/VideoDefaultsSettings.js:41
+#: src/settings/VideoDefaultsSettings.js:49
+msgid "Muted"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:357
+#: includes/page-builders/bricks/element-smartvideo.php:175
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:145
+#: includes/page-builders/elementor/elementorsmartvideo.php:272
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:98
+#: src/gutenberg-block/edit.js:462
+msgid "Start playback with audio muted."
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:369
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:311
+#: includes/page-builders/bricks/element-smartvideo.php:181
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:263
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:146
+#: includes/page-builders/elementor/atomic-smartvideo.php:64
+#: includes/page-builders/elementor/elementorsmartvideo.php:284
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:108
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:112
+#: includes/Smartvideo/Settings.php:412
+#: src/gutenberg-block/edit.js:472
+#: src/settings/VideoDefaultsSettings.js:55
+#: src/settings/VideoDefaultsSettings.js:63
+msgid "Loop"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:370
+#: includes/page-builders/bricks/element-smartvideo.php:184
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:147
+#: includes/page-builders/elementor/elementorsmartvideo.php:285
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:109
+#: src/gutenberg-block/edit.js:473
+msgid "Restart the video automatically when it reaches the end."
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:382
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:312
+#: includes/page-builders/bricks/element-smartvideo.php:190
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:277
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:148
+#: includes/page-builders/elementor/atomic-smartvideo.php:65
+#: includes/page-builders/elementor/elementorsmartvideo.php:308
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:122
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:126
+#: includes/Smartvideo/Settings.php:413
+#: src/gutenberg-block/edit.js:487
+#: src/settings/VideoDefaultsSettings.js:69
+#: src/settings/VideoDefaultsSettings.js:77
+msgid "Controls"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:383
+#: includes/page-builders/bricks/element-smartvideo.php:193
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:149
+#: includes/page-builders/elementor/elementorsmartvideo.php:309
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:123
+#: src/gutenberg-block/edit.js:488
+msgid "Show player controls (play, pause, volume, etc.)."
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:395
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:313
+#: includes/page-builders/bricks/element-smartvideo.php:199
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:289
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:150
+#: includes/page-builders/elementor/elementorsmartvideo.php:322
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:133
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:137
+#: includes/Smartvideo/Settings.php:414
+#: src/gutenberg-block/edit.js:497
+#: src/settings/VideoDefaultsSettings.js:83
+#: src/settings/VideoDefaultsSettings.js:91
+msgid "Play inline"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:396
+#: includes/page-builders/bricks/element-smartvideo.php:202
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:151
+#: includes/page-builders/elementor/elementorsmartvideo.php:323
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:134
+#: src/gutenberg-block/edit.js:498
+msgid "Keep the video inline on iOS instead of opening in fullscreen."
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:408
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:314
+#: includes/page-builders/bricks/element-smartvideo.php:208
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:301
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:152
+#: includes/page-builders/elementor/elementorsmartvideo.php:335
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:144
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:148
+#: includes/Smartvideo/Settings.php:415
+#: src/gutenberg-block/edit.js:507
+#: src/settings/VideoDefaultsSettings.js:97
+#: src/settings/VideoDefaultsSettings.js:105
+msgid "Responsive"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:409
+#: includes/page-builders/bricks/element-smartvideo.php:211
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:153
+#: includes/page-builders/elementor/elementorsmartvideo.php:336
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:145
+#: src/gutenberg-block/edit.js:508
+msgid "Make the video responsive to fill its container width while maintaining aspect ratio."
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:430
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:330
+#: includes/page-builders/bricks/element-smartvideo.php:217
+#: includes/page-builders/elementor/elementorsmartvideo.php:390
+msgid "Tracks"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:434
+#: includes/page-builders/elementor/elementorsmartvideo.php:395
+msgid "Use .vtt files. Cross-origin hosts must allow anonymous CORS requests."
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:441
+#: includes/page-builders/beaverbuilder/class-beaverbuilder-smartvideo.php:444
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:403
+#: includes/page-builders/bricks/element-smartvideo.php:63
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:490
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:112
+#: includes/page-builders/elementor/elementorsmartvideo.php:403
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:30
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:133
+#: src/gutenberg-block/CtaPanel.js:84
+msgid "Call to action"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/includes/caption-file.php:3
+msgid "Choose WebVTT file"
+msgstr ""
+
+#: includes/page-builders/beaverbuilder/includes/caption-file.php:3
+msgid "Use caption file"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:156
+msgid "To use a file from your Media Library, clear this field."
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:190
+#: includes/page-builders/bricks/element-smartvideo.php:96
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:115
+#: includes/page-builders/elementor/atomic-smartvideo.php:61
+#: includes/page-builders/elementor/elementorsmartvideo.php:141
+#: includes/page-builders/livecomposer/class-livecomposer-smartvideo.php:24
+#: includes/page-builders/pagelayer/pagelayer-smartvideo.php:13
+#: includes/page-builders/themify/class-themify-smartvideo.php:37
+#: includes/page-builders/visualcomposer/class-visualcomposer-smartvideo.php:48
+#: includes/page-builders/zionbuilder/element-smartvideo.php:40
+#: src/gutenberg-block/edit.js:545
+msgid "Video title"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:213
+#: includes/page-builders/bricks/element-smartvideo.php:98
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:116
+#: includes/page-builders/elementor/elementorsmartvideo.php:143
+#: src/gutenberg-block/edit.js:547
+msgid "Used in this video's search-engine markup. Leave blank to use the page title."
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:259
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:61
+#: src/gutenberg-block/edit.js:395
+msgid "Aspect ratio"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:307
+#: includes/page-builders/bricks/element-smartvideo.php:53
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:18
+msgid "Playback"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:334
+#: includes/page-builders/bricks/element-smartvideo.php:224
+#: includes/page-builders/elementor/elementorsmartvideo.php:352
+msgid "WebVTT file"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:385
+#: src/gutenberg-block/CaptionPanel.js:253
+msgid "Add track"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:568
+msgid "Hide background"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:573
+msgid "Show the text without a solid background behind it."
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:633
+msgid "Container"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:638
+msgid "Align"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:645
+msgid "Left"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:649
+msgid "Center"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:653
+msgid "Right"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:670
+msgid "Spacing"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:672
+msgid "Margin top"
+msgstr ""
+
+#: includes/page-builders/breakdance/elements/SmartVideo/element.php:673
+msgid "Margin bottom"
+msgstr ""
+
+#: includes/page-builders/bricks/element-smartvideo.php:38
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:69
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:108
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:53
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:60
+msgid "Video source"
+msgstr ""
+
+#: includes/page-builders/bricks/element-smartvideo.php:43
+#: includes/page-builders/elementor/elementorsmartvideo.php:154
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:66
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:78
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:88
+#: src/gutenberg-block/edit.js:318
+msgid "Poster"
+msgstr ""
+
+#: includes/page-builders/bricks/element-smartvideo.php:48
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:110
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:103
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:111
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:122
+msgid "Dimensions"
+msgstr ""
+
+#: includes/page-builders/bricks/element-smartvideo.php:221
+msgid "Choose .vtt files. Cross-origin hosts must allow anonymous CORS requests."
+msgstr ""
+
+#: includes/page-builders/bricks/element-smartvideo.php:364
+#: includes/page-builders/bricks/element-smartvideo.php:367
+msgid "Show"
+msgstr ""
+
+#: includes/page-builders/bricks/element-smartvideo.php:365
+msgid "Hide"
+msgstr ""
+
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:70
+msgid "Choose Video URL to paste a link from YouTube, Vimeo, or any direct video file (.mp4), or pick a video from your Media Library."
 msgstr ""
 
 #: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:73
-msgid "Choose a Video File"
-msgstr ""
-
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:74
-msgid "Set As Video"
+#: includes/page-builders/elementor/elementorsmartvideo.php:101
+msgid "Media Library"
 msgstr ""
 
 #: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:75
-msgid "Upload the .WEBM version of your video here. All uploaded videos should be in both .MP4 .WEBM formats to ensure maximum compatibility in all browsers."
+msgid "YouTube (legacy)"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:88
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:76
+msgid "Vimeo (legacy)"
+msgstr ""
+
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:85
+msgid "Video File"
+msgstr ""
+
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:89
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:121
+msgid "Upload a video"
+msgstr ""
+
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:90
+msgid "Choose a Video File"
+msgstr ""
+
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:91
+msgid "Set As Video"
+msgstr ""
+
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:92
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:119
+msgid "Upload a video from your media library."
+msgstr ""
+
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:105
 msgid "Youtube link"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:99
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:116
 msgid "Vimeo link"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:113
-msgid "Input the destination URL for your video."
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:130
+msgid "Paste a YouTube, Vimeo, or direct video URL. YouTube links are converted to embed format automatically."
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:139
-msgid "None"
-msgstr ""
-
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:152
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:169
 msgid "Upload an image"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:153
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:170
 msgid "Choose an image file"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:154
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:171
 msgid "Set as poster image"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:293
-#: includes/page-builders/elementor/elementorsmartvideo.php:95
-#: includes/page-builders/elementor/elementorsmartvideo.php:150
-#: src/gutenberg-block/edit.js:321
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:193
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:131
+msgid "Select a standard aspect ratio or choose Custom to set exact dimensions."
+msgstr ""
+
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:481
+#: includes/page-builders/elementor/elementorsmartvideo.php:96
+#: src/gutenberg-block/edit.js:320
 msgid "Source"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:299
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:487
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:17
-#: src/index.js:2116
+#: src/settings/AdvancedSettings.js:53
+#: src/settings/Settings.js:130
 msgid "Advanced"
 msgstr ""
 
-#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:303
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.php:494
+#: includes/Smartvideo/CtaGate.php:47
+#: src/gutenberg-block/edit.js:528
 msgid "SmartVideo settings"
 msgstr ""
 
-#: includes/page-builders/elementor/class-elementor-swarmify.php:155
-msgid "SmartVideo requires Elementor to be installed and activated."
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:107
+msgid "SmartVideo Modules"
 msgstr ""
 
-#. translators: 1: Plugin name, 2: Dependency name, 3: Minimum version.
-#: includes/page-builders/elementor/class-elementor-swarmify.php:174
-#: includes/page-builders/elementor/class-elementor-swarmify.php:197
-#, php-format
-msgid "\"%1$s\" requires \"%2$s\" version %3$s or greater."
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:111
+msgid "Playback options"
 msgstr ""
 
-#: includes/page-builders/elementor/elementorsmartvideo.php:75
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:120
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo.php:130
+msgid "Choose a video"
+msgstr ""
+
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:123
+msgid "Choose where the poster image comes from, or use the automatic default."
+msgstr ""
+
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:127
+msgid "Upload a poster image from your media library. Used when poster source is 'Media library'."
+msgstr ""
+
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:129
+msgid "Direct URL to a poster image. Used when poster source is 'Other'."
+msgstr ""
+
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:132
+#: includes/Smartvideo/AspectRatio.php:82
+#: src/gutenberg-block/edit.js:401
+msgid "16:9 (Standard)"
+msgstr ""
+
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:133
+#: includes/Smartvideo/AspectRatio.php:83
+#: src/gutenberg-block/edit.js:405
+msgid "4:3 (Classic)"
+msgstr ""
+
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:134
+#: includes/Smartvideo/AspectRatio.php:84
+#: src/gutenberg-block/edit.js:409
+msgid "21:9 (Ultrawide)"
+msgstr ""
+
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:135
+#: includes/Smartvideo/AspectRatio.php:85
+#: src/gutenberg-block/edit.js:413
+msgid "9:16 (Vertical)"
+msgstr ""
+
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:136
+#: includes/Smartvideo/AspectRatio.php:86
+#: src/gutenberg-block/edit.js:417
+msgid "1:1 (Square)"
+msgstr ""
+
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:137
+#: includes/Smartvideo/AspectRatio.php:87
+#: src/gutenberg-block/edit.js:421
+#: src/settings/controls.js:498
+msgid "Custom"
+msgstr ""
+
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:139
+msgid "Video width in pixels."
+msgstr ""
+
+#: includes/page-builders/divi5-builder/divi5-smartvideo.php:141
+msgid "Video height in pixels."
+msgstr ""
+
+#: includes/page-builders/elementor/atomic-smartvideo.php:30
+msgid "SmartVideo (Atomic, experimental)"
+msgstr ""
+
+#: includes/page-builders/elementor/atomic-smartvideo.php:57
+#: includes/page-builders/visualcomposer/class-visualcomposer-smartvideo.php:91
+#: includes/page-builders/visualcomposer/class-visualcomposer-smartvideo.php:99
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo.php:29
+#: includes/Smartvideo/partials/swarmify-widget-display.php:53
+msgid "Content"
+msgstr ""
+
+#: includes/page-builders/elementor/atomic-smartvideo.php:59
+#: includes/page-builders/elementor/elementorsmartvideo.php:76
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:15
-#: src/gutenberg-block/edit.js:287
+#: src/gutenberg-block/edit.js:289
 msgid "Video"
 msgstr ""
 
-#: includes/page-builders/elementor/elementorsmartvideo.php:99
+#: includes/page-builders/elementor/class-elementor-swarmify.php:166
+msgid "The SmartVideo Elementor widget needs Elementor installed and active."
+msgstr ""
+
+#: includes/page-builders/elementor/class-elementor-swarmify.php:168
+msgid "Go to Plugins"
+msgstr ""
+
+#. translators: %s: Minimum Elementor version
+#: includes/page-builders/elementor/class-elementor-swarmify.php:191
+#, php-format
+msgid "The SmartVideo Elementor widget needs Elementor %s or newer. The rest of SmartVideo works as usual."
+msgstr ""
+
+#: includes/page-builders/elementor/class-elementor-swarmify.php:195
+msgid "Update Elementor"
+msgstr ""
+
+#. translators: %s: Minimum PHP version
+#: includes/page-builders/elementor/class-elementor-swarmify.php:218
+#, php-format
+msgid "The SmartVideo Elementor widget needs PHP %s or newer. The rest of SmartVideo works as usual. Ask your host to update PHP."
+msgstr ""
+
+#: includes/page-builders/elementor/elementorsmartvideo.php:100
 msgid "URL"
 msgstr ""
 
-#: includes/page-builders/elementor/elementorsmartvideo.php:111
+#: includes/page-builders/elementor/elementorsmartvideo.php:112
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:30
-#: src/gutenberg-block/edit.js:296
+#: src/gutenberg-block/edit.js:77
 msgid "YouTube, Vimeo, Swarmify, or direct video URL"
 msgstr ""
 
-#: includes/page-builders/elementor/elementorsmartvideo.php:125
+#: includes/page-builders/elementor/elementorsmartvideo.php:126
 msgid "Choose Video"
 msgstr ""
 
-#: includes/page-builders/elementor/elementorsmartvideo.php:164
-msgid "Choose Poster Image"
-msgstr ""
-
-#: includes/page-builders/elementor/elementorsmartvideo.php:186
+#: includes/page-builders/elementor/elementorsmartvideo.php:198
 msgid "https://example.com/poster.jpg"
 msgstr ""
 
-#: includes/page-builders/elementor/elementorsmartvideo.php:290
+#: includes/page-builders/elementor/elementorsmartvideo.php:300
 #: includes/Smartvideo/partials/swarmify-widget-display.php:55
-#: src/gutenberg-block/edit.js:448
 msgid "Advanced options"
 msgstr ""
 
-#: includes/page-builders/gutenberg/src/init.php:138
+#: includes/page-builders/gutenberg/src/init.php:146
 msgid "Hero Video"
 msgstr ""
 
-#: includes/page-builders/gutenberg/src/init.php:139
+#: includes/page-builders/gutenberg/src/init.php:147
 msgid "Full-width background-style video with autoplay, muted, and loop."
 msgstr ""
 
-#: includes/page-builders/gutenberg/src/init.php:151
+#: includes/page-builders/gutenberg/src/init.php:159
 msgid "Video with Description"
 msgstr ""
 
-#: includes/page-builders/gutenberg/src/init.php:152
+#: includes/page-builders/gutenberg/src/init.php:160
 msgid "Two-column layout with video on the left and text on the right."
 msgstr ""
 
-#: includes/page-builders/gutenberg/src/init.php:163
+#: includes/page-builders/gutenberg/src/init.php:171
 msgid "Video Title"
 msgstr ""
 
-#: includes/page-builders/gutenberg/src/init.php:167
+#: includes/page-builders/gutenberg/src/init.php:175
 msgid "Add a description of your video here. Explain what viewers will learn or see."
 msgstr ""
 
-#: includes/page-builders/gutenberg/src/init.php:178
+#: includes/page-builders/gutenberg/src/init.php:186
 msgid "Video Showcase"
 msgstr ""
 
-#: includes/page-builders/gutenberg/src/init.php:179
+#: includes/page-builders/gutenberg/src/init.php:187
 msgid "Centered video with a heading above and description below."
 msgstr ""
 
-#: includes/page-builders/gutenberg/src/init.php:182
+#: includes/page-builders/gutenberg/src/init.php:190
 msgid "Watch Our Video"
 msgstr ""
 
-#: includes/page-builders/gutenberg/src/init.php:190
+#: includes/page-builders/gutenberg/src/init.php:198
 msgid "A brief description of the video content goes here."
 msgstr ""
 
-#: includes/Smartvideo/Admin.php:236
+#: includes/page-builders/siteorigin/widgets/smartvideo/smartvideo.php:37
+msgid "Title"
+msgstr ""
+
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:19
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:145
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:231
+#: src/index.js:446
+msgid "Enabled"
+msgstr ""
+
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo-params.php:54
+msgid "Paste a YouTube, Vimeo, Swarmify, or direct video URL. Clear this field to use the Media Library."
+msgstr ""
+
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo.php:31
+msgid "Embed a video with SmartVideo."
+msgstr ""
+
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo.php:130
+msgid "Use video"
+msgstr ""
+
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo.php:130
+msgid "Choose video"
+msgstr ""
+
+#: includes/page-builders/wpbakery/class-wpbakery-smartvideo.php:131
+msgid "Remove"
+msgstr ""
+
+#: includes/Smartvideo/Admin.php:271
 msgid "View SmartVideo settings"
 msgstr ""
 
-#: includes/Smartvideo/Admin.php:236
-#: includes/Smartvideo/DashboardWidget.php:67
-#: src/index.js:2823
+#: includes/Smartvideo/Admin.php:271
+#: includes/Smartvideo/DashboardWidget.php:75
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.jsx:194
+#: src/index.js:917
 msgid "Settings"
 msgstr ""
 
-#. translators: 1: opening <strong>, 2: closing </strong>, 3: opening <a> tag, 4: closing </a>
-#: includes/Smartvideo/Admin.php:266
+#. translators: 1: opening <a> tag, 2: closing </a>
+#: includes/Smartvideo/Admin.php:309
+#: includes/Smartvideo/EditorNotice.php:16
 #, php-format
-msgid "%1$sSmartVideo%2$s needs your CDN key to work. %3$sSet it up now%4$s"
+msgid "Connect your Swarmify account to start playing videos with SmartVideo. %1$sConnect account%2$s"
+msgstr ""
+
+#. translators: 1: opening <a> tag, 2: closing </a>
+#: includes/Smartvideo/Admin.php:322
+#: includes/Smartvideo/EditorNotice.php:18
+#, php-format
+msgid "SmartVideo is turned off, so videos added with SmartVideo are hidden from visitors. %1$sTurn it on%2$s"
 msgstr ""
 
 #. translators: 1: opening <strong>, 2: closing </strong>, 3: opening <a> tag, 4: closing </a>
-#: includes/Smartvideo/Admin.php:278
-#, php-format
-msgid "%1$sSmartVideo%2$s is currently disabled. %3$sEnable it%4$s to start optimizing your videos."
-msgstr ""
-
-#. translators: 1: opening <strong>, 2: closing </strong>, 3: opening <a> tag, 4: closing </a>
-#: includes/Smartvideo/Admin.php:290
+#: includes/Smartvideo/Admin.php:340
 #, php-format
 msgid "%1$sSmartVideo%2$s can automatically replace YouTube and Vimeo embeds with a faster, ad-free player. %3$sTurn it on%4$s"
 msgstr ""
 
-#: includes/Smartvideo/Admin.php:309
+#. translators: 1: opening <a> tag, 2: closing </a>
+#: includes/Smartvideo/Admin.php:370
+#, php-format
+msgid "SmartVideo is connected, but no page on your site has a video yet. %1$sAdd your first video%2$s"
+msgstr ""
+
+#: includes/Smartvideo/Admin.php:418
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:8
 msgid "Add SmartVideo"
 msgstr ""
@@ -637,99 +1349,118 @@ msgstr ""
 msgid "SmartVideo Widget"
 msgstr ""
 
-#: includes/Smartvideo/AdminWidget.php:78
-msgid "CDN Key field is required."
+#: includes/Smartvideo/AdminWidget.php:79
+msgid "API key is required."
 msgstr ""
 
-#: includes/Smartvideo/AdminWidget.php:81
+#: includes/Smartvideo/AdminWidget.php:80
 msgid "SmartVideo is disabled."
 msgstr ""
 
-#: includes/Smartvideo/AdminWidget.php:85
+#: includes/Smartvideo/AdminWidget.php:84
 msgid "SmartVideo URL is missing."
 msgstr ""
 
-#: includes/Smartvideo/AspectRatio.php:57
-msgid "No video selected"
+#: includes/Smartvideo/CtaGate.php:36
+#: src/gutenberg-block/CtaPanel.js:20
+msgid "This site uses the legacy player, which has no call to action. Ask a site administrator to set the player version to Stable."
 msgstr ""
 
-#: includes/Smartvideo/AspectRatio.php:68
-#: src/gutenberg-block/edit.js:378
-msgid "16:9 (Standard)"
+#. translators: %s: link reading "SmartVideo settings"
+#: includes/Smartvideo/CtaGate.php:46
+#, php-format
+msgid "This site uses the legacy player, which has no call to action. To turn it on, set the version to Stable in %s."
 msgstr ""
 
-#: includes/Smartvideo/AspectRatio.php:69
-#: src/gutenberg-block/edit.js:382
-msgid "4:3 (Legacy)"
+#. translators: %s: link reading "Upgrade at swarmify.com"
+#: includes/Smartvideo/CtaGate.php:57
+#, php-format
+msgid "A call to action needs the Growth plan. %s."
 msgstr ""
 
-#: includes/Smartvideo/AspectRatio.php:70
-#: src/gutenberg-block/edit.js:386
-msgid "21:9 (Ultrawide)"
+#: includes/Smartvideo/CtaGate.php:58
+msgid "Upgrade at swarmify.com"
 msgstr ""
 
-#: includes/Smartvideo/AspectRatio.php:71
-#: src/gutenberg-block/edit.js:390
-msgid "9:16 (Vertical)"
+#: includes/Smartvideo/CtaGate.php:59
+#: src/gutenberg-block/CtaPanel.js:42
+#: src/setting-gate.js:23
+#: src/setting-gate.js:38
+msgid "Growth"
 msgstr ""
 
-#: includes/Smartvideo/AspectRatio.php:72
-#: src/gutenberg-block/edit.js:394
-msgid "1:1 (Square)"
-msgstr ""
-
-#: includes/Smartvideo/AspectRatio.php:73
-#: src/gutenberg-block/edit.js:398
-#: src/index.js:666
-msgid "Custom"
-msgstr ""
-
-#: includes/Smartvideo/DashboardWidget.php:40
+#: includes/Smartvideo/DashboardWidget.php:48
+#: src/setup/VideoInventory.js:212
 msgid "Active"
 msgstr ""
 
-#: includes/Smartvideo/DashboardWidget.php:40
+#: includes/Smartvideo/DashboardWidget.php:48
 msgid "Inactive"
 msgstr ""
 
-#: includes/Smartvideo/DashboardWidget.php:45
-msgid "CDN Key"
+#: includes/Smartvideo/DashboardWidget.php:53
+#: src/index.js:273
+#: src/index.js:450
+msgid "API key"
 msgstr ""
 
-#: includes/Smartvideo/DashboardWidget.php:47
+#: includes/Smartvideo/DashboardWidget.php:55
 msgid "Connected"
 msgstr ""
 
-#: includes/Smartvideo/DashboardWidget.php:49
-#: src/index.js:807
+#: includes/Smartvideo/DashboardWidget.php:57
+#: src/index.js:387
 msgid "Missing"
 msgstr ""
 
-#: includes/Smartvideo/DashboardWidget.php:53
+#: includes/Smartvideo/DashboardWidget.php:61
 msgid "YouTube/Vimeo auto-replace"
 msgstr ""
 
-#: includes/Smartvideo/DashboardWidget.php:55
-#: includes/Smartvideo/DashboardWidget.php:61
+#: includes/Smartvideo/DashboardWidget.php:63
+#: includes/Smartvideo/DashboardWidget.php:69
 msgid "On"
 msgstr ""
 
-#: includes/Smartvideo/DashboardWidget.php:55
-#: includes/Smartvideo/DashboardWidget.php:61
-#: src/index.js:2165
+#: includes/Smartvideo/DashboardWidget.php:63
+#: includes/Smartvideo/DashboardWidget.php:69
+#: src/setup/VideoInventory.js:242
+#: src/setup/VideoInventory.js:243
 msgid "Off"
 msgstr ""
 
-#: includes/Smartvideo/DashboardWidget.php:59
+#: includes/Smartvideo/DashboardWidget.php:67
 msgid "Background video optimization"
 msgstr ""
 
-#: includes/Smartvideo/DashboardWidget.php:68
+#: includes/Smartvideo/DashboardWidget.php:76
 msgid "Help & FAQs"
 msgstr ""
 
-#: includes/Smartvideo/Facade.php:82
+#: includes/Smartvideo/EditorNotice.php:24
+msgid "Connect your Swarmify account to start playing videos with SmartVideo. Ask a site administrator to connect a Swarmify account."
+msgstr ""
+
+#: includes/Smartvideo/EditorNotice.php:25
+msgid "SmartVideo is turned off, so videos added with SmartVideo are hidden from visitors. Ask a site administrator to turn SmartVideo on."
+msgstr ""
+
+#: includes/Smartvideo/Facade.php:113
+msgid "This video didn't load."
+msgstr ""
+
+#: includes/Smartvideo/Facade.php:113
+msgid "Loading video…"
+msgstr ""
+
+#: includes/Smartvideo/Facade.php:139
 msgid "Play video"
+msgstr ""
+
+#. translators: %s: video title.
+#: includes/Smartvideo/Facade.php:142
+#, php-format
+msgid "Play video: %s"
 msgstr ""
 
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:10
@@ -745,21 +1476,18 @@ msgid "https:// or swarmify://"
 msgstr ""
 
 #: includes/Smartvideo/partials/add-video-lightbox-display.php:47
-#: src/gutenberg-block/edit.js:348
+#: includes/Smartvideo/js/swarmify-admin.js:497
+#: src/gutenberg-block/edit.js:371
 msgid "Select poster image"
 msgstr ""
 
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:156
-#: src/index.js:203
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:157
+#: src/settings/controls.js:136
 msgid "Cancel"
 msgstr ""
 
-#: includes/Smartvideo/partials/add-video-lightbox-display.php:157
+#: includes/Smartvideo/partials/add-video-lightbox-display.php:158
 msgid "Insert into post"
-msgstr ""
-
-#: includes/Smartvideo/partials/swarmify-widget-display.php:53
-msgid "Content"
 msgstr ""
 
 #: includes/Smartvideo/partials/swarmify-widget-display.php:62
@@ -787,8 +1515,12 @@ msgid "To add a video from another source (like Amazon S3, Google Drive, Dropbox
 msgstr ""
 
 #: includes/Smartvideo/partials/swarmify-widget-display.php:72
-#: includes/Smartvideo/partials/swarmify-widget-display.php:90
+#: includes/Smartvideo/partials/swarmify-widget-display.php:91
 msgid "Save"
+msgstr ""
+
+#: includes/Smartvideo/partials/swarmify-widget-display.php:76
+msgid "Poster image help"
 msgstr ""
 
 #: includes/Smartvideo/partials/swarmify-widget-display.php:77
@@ -811,1105 +1543,1550 @@ msgstr ""
 msgid "Add an image from another source (like Amazon S3, Google Drive, Dropbox, etc.), paste the URL here."
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:88
+#: includes/Smartvideo/partials/swarmify-widget-display.php:89
 msgid "Image URL"
 msgstr ""
 
 #: includes/Smartvideo/partials/swarmify-widget-display.php:95
+msgid "Video title help"
+msgstr ""
+
+#: includes/Smartvideo/partials/swarmify-widget-display.php:96
 msgid "Places a title above the video. If you do not want one, leave this field blank."
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:97
+#: includes/Smartvideo/partials/swarmify-widget-display.php:98
 msgid "Add a title above video:"
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:105
+#: includes/Smartvideo/partials/swarmify-widget-display.php:107
 msgid "Height:"
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:114
+#: includes/Smartvideo/partials/swarmify-widget-display.php:116
 msgid "Width:"
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:125
+#: includes/Smartvideo/partials/swarmify-widget-display.php:126
+msgid "Autoplay help"
+msgstr ""
+
+#: includes/Smartvideo/partials/swarmify-widget-display.php:127
 msgid "Player will begin playback automatically as soon as possible. Pro tip: unless combined with Muted toggled on, many browsers will restrict Autoplay. We recommend only using Autoplay in combination with Muted."
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:128
+#: includes/Smartvideo/partials/swarmify-widget-display.php:130
 msgid "Autoplay:"
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:146
-msgid "Player will begin playback with audio muted."
+#: includes/Smartvideo/partials/swarmify-widget-display.php:148
+msgid "Muted help"
 msgstr ""
 
 #: includes/Smartvideo/partials/swarmify-widget-display.php:149
+msgid "Player will begin playback with audio muted."
+msgstr ""
+
+#: includes/Smartvideo/partials/swarmify-widget-display.php:152
 msgid "Muted:"
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:166
+#: includes/Smartvideo/partials/swarmify-widget-display.php:169
+msgid "Loop help"
+msgstr ""
+
+#: includes/Smartvideo/partials/swarmify-widget-display.php:170
 msgid "Player will restart the video once it ends."
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:169
+#: includes/Smartvideo/partials/swarmify-widget-display.php:173
 msgid "Loop:"
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:188
+#: includes/Smartvideo/partials/swarmify-widget-display.php:192
+msgid "Controls help"
+msgstr ""
+
+#: includes/Smartvideo/partials/swarmify-widget-display.php:193
 msgid "Controls are on by default. Pro tip: if you toggle Controls off, make sure to toggle Autoplay on (and Muted to make sure Autoplay works). If you do not, the user will have no way of beginning video playback."
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:191
+#: includes/Smartvideo/partials/swarmify-widget-display.php:196
 msgid "Controls:"
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:208
+#: includes/Smartvideo/partials/swarmify-widget-display.php:213
+msgid "Play inline help"
+msgstr ""
+
+#: includes/Smartvideo/partials/swarmify-widget-display.php:214
 msgid "Safari on iOS forces videos to fullscreen. Toggle this option on to keep the video from automatically being forced to fullscreen."
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:211
+#: includes/Smartvideo/partials/swarmify-widget-display.php:217
 msgid "Play inline:"
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:228
+#: includes/Smartvideo/partials/swarmify-widget-display.php:234
+msgid "Responsive help"
+msgstr ""
+
+#: includes/Smartvideo/partials/swarmify-widget-display.php:235
 msgid "The player is responsive by default. If you toggle this option off, the player will maintain height and width no matter what changes are made to the size of the browser window."
 msgstr ""
 
-#: includes/Smartvideo/partials/swarmify-widget-display.php:231
+#: includes/Smartvideo/partials/swarmify-widget-display.php:238
 msgid "Responsive:"
 msgstr ""
 
-#: includes/Smartvideo/PostMeta.php:57
-#: src/gutenberg-sidebar.js:29
+#: includes/Smartvideo/PostMeta.php:79
+#: src/gutenberg-sidebar.js:72
+msgid "Disable SmartVideo on this post"
+msgstr ""
+
+#: includes/Smartvideo/PostMeta.php:79
+#: src/gutenberg-sidebar.js:73
 msgid "Disable SmartVideo on this page"
 msgstr ""
 
-#: includes/Smartvideo/PostMeta.php:59
-msgid "Prevents the SmartVideo player script from loading on this page."
+#: includes/Smartvideo/PostMeta.php:82
+#: src/gutenberg-sidebar.js:77
+msgid "Videos added with SmartVideo won't appear on this post. YouTube and Vimeo embeds stay as the original embed."
+msgstr ""
+
+#: includes/Smartvideo/PostMeta.php:82
+#: src/gutenberg-sidebar.js:81
+msgid "Videos added with SmartVideo won't appear on this page. YouTube and Vimeo embeds stay as the original embed."
+msgstr ""
+
+#: includes/Smartvideo/PostMeta.php:85
+msgid "This post has SmartVideo videos. They'll be hidden while this is checked."
+msgstr ""
+
+#: includes/Smartvideo/PostMeta.php:85
+msgid "This page has SmartVideo videos. They'll be hidden while this is checked."
+msgstr ""
+
+#: includes/Smartvideo/PostMeta.php:146
+msgid "SmartVideo off"
+msgstr ""
+
+#: includes/Smartvideo/ReviewNotice.php:41
+msgid "SmartVideo has been running on your site for a couple of weeks. If it's been useful, a review on WordPress.org helps other site owners find it."
+msgstr ""
+
+#: includes/Smartvideo/ReviewNotice.php:43
+msgid "Leave a review"
+msgstr ""
+
+#: includes/Smartvideo/ReviewNotice.php:44
+#: src/setup/ReviewRequest.js:64
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/Smartvideo/ReviewNotice.php:45
+msgid "Maybe later"
+msgstr ""
+
+#: includes/Smartvideo/ReviewNotice.php:46
+msgid "I already did"
+msgstr ""
+
+#: includes/Smartvideo/ReviewNotice.php:47
+#: src/setup/ReviewRequest.js:74
+msgid "Couldn't save your choice, so this may appear again. Reload the page and try again."
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/Smartvideo/SchemaCollector.php:168
+#: includes/Smartvideo/SchemaCollector.php:220
 #, php-format
 msgid "Video on %s"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:413
+#: includes/Smartvideo/Settings.php:334
+#: src/setup/VideoInventory.js:291
+msgid "Couldn't check your site for videos."
+msgstr ""
+
+#: includes/Smartvideo/Settings.php:494
 msgid "Async JavaScript -- may re-order script loading"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:414
+#: includes/Smartvideo/Settings.php:495
 msgid "Autoptimize -- may combine or defer SmartVideo scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:415
+#: includes/Smartvideo/Settings.php:496
 msgid "Cloudways Breeze -- may defer or combine scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:416
-msgid "Cloudflare -- may rewrite CDN URLs or enable Rocket Loader script deferral"
-msgstr ""
-
-#: includes/Smartvideo/Settings.php:417
+#: includes/Smartvideo/Settings.php:497
 msgid "FlyingPress -- may delay script execution until user interaction"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:418
+#: includes/Smartvideo/Settings.php:498
 msgid "Hummingbird -- may defer or combine scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:419
+#: includes/Smartvideo/Settings.php:499
 msgid "Jetpack Boost -- may defer non-critical scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:420
+#: includes/Smartvideo/Settings.php:500
 msgid "LiteSpeed Cache -- may defer or combine scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:421
+#: includes/Smartvideo/Settings.php:501
 msgid "NitroPack -- may defer scripts and rewrite resource URLs"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:422
+#: includes/Smartvideo/Settings.php:502
 msgid "Perfmatters -- may defer or delay scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:423
+#: includes/Smartvideo/Settings.php:503
 msgid "Phast -- may bundle scripts and defer execution"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:424
+#: includes/Smartvideo/Settings.php:504
 msgid "Powered Cache -- may defer or combine scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:425
+#: includes/Smartvideo/Settings.php:505
 msgid "SiteGround Optimizer -- may combine JS files"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:426
+#: includes/Smartvideo/Settings.php:506
 msgid "SiteGround Speed Optimizer -- may defer or combine scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:427
+#: includes/Smartvideo/Settings.php:507
 msgid "Swift Performance -- may merge or defer scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:428
+#: includes/Smartvideo/Settings.php:508
 msgid "W3 Total Cache -- may minify or combine SmartVideo scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:429
+#: includes/Smartvideo/Settings.php:509
 msgid "WP Fastest Cache -- may combine JS files or defer loading"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:430
-msgid "WP-Optimize -- may defer or minify scripts"
-msgstr ""
-
-#: includes/Smartvideo/Settings.php:431
+#: includes/Smartvideo/Settings.php:510
 msgid "WP Rocket -- may defer or delay SmartVideo scripts"
 msgstr ""
 
-#: includes/Smartvideo/Settings.php:432
+#: includes/Smartvideo/Settings.php:511
 msgid "WP Super Cache -- may serve cached pages with stale script references"
 msgstr ""
 
-#: includes/Smartvideo/Swarmify.php:1435
-msgid "SmartVideo keeps playing your videos on the classic player, so nothing changes on your site today. A faster new player is ready whenever you are — set \"Player version\" to Stable in SmartVideo settings to switch over."
+#. translators: 1: opening <a> tag, 2: closing </a>
+#: includes/Smartvideo/Swarmify.php:1143
+#, php-format
+msgid "SmartVideo still plays your videos on the classic player, so nothing has changed on your site. A faster new player is ready: set Player → Version to Stable. %1$sOpen player settings%2$s"
 msgstr ""
 
-#: includes/Smartvideo/Swarmify.php:1436
-msgid "SmartVideo now plays your videos on the new player — the one you were testing as the beta player, no longer a beta. If you need the old behavior back, set \"Player version\" to Legacy in SmartVideo settings."
+#. translators: 1: opening <a> tag, 2: closing </a>
+#: includes/Smartvideo/Swarmify.php:1145
+#, php-format
+msgid "SmartVideo now plays your videos on the new player you tested as the beta. To go back to the classic player, set Player → Version to Legacy. %1$sOpen player settings%2$s"
 msgstr ""
 
-#: includes/Smartvideo/UploadAccelerator.php:470
-msgid "Refusing to write to non-regular upload metadata file."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:476
-msgid "Failed to record upload chunk size. Please retry the upload."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:481
-msgid "Upload chunk size changed mid-transfer. Please retry the upload."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:491
-msgid "Upload chunk size could not be determined. Please retry the upload."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:507
-msgid "Sorry, you do not have permission to upload files."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:513
-msgid "Failed to move uploaded file."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:521
-msgid "Missing or invalid upload tmp name."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:532
-msgid "Invalid chunk index."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:543
-msgid "Missing file name."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:551
-msgid "Missing or invalid upload ID."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:556
-msgid "Upload service unavailable. Please contact an administrator."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:566
-msgid "Refusing to write to non-regular accumulator file."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:570
-msgid "Missing accumulator for non-zero chunk."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:590
-#: includes/Smartvideo/UploadAccelerator.php:629
-msgid "Upload exceeds maximum allowed size."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:596
-#: includes/Smartvideo/UploadAccelerator.php:601
-msgid "Failed to write uploaded chunk."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:608
+#: includes/Smartvideo/UploadAccelerator.php:941
+#: includes/Smartvideo/UploadAccelerator.php:1068
 msgid "Failed to read uploaded chunk."
 msgstr ""
 
-#: includes/Smartvideo/UploadAccelerator.php:617
+#: includes/Smartvideo/UploadAccelerator.php:947
+msgid "Failed to record upload chunk size. Please retry the upload."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:952
+msgid "Upload chunk size changed mid-transfer. Please retry the upload."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:962
+msgid "Upload chunk size could not be determined. Please retry the upload."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:969
+msgid "Failed to lock the upload. Please retry the upload."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:977
+#: includes/Smartvideo/UploadAccelerator.php:995
+#: includes/Smartvideo/UploadAccelerator.php:1025
+#: includes/Smartvideo/UploadAccelerator.php:1142
+#: includes/Smartvideo/UploadAccelerator.php:1161
+msgid "Refusing to write to non-regular accumulator file."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:981
+msgid "Missing accumulator for non-zero chunk."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:991
+#: includes/Smartvideo/UploadAccelerator.php:1000
+#: includes/Smartvideo/UploadAccelerator.php:1061
+msgid "Failed to write uploaded chunk."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:1010
+msgid "This upload cannot be resumed. Please restart the upload."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:1014
+#: includes/Smartvideo/UploadAccelerator.php:1223
+msgid "Invalid chunk index."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:1032
+#: includes/Smartvideo/UploadAccelerator.php:1105
+msgid "Failed to record upload progress. Please retry the upload."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:1046
+#: includes/Smartvideo/UploadAccelerator.php:1056
+#: includes/Smartvideo/UploadAccelerator.php:1085
+#: includes/Smartvideo/UploadAccelerator.php:1168
+msgid "Upload exceeds maximum allowed size."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:1077
 msgid "Read error on uploaded chunk."
 msgstr ""
 
-#: includes/Smartvideo/UploadAccelerator.php:625
+#: includes/Smartvideo/UploadAccelerator.php:1090
 msgid "Write error on accumulator."
 msgstr ""
 
-#: includes/Smartvideo/UploadAccelerator.php:638
+#: includes/Smartvideo/UploadAccelerator.php:1099
 msgid "Flush error on accumulator (disk may be full)."
 msgstr ""
 
-#: includes/Smartvideo/UploadAccelerator.php:648
-msgid "Failed to finalize accumulator size."
-msgstr ""
-
-#: includes/Smartvideo/UploadAccelerator.php:672
+#: includes/Smartvideo/UploadAccelerator.php:1110
+#: includes/Smartvideo/UploadAccelerator.php:1150
+#: includes/Smartvideo/UploadAccelerator.php:1175
 msgid "Failed to finalize upload."
 msgstr ""
 
-#: includes/Smartvideo/UploadAccelerator.php:691
+#: includes/Smartvideo/UploadAccelerator.php:1117
+msgid "Failed to finalize accumulator size."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:1202
+msgid "Sorry, you do not have permission to upload files."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:1208
+msgid "Failed to move uploaded file."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:1214
+msgid "Missing or invalid upload tmp name."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:1234
+msgid "Missing file name."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:1239
+msgid "Missing or invalid upload ID."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:1249
+msgid "Upload service unavailable. Please contact an administrator."
+msgstr ""
+
+#: includes/Smartvideo/UploadAccelerator.php:1271
 msgid "Unexpected fallthrough after upload handler."
 msgstr ""
 
-#: includes/Smartvideo/UploadAccelerator.php:700
+#: includes/Smartvideo/UploadAccelerator.php:1280
 msgid "Invalid post_id."
 msgstr ""
 
-#: includes/Smartvideo/UploadAccelerator.php:712
+#: includes/Smartvideo/UploadAccelerator.php:1292
 msgid "Dismiss"
 msgstr ""
 
 #. translators: %s: file name
-#: includes/Smartvideo/UploadAccelerator.php:715
+#: includes/Smartvideo/UploadAccelerator.php:1295
 #, php-format
 msgid "&#8220;%s&#8221; has failed to upload."
 msgstr ""
 
-#: SmartVideo.php:68
+#: includes/Smartvideo/VideoInventory.php:254
+msgid "(no title)"
+msgstr ""
+
+#: includes/Smartvideo/WooProductVideo.php:30
+msgid "Product video"
+msgstr ""
+
+#: includes/Smartvideo/WooProductVideo.php:50
+msgid "Gallery, last slide"
+msgstr ""
+
+#: includes/Smartvideo/WooProductVideo.php:51
+msgid "Gallery, first slide"
+msgstr ""
+
+#: includes/Smartvideo/WooProductVideo.php:52
+msgid "Below gallery"
+msgstr ""
+
+#: includes/Smartvideo/WooProductVideo.php:59
+msgid "This video URL could not be used. Enter a video file URL, YouTube URL, or Vimeo URL."
+msgstr ""
+
+#: includes/Smartvideo/WooProductVideo.php:62
+msgid "Choose a video file or paste a video, YouTube, or Vimeo URL. One per product; it won't autoplay."
+msgstr ""
+
+#: includes/Smartvideo/WooProductVideo.php:63
+msgid "Poster image (optional)"
+msgstr ""
+
+#: includes/Smartvideo/WooProductVideo.php:64
+msgid "Shown before the video plays."
+msgstr ""
+
+#: includes/Smartvideo/WooProductVideo.php:67
+msgid "Choose poster"
+msgstr ""
+
+#: includes/Smartvideo/WooProductVideo.php:69
+#: src/woo-product-admin.js:113
+msgid "Remove poster"
+msgstr ""
+
+#: includes/Smartvideo/WooProductVideo.php:72
+msgid "Placement"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/Smartvideo/WooProductVideo.php:186
+#, php-format
+msgid "%s video"
+msgstr ""
+
+#: SmartVideo.php:129
 msgid "Cloning is forbidden."
 msgstr ""
 
-#: SmartVideo.php:72
+#: SmartVideo.php:133
 msgid "Unserializing instances of this class is forbidden."
 msgstr ""
 
-#: src/configurator/LivePlayerPreview.js:77
-msgid "Live player preview"
+#. translators: %s is the linked name of the SmartVideo settings page.
+#: includes/page-builders/divi-builder/includes/modules/SmartVideo/SmartVideo.jsx:168
+#, js-format
+msgid "SmartVideo is currently disabled. Enable it in %s for videos to play."
 msgstr ""
 
-#: src/configurator/LivePlayerPreview.js:80
-msgid "Live preview — sample video. Your theme is applied as you edit."
+#: includes/Smartvideo/js/swarmify-admin.js:61
+msgid "Paste a video URL or choose from Media Library"
 msgstr ""
 
-#: src/configurator/preview.js:333
-msgid "SmartVideo player preview"
+#: includes/Smartvideo/js/swarmify-admin.js:113
+msgid "Loading…"
 msgstr ""
 
-#: src/gutenberg-block/CtaPanel.js:57
-msgid "Call to action"
+#. translators: %s: Vimeo video ID.
+#: includes/Smartvideo/js/swarmify-admin.js:118
+#, js-format
+msgid "Vimeo #%s"
 msgstr ""
 
-#: src/gutenberg-block/CtaPanel.js:61
-msgid "Legacy player"
+#: includes/Smartvideo/js/swarmify-admin.js:309
+msgid "Insert a video"
 msgstr ""
 
-#: src/gutenberg-block/CtaPanel.js:62
-#: src/setting-gate.js:24
-#: src/setting-gate.js:42
-msgid "Growth"
+#: includes/Smartvideo/js/swarmify-admin.js:310
+msgid "Insert an image"
 msgstr ""
 
-#: src/gutenberg-block/CtaPanel.js:67
-msgid "The legacy player is active — these settings have no effect until you switch back."
+#: includes/Smartvideo/js/swarmify-admin.js:313
+msgid "Insert"
 msgstr ""
 
-#: src/gutenberg-block/CtaPanel.js:76
-msgid "Available on the Growth plan and above — <a>upgrade at swarmify.com/pricing</a>"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:96
-msgid "Enable call to action"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:97
-msgid "Show a text or link overlay on this video."
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:109
-msgid "Text"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:113
-msgid "Plain text only."
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:117
-msgid "Link URL (optional)"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:121
-msgid "Opens in a new tab. Leave blank for text-only. Very long URLs are shortened when the video renders."
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:130
-msgid "Text color"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:141
-msgid "Position"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:145
-msgid "Top"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:148
-#: src/index.js:1572
-msgid "Top left"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:152
-#: src/index.js:1579
-msgid "Top right"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:156
-msgid "Bottom"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:160
-#: src/index.js:1586
-msgid "Bottom left"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:164
-#: src/index.js:1593
-msgid "Bottom right"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:170
-msgid "Show from"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:176
-msgid "On play"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:180
-msgid "3 seconds"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:184
-#: src/index.js:2026
-msgid "5 seconds"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:188
-#: src/gutenberg-block/CtaPanel.js:204
-#: src/index.js:2033
-msgid "10 seconds"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:194
-msgid "Hide after"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:200
-msgid "Until end"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:208
-#: src/index.js:2040
-msgid "15 seconds"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:212
-msgid "20 seconds"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:215
-msgid "Ignored when it is at or before the show-from time."
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:223
-msgid "Background"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:224
-msgid "Show a solid background behind the text."
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:237
-msgid "Background color"
-msgstr ""
-
-#: src/gutenberg-block/CtaPanel.js:252
-msgid "Background opacity"
-msgstr ""
-
-#: src/gutenberg-block/edit.js:48
-msgid "Paste a video URL or choose from Media Library →"
-msgstr ""
-
-#: src/gutenberg-block/edit.js:265
-msgid "SmartVideo is currently disabled. Enable it in <a>Settings</a> for videos to play."
-msgstr ""
-
-#: src/gutenberg-block/edit.js:292
-msgid "https://www.youtube.com/watch?v=… or any video URL"
-msgstr ""
-
-#: src/gutenberg-block/edit.js:309
-msgid "Replace video"
-msgstr ""
-
-#: src/gutenberg-block/edit.js:352
+#: includes/Smartvideo/js/swarmify-admin.js:370
+#: src/gutenberg-block/edit.js:375
 msgid "Replace image"
 msgstr ""
 
-#: src/gutenberg-block/index.js:155
-msgid "video"
+#: includes/Smartvideo/js/swarmify-admin.js:384
+msgid "Video URL is required."
 msgstr ""
 
-#: src/gutenberg-block/index.js:156
-msgid "smartvideo"
+#: includes/Smartvideo/js/swarmify-admin.js:390
+msgid "Please enter a valid URL."
 msgstr ""
 
-#: src/gutenberg-block/index.js:157
-msgid "embed"
+#: includes/Smartvideo/js/swarmify-admin.js:407
+msgid "Poster must be a valid URL (http or https)."
 msgstr ""
 
-#: src/gutenberg-sidebar.js:32
-msgid "SmartVideo player will not load on this page."
+#: src/configurator/LivePlayerPreview.js:78
+msgid "Live player preview"
 msgstr ""
 
-#: src/gutenberg-sidebar.js:36
-msgid "SmartVideo player will load normally."
+#: src/configurator/LivePlayerPreview.js:81
+msgid "Live preview — sample video. Your theme is applied as you edit."
 msgstr ""
 
-#: src/ImageUpload.js:31
-msgid "Select or upload image"
+#: src/configurator/preview.js:348
+msgid "SmartVideo player preview"
 msgstr ""
 
-#: src/ImageUpload.js:33
-msgid "Select"
+#: src/gutenberg-block/CaptionPanel.js:47
+msgid "Choose a WebVTT (.vtt) file for the caption track."
 msgstr ""
 
-#: src/ImageUpload.js:81
-msgid "Change image"
+#. translators: %d: one-based caption track number.
+#: src/gutenberg-block/CaptionPanel.js:106
+#, js-format
+msgid "Language %d"
 msgstr ""
 
-#: src/ImageUpload.js:89
-#: src/ImageUpload.js:125
+#. translators: %d: one-based caption track number.
+#: src/gutenberg-block/CaptionPanel.js:115
+#, js-format
+msgid "Label %d"
+msgstr ""
+
+#. translators: %d: one-based caption track number.
+#: src/gutenberg-block/CaptionPanel.js:124
+#, js-format
+msgid "Kind %d"
+msgstr ""
+
+#. translators: %d: one-based caption track number.
+#: src/gutenberg-block/CaptionPanel.js:137
+#, js-format
+msgid "Default track %d"
+msgstr ""
+
+#: src/gutenberg-block/CaptionPanel.js:170
+msgid "Replace file"
+msgstr ""
+
+#: src/gutenberg-block/CaptionPanel.js:175
+msgid "Remove track"
+msgstr ""
+
+#: src/gutenberg-block/CaptionPanel.js:206
+msgid "The file host must allow anonymous cross-origin requests. These tracks replace imported YouTube or Vimeo captions."
+msgstr ""
+
+#. translators: <a> wraps the link text; keep the tags.
+#: src/gutenberg-block/CtaPanel.js:29
+msgid "This site uses the legacy player, which has no call to action. To turn it on, set the version to Stable in <a>SmartVideo settings</a>."
+msgstr ""
+
+#. translators: <a> wraps the link text; keep the tags.
+#: src/gutenberg-block/CtaPanel.js:37
+msgid "A call to action needs the Growth plan. <a>Upgrade at swarmify.com</a>."
+msgstr ""
+
+#: src/gutenberg-block/edit.js:64
+msgid "YouTube video detected"
+msgstr ""
+
+#: src/gutenberg-block/edit.js:66
+msgid "Vimeo video detected"
+msgstr ""
+
+#: src/gutenberg-block/edit.js:68
+msgid "Swarmify video detected"
+msgstr ""
+
+#: src/gutenberg-block/edit.js:70
+msgid "Video file detected"
+msgstr ""
+
+#: src/gutenberg-block/edit.js:72
+msgid "This doesn't look like a video link. Use a YouTube, Vimeo, or Swarmify link, or a direct link to a video file."
+msgstr ""
+
+#: src/gutenberg-block/edit.js:93
+msgid "SmartVideo is turned off, so videos added with SmartVideo are hidden from visitors."
+msgstr ""
+
+#: src/gutenberg-block/edit.js:97
+msgid "Turn it on"
+msgstr ""
+
+#: src/gutenberg-block/edit.js:98
+msgid "Ask a site administrator to turn SmartVideo on."
+msgstr ""
+
+#: src/gutenberg-block/edit.js:104
+msgid "Connect your Swarmify account to start playing videos with SmartVideo."
+msgstr ""
+
+#: src/gutenberg-block/edit.js:108
+msgid "Connect account"
+msgstr ""
+
+#: src/gutenberg-block/edit.js:109
+msgid "Ask a site administrator to connect a Swarmify account."
+msgstr ""
+
+#: src/gutenberg-block/edit.js:294
+msgid "https://www.youtube.com/watch?v=… or any video URL"
+msgstr ""
+
+#: src/gutenberg-block/edit.js:308
+msgid "Replace video"
+msgstr ""
+
+#: src/gutenberg-block/edit.js:345
+msgid "Selected poster image"
+msgstr ""
+
+#: src/gutenberg-block/edit.js:360
+#: src/ImageUpload.js:83
+#: src/ImageUpload.js:119
 msgid "Remove image"
 msgstr ""
 
-#: src/ImageUpload.js:110
-#: src/ImageUpload.js:133
+#: src/gutenberg-block/edit.js:482
+msgid "Player options"
+msgstr ""
+
+#: src/gutenberg-block/edit.js:517
+msgid "Search appearance"
+msgstr ""
+
+#: src/gutenberg-block/edit.js:538
+msgid "Schema markup is off in SmartVideo settings."
+msgstr ""
+
+#: src/gutenberg-block/edit.js:555
+msgid "Video description"
+msgstr ""
+
+#: src/gutenberg-block/edit.js:558
+msgid "Leave blank to use the page excerpt. Search engines show about the first 30 words."
+msgstr ""
+
+#: src/gutenberg-block/index.js:167
+msgid "video"
+msgstr ""
+
+#: src/gutenberg-block/index.js:168
+msgid "smartvideo"
+msgstr ""
+
+#: src/gutenberg-block/index.js:169
+msgid "embed"
+msgstr ""
+
+#: src/gutenberg-sidebar.js:61
+msgid "SmartVideo · Off on this post"
+msgstr ""
+
+#: src/gutenberg-sidebar.js:62
+msgid "SmartVideo · Off on this page"
+msgstr ""
+
+#: src/gutenberg-sidebar.js:94
+msgid "This post has SmartVideo videos. They'll be hidden while this is on."
+msgstr ""
+
+#: src/gutenberg-sidebar.js:98
+msgid "This page has SmartVideo videos. They'll be hidden while this is on."
+msgstr ""
+
+#: src/ImageUpload.js:36
+msgid "Select or upload image"
+msgstr ""
+
+#: src/ImageUpload.js:38
+msgid "Select"
+msgstr ""
+
+#: src/ImageUpload.js:75
+msgid "Change image"
+msgstr ""
+
+#: src/ImageUpload.js:104
+#: src/ImageUpload.js:127
 msgid "Add an image"
 msgstr ""
 
-#: src/index.js:181
-msgid "Reset to defaults"
+#: src/index.js:53
+msgid "This isn’t an API key. Copy the whole key from your dashboard; it looks like a1b2c3d4-e5f6-7890-abcd-ef1234567890."
 msgstr ""
 
-#. translators: %s is the settings section name (e.g. "player appearance")
-#: src/index.js:187
-#, js-format
-msgid "This will revert <strong>%s</strong> to factory settings. Your other sections won't be affected."
-msgstr ""
-
-#: src/index.js:211
-msgid "Reset section"
-msgstr ""
-
-#: src/index.js:240
-msgid "Reset to default"
-msgstr ""
-
-#: src/index.js:248
-msgid "Invalid CDN key format"
-msgstr ""
-
-#: src/index.js:283
+#: src/index.js:122
 msgid "Welcome to SmartVideo"
 msgstr ""
 
-#: src/index.js:285
+#: src/index.js:124
 msgid "Replace slow YouTube and Vimeo embeds with a clean, fast player that you control — no ads, no branding, no traffic leaks."
 msgstr ""
 
-#: src/index.js:299
-#: src/index.js:2512
+#: src/index.js:141
 msgid "Start your free trial"
 msgstr ""
 
-#: src/index.js:310
+#: src/index.js:152
 msgid "Getting started"
 msgstr ""
 
-#: src/index.js:313
-msgid "Enter your CDN key"
+#: src/index.js:155
+msgid "Enter your API key"
 msgstr ""
 
-#: src/index.js:316
-#: src/index.js:443
-#: src/index.js:2578
+#: src/index.js:158
+#: src/index.js:312
+#: src/index.js:718
 msgid "Enable SmartVideo"
 msgstr ""
 
-#: src/index.js:320
-msgid "Visit the <b>Settings</b> tab to customize your player"
+#: src/index.js:161
+msgid "Add your first video"
 msgstr ""
 
-#: src/index.js:337
+#: src/index.js:190
 msgid "Connect Your Account"
 msgstr ""
 
-#: src/index.js:342
-msgid "1. Visit <a>dash.swarmify.com</a>"
+#. translators: %s: dashboard hostname.
+#: src/index.js:197
+#, js-format
+msgid "1. Open <a>%s</a> in a new tab and sign in."
 msgstr ""
 
-#: src/index.js:359
-msgid "2. Copy your Swarm CDN Key to your clipboard like so:"
+#: src/index.js:219
+msgid "2. Under Account → Profile → API key, click Copy:"
 msgstr ""
 
-#: src/index.js:372
-msgid "Copy your CDN key from the dashboard"
+#: src/index.js:234
+msgid "Dashboard Profile card showing the API key and Copy button"
 msgstr ""
 
-#: src/index.js:386
-msgid "3. Paste your <b>Swarm CDN Key</b> into the field below:"
+#: src/index.js:246
+msgid "3. Come back here and paste it:"
 msgstr ""
 
-#: src/index.js:406
-#: src/index.js:804
-msgid "Swarm CDN Key"
+#: src/index.js:294
+msgid "4. Turn SmartVideo on:"
 msgstr ""
 
-#: src/index.js:422
-msgid "4. Click the button below to enable SmartVideo:"
-msgstr ""
-
-#: src/index.js:455
+#: src/index.js:324
 msgid "How It Works"
 msgstr ""
 
-#: src/index.js:460
+#: src/index.js:329
 msgid "Once enabled, SmartVideo scans your pages for YouTube and Vimeo embeds and converts them automatically — no extra work needed. You can also add videos directly using the <b>SmartVideo block</b> in your page editor."
 msgstr ""
 
 #. translators: <b1> wraps "1–2× the video length", <i> wraps "Video Acceleration" indicator name, <b2> wraps the "On" status
-#: src/index.js:470
+#: src/index.js:339
 msgid "Processing takes roughly <b1>1–2× the video length</b1> (a 10-minute video takes 10–20 minutes). You'll know it's ready when the <i>Video Acceleration</i> indicator on the player says <b2>On</b2>."
 msgstr ""
 
-#: src/index.js:488
+#: src/index.js:360
 msgid "FAQs"
 msgstr ""
 
-#: src/index.js:499
+#: src/index.js:374
 msgid "SmartVideo tags"
 msgstr ""
 
-#: src/index.js:660
-msgid "Secondary color"
+#: src/index.js:391
+msgid "Recognized"
 msgstr ""
 
-#: src/index.js:665
-msgid "Auto"
+#: src/index.js:393
+msgid "Not recognized"
 msgstr ""
 
-#: src/index.js:718
-#: src/index.js:2380
-msgid "Measurement ID"
+#: src/index.js:397
+msgid "Still checking — new keys can take a few minutes"
 msgstr ""
 
-#: src/index.js:723
-msgid "Not saved: a GA4 measurement ID is G- followed by 6 to 12 uppercase letters or digits."
+#: src/index.js:403
+msgid "Couldn't check"
 msgstr ""
 
-#. translators: %s: the GA4 measurement ID that stays saved, e.g. G-ABC123
-#: src/index.js:730
-#, js-format
-msgid "Video events still use %s."
-msgstr ""
-
-#: src/index.js:798
+#: src/index.js:444
 msgid "Plugin"
 msgstr ""
 
-#: src/index.js:800
-msgid "Enabled"
-msgstr ""
-
-#: src/index.js:801
+#: src/index.js:447
 msgid "Disabled"
 msgstr ""
 
-#: src/index.js:806
-msgid "Valid"
-msgstr ""
-
-#: src/index.js:810
+#: src/index.js:454
 msgid "Swarm CDN"
 msgstr ""
 
-#: src/index.js:812
+#: src/index.js:456
 msgid "Reachable"
 msgstr ""
 
-#: src/index.js:813
+#: src/index.js:457
 msgid "Unreachable"
 msgstr ""
 
-#: src/index.js:816
+#: src/index.js:460
 msgid "Script"
 msgstr ""
 
-#: src/index.js:818
+#: src/index.js:462
 msgid "Ready"
 msgstr ""
 
-#: src/index.js:819
+#: src/index.js:463
 msgid "Not loaded"
 msgstr ""
 
-#: src/index.js:825
+#: src/index.js:469
 msgid "Plugin is disabled"
 msgstr ""
 
-#: src/index.js:828
-msgid "CDN key missing or invalid"
+#: src/index.js:472
+msgid "API key missing or invalid"
 msgstr ""
 
-#: src/index.js:831
+#: src/index.js:475
+msgid "Swarmify doesn't recognize this API key"
+msgstr ""
+
+#: src/index.js:478
 msgid "Cannot reach assets.swarmcdn.com"
 msgstr ""
 
-#: src/index.js:835
-msgid "Player script will not load — enable plugin and set CDN key"
+#: src/index.js:482
+msgid "Player script will not load — enable plugin and set API key"
 msgstr ""
 
-#: src/index.js:849
+#: src/index.js:496
 msgid "Could not load diagnostics"
 msgstr ""
 
-#: src/index.js:890
+#: src/index.js:535
 msgid "Checking…"
 msgstr ""
 
 #. translators: %d is the number of issues found.
-#: src/index.js:894
+#: src/index.js:539
 #, js-format
 msgid "%d issue found"
 msgid_plural "%d issues found"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/index.js:898
+#: src/index.js:543
 msgid "All systems healthy"
 msgstr ""
 
-#: src/index.js:979
-#: src/index.js:1223
-msgid "Auto-conversions"
-msgstr ""
-
-#: src/index.js:987
-msgid "player appearance"
-msgstr ""
-
-#: src/index.js:1000
-msgid "video defaults"
-msgstr ""
-
-#: src/index.js:1011
-msgid "keyboard shortcuts"
-msgstr ""
-
-#: src/index.js:1022
-msgid "advanced settings"
-msgstr ""
-
-#: src/index.js:1082
-msgid "You’re on the legacy player, so settings marked \"New player\" are inactive. Switch the Player version below to Stable to use them."
-msgstr ""
-
-#: src/index.js:1101
-msgid "Upload & manage your videos"
-msgstr ""
-
-#: src/index.js:1109
-msgid "Open Dashboard"
-msgstr ""
-
-#: src/index.js:1118
-msgid "Click <strong>Video Library</strong> in your dashboard to upload videos, grab embed URLs, and manage your hosted content."
-msgstr ""
-
-#: src/index.js:1132
-msgid "Player"
-msgstr ""
-
-#: src/index.js:1138
-msgid "Version"
-msgstr ""
-
-#. translators: <s1>Legacy</s1>, <s2>Stable</s2>, <s3>Beta</s3> are the three player versions.
-#: src/index.js:1143
-msgid "<s1>Legacy</s1> keeps the pre-2.4 classic player and ignores the new-player settings below. <s2>Stable</s2> is the new player. <s3>Beta</s3> runs the new player's pre-release channel. A later release will make Stable the default for everyone."
-msgstr ""
-
-#: src/index.js:1161
-msgid "Legacy"
-msgstr ""
-
-#: src/index.js:1166
-msgid "Stable"
-msgstr ""
-
-#: src/index.js:1171
-#: src/index.js:2140
-msgid "Beta"
-msgstr ""
-
-#: src/index.js:1227
-#: src/index.js:1346
-#: src/index.js:1753
-#: src/index.js:1949
-#: src/index.js:2120
-msgid "Reset to factory defaults"
-msgstr ""
-
-#: src/index.js:1228
-msgid "Reset video conversion settings"
-msgstr ""
-
-#: src/index.js:1241
-msgid "Replace YouTube & Vimeo embeds"
-msgstr ""
-
-#: src/index.js:1247
-msgid "Replace YouTube and Vimeo embeds with the SmartVideo player — no code changes needed. Vimeo embeds now follow this toggle too."
-msgstr ""
-
-#: src/index.js:1256
-msgid "Replace YouTube and Vimeo embeds"
-msgstr ""
-
-#: src/index.js:1275
-#: src/index.js:1287
-msgid "Import captions"
-msgstr ""
-
-#: src/index.js:1278
-msgid "Carry over closed captions and subtitles from YouTube and Vimeo."
-msgstr ""
-
-#: src/index.js:1303
-msgid "Background & HTML5 videos"
-msgstr ""
-
-#: src/index.js:1310
-msgid "Speed up background and inline HTML5 videos. These keep their original layout — not placed in the player. May conflict with some page builders."
-msgstr ""
-
-#: src/index.js:1319
-msgid "Background and HTML5 videos"
-msgstr ""
-
-#: src/index.js:1342
-msgid "Player appearance"
-msgstr ""
-
-#: src/index.js:1347
-msgid "Reset player appearance settings"
-msgstr ""
-
-#: src/index.js:1364
-msgid "Play button shape"
-msgstr ""
-
-#: src/index.js:1370
-msgid "Hexagon"
-msgstr ""
-
-#: src/index.js:1374
-msgid "Circle"
-msgstr ""
-
-#: src/index.js:1378
-msgid "Rectangle"
-msgstr ""
-
-#: src/index.js:1423
-#: src/index.js:1437
-msgid "Play button corner radius"
-msgstr ""
-
-#: src/index.js:1480
-msgid "Watermark"
-msgstr ""
-
-#: src/index.js:1504
-#: src/index.js:1512
-msgid "Watermark opacity"
-msgstr ""
-
-#: src/index.js:1549
-#: src/index.js:1557
-msgid "Watermark position"
-msgstr ""
-
-#: src/index.js:1607
-msgid "Defaults to bottom-right for continuity with existing installs. Swarmify's dashboard configurator defaults to top-right."
-msgstr ""
-
-#: src/index.js:1629
-msgid "Primary color"
-msgstr ""
-
-#: src/index.js:1665
-#: src/index.js:1672
-msgid "Glass tint"
-msgstr ""
-
-#: src/index.js:1703
-#: src/index.js:1710
-msgid "Corner radius"
-msgstr ""
-
-#: src/index.js:1749
-msgid "Video defaults"
-msgstr ""
-
-#: src/index.js:1754
-msgid "Reset video defaults settings"
-msgstr ""
-
-#: src/index.js:1764
-msgid "Default settings for new video blocks. Existing videos keep their saved values."
-msgstr ""
-
-#: src/index.js:1776
-msgid "Start playing automatically when the page loads. Most browsers require muted for autoplay to work."
-msgstr ""
-
-#: src/index.js:1804
-msgid "Start with sound off. Required by most browsers for autoplay."
-msgstr ""
-
-#: src/index.js:1832
-msgid "Restart the video from the beginning when it ends."
-msgstr ""
-
-#: src/index.js:1860
-msgid "Show play/pause, progress bar, and volume controls."
-msgstr ""
-
-#: src/index.js:1888
-msgid "Prevent iOS Safari from forcing fullscreen when playing."
-msgstr ""
-
-#: src/index.js:1916
-msgid "Fill the container width and maintain aspect ratio."
-msgstr ""
-
-#: src/index.js:1945
-#: src/index.js:1963
-#: src/index.js:1979
-msgid "Keyboard shortcuts"
-msgstr ""
-
-#: src/index.js:1950
-msgid "Reset keyboard shortcut settings"
-msgstr ""
-
-#: src/index.js:1969
-msgid "Let viewers control the player with the keyboard — space to play, arrows to seek, and more."
-msgstr ""
-
-#: src/index.js:1997
-#: src/index.js:2014
-msgid "Arrow-key seek step"
-msgstr ""
-
-#: src/index.js:2003
-msgid "How many seconds the left/right arrow keys jump."
-msgstr ""
-
-#: src/index.js:2060
-msgid "Mute / unmute (M)"
-msgstr ""
-
-#: src/index.js:2064
-msgid "Fullscreen (F)"
-msgstr ""
-
-#: src/index.js:2068
-msgid "Seek to 0–90% with number keys"
-msgstr ""
-
-#: src/index.js:2075
-msgid "Toggle captions (C)"
-msgstr ""
-
-#: src/index.js:2121
-msgid "Reset advanced settings"
-msgstr ""
-
-#: src/index.js:2134
-msgid "Conditional script loading"
-msgstr ""
-
-#. translators: <s1>Off</s1>, <s2>Standard</s2>, <s3>Strict</s3> are the three mode names. <code> wraps a WordPress filter name.
-#: src/index.js:2146
-msgid "Controls when the player script loads. <s1>Off</s1> loads the player on every page. <s2>Standard</s2> skips pages with no video content (YouTube, Vimeo, video elements, iframes, or SmartVideo embeds). <s3>Strict</s3> loads only when SmartVideo will actively enhance detected content. If a video isn't detected (e.g., added by your theme), use the <code>smartvideo_force_load_script</code> filter."
-msgstr ""
-
-#: src/index.js:2170
-msgid "Standard"
-msgstr ""
-
-#: src/index.js:2175
-msgid "Strict"
-msgstr ""
-
-#: src/index.js:2204
-#: src/index.js:2220
-msgid "Lazy-load player"
-msgstr ""
-
-#: src/index.js:2210
-msgid "Defer loading each player until it scrolls into view. Helps pages with many videos load faster."
-msgstr ""
-
-#: src/index.js:2242
-#: src/index.js:2254
-msgid "iFrame player"
-msgstr ""
-
-#: src/index.js:2245
-msgid "Wraps replaced YouTube and Vimeo embeds in an iFrame, so your theme's CSS can't reach the player. Turn off if videos come out the wrong size or in the wrong place."
-msgstr ""
-
-#: src/index.js:2270
-msgid "Video schema markup"
-msgstr ""
-
-#: src/index.js:2273
-msgid "Add VideoObject structured data (JSON-LD) to pages with videos. Helps Google show rich video results in search."
-msgstr ""
-
-#: src/index.js:2282
-msgid "Schema markup"
-msgstr ""
-
-#: src/index.js:2298
-#: src/index.js:2314
-msgid "Google Analytics events"
-msgstr ""
-
-#: src/index.js:2304
-msgid "Send video play, pause, and progress events to Google Analytics."
-msgstr ""
-
-#: src/index.js:2333
-#: src/index.js:2356
-msgid "Progress event interval"
-msgstr ""
-
-#: src/index.js:2342
-msgid "Fire a progress event every N percent of playback."
-msgstr ""
-
-#: src/index.js:2386
-msgid "Your GA4 measurement ID (G-XXXXXXXXXX). Required when Google Analytics is loaded through Google Tag Manager; optional otherwise."
-msgstr ""
-
-#: src/index.js:2413
-msgid "VAST ads"
-msgstr ""
-
-#: src/index.js:2416
-#: src/setting-gate.js:24
-#: src/setting-gate.js:41
-msgid "Pro"
-msgstr ""
-
-#: src/index.js:2420
-msgid "Paste your VAST tag URL from your ad platform."
-msgstr ""
-
-#: src/index.js:2439
-msgid "VAST tag URL"
-msgstr ""
-
-#: src/index.js:2446
-#: src/index.js:2458
-msgid "Upload acceleration"
-msgstr ""
-
-#: src/index.js:2449
-msgid "Speeds up video uploads. Turn off if uploads stall or fail."
-msgstr ""
-
-#: src/index.js:2491
-msgid "Don't have a SmartVideo account yet?"
-msgstr ""
-
-#: src/index.js:2498
-msgid "Start a 14-day free trial to get up and running. Once you've signed up, come back here and click the <b>Setup</b> tab to connect your account."
+#: src/index.js:619
+msgid "Troubleshooting guide"
 msgstr ""
 
 #. translators: %s is the plugin version number
-#: src/index.js:2522
+#: src/index.js:643
 #, js-format
 msgid "SmartVideo Version %s — powered by <a>Swarmify</a>"
 msgstr ""
 
-#: src/index.js:2577
-msgid "Disable SmartVideo"
+#: src/index.js:672
+msgid "Saving…"
 msgstr ""
 
-#: src/index.js:2582
-msgid "Enter your CDN key first"
+#: src/index.js:673
+msgid "Saved"
 msgstr ""
 
-#. translators: Power toggle label
-#: src/index.js:2590
+#: src/index.js:674
+msgid "Not saved"
+msgstr ""
+
+#: src/index.js:721
+msgid "Enter your API key first"
+msgstr ""
+
+#: src/index.js:729
+msgctxt "power toggle label"
 msgid "ON"
 msgstr ""
 
-#. translators: Power toggle label
-#: src/index.js:2594
+#: src/index.js:730
+msgctxt "power toggle label"
 msgid "OFF"
 msgstr ""
 
-#: src/index.js:2644
-msgid "Error saving settings. Try reloading the admin page."
-msgstr ""
-
-#: src/index.js:2666
-msgid "Could not save settings. Try reloading the page."
-msgstr ""
-
-#: src/index.js:2794
-msgid "Settings saved."
-msgstr ""
-
-#: src/index.js:2817
+#: src/index.js:911
 msgid "Setup"
 msgstr ""
 
-#: src/setting-gate.js:19
+#: src/setting-gate.js:18
 msgid "New player"
 msgstr ""
 
+#: src/setting-gate.js:23
+#: src/setting-gate.js:38
+msgid "Pro"
+msgstr ""
+
 #. translators: %s is the plan name (Growth or Pro)
-#: src/setting-gate.js:48
+#: src/setting-gate.js:47
 #, js-format
 msgid "Available on the %s plan and above — <a>reach out to support</a> to upgrade"
+msgstr ""
+
+#: src/setting-gate.js:61
+msgid "This setting is unavailable while the legacy player is active."
+msgstr ""
+
+#. translators: %s is the plan name (Growth or Pro)
+#: src/setting-gate.js:69
+#, js-format
+msgid "This setting is available on the %s plan and above."
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:54
+msgid "Script loading, lazy-load, iFrame wrapping, schema markup, Google Analytics, VAST ads, and upload acceleration."
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:61
+msgid "Reset advanced settings"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:64
+msgid "Conditional script loading"
+msgstr ""
+
+#. translators: <s1>Off</s1>, <s2>Standard</s2>, <s3>Strict</s3> are the three mode names. <code> wraps a WordPress filter name.
+#: src/settings/AdvancedSettings.js:68
+msgid "Controls when the player script loads. <s1>Off</s1> loads the player on every page. <s2>Standard</s2> skips pages with no video content (YouTube, Vimeo, video elements, iframes, or SmartVideo embeds). <s3>Strict</s3> loads only when SmartVideo will actively enhance detected content. If a video isn't detected (e.g., added by your theme), use the <code>smartvideo_force_load_script</code> filter."
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:83
+msgctxt "feature badge"
+msgid "Beta"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:93
+msgctxt "conditional loading mode"
+msgid "Off"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:101
+msgctxt "conditional loading mode"
+msgid "Standard"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:109
+msgctxt "conditional loading mode"
+msgid "Strict"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:126
+#: src/settings/AdvancedSettings.js:137
+msgid "Load the player when a video is near the viewport"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:130
+msgid "Wait to download the player bundle until a video is about 600px from the viewport, you interact with the page, or a 10-second timeout occurs."
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:146
+#: src/settings/AdvancedSettings.js:156
+msgid "Lazy-load player"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:147
+msgid "Defer loading each player until it scrolls into view. Helps pages with many videos load faster."
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:162
+#: src/settings/AdvancedSettings.js:170
+msgid "iFrame player"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:163
+msgid "Wraps replaced YouTube and Vimeo embeds in an iFrame, so your theme's CSS can't reach the player. Turn off if videos come out the wrong size or in the wrong place."
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:176
+msgid "Video schema markup"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:177
+msgid "Add VideoObject structured data (JSON-LD) to pages with videos. Helps Google show rich video results in search."
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:184
+msgid "Schema markup"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:190
+#: src/settings/AdvancedSettings.js:200
+msgid "Google Analytics events"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:191
+msgid "Send video play, pause, and progress events to Google Analytics."
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:208
+#: src/settings/AdvancedSettings.js:222
+msgid "Progress event interval"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:209
+msgid "Fire a progress event every N percent of playback."
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:226
+msgid "Not saved: enter a whole number from 1 to 100."
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:249
+#: src/settings/MeasurementIdField.js:22
+msgid "Measurement ID"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:250
+msgid "Find it in Google Analytics under Admin, Data streams. Needed when your site loads Analytics through Google Tag Manager."
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:269
+msgid "VAST ads"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:270
+msgid "Paste your VAST tag URL from your ad platform."
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:278
+msgctxt "plan badge"
+msgid "Pro"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:290
+msgid "Not saved: enter a full URL that starts with https:// or http://, with no spaces or characters like { }."
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:306
+msgid "VAST tag URL"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:310
+#: src/settings/AdvancedSettings.js:318
+msgid "Upload acceleration"
+msgstr ""
+
+#: src/settings/AdvancedSettings.js:311
+msgid "Speeds up video uploads. Turn off if uploads stall or fail."
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:36
+#: src/settings/Settings.js:127
+msgid "Player appearance"
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:40
+msgid "Reset player appearance settings"
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:53
+msgid "Play button shape"
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:63
+msgid "Hexagon"
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:67
+msgid "Circle"
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:71
+msgid "Rectangle"
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:108
+#: src/settings/AppearanceSettings.js:120
+msgid "Play button corner radius"
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:160
+msgid "Watermark"
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:184
+#: src/settings/AppearanceSettings.js:189
+msgid "Watermark opacity"
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:224
+#: src/settings/AppearanceSettings.js:229
+msgid "Watermark position"
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:279
+msgid "Defaults to bottom-right for continuity with existing installs. Swarmify's dashboard configurator defaults to top-right."
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:301
+#: src/settings/AppearanceSettings.js:304
+msgid "Primary color"
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:336
+#: src/settings/AppearanceSettings.js:343
+msgid "Glass tint"
+msgstr ""
+
+#: src/settings/AppearanceSettings.js:370
+#: src/settings/AppearanceSettings.js:377
+msgid "Corner radius"
+msgstr ""
+
+#: src/settings/controls.js:114
+msgid "Reset to defaults"
+msgstr ""
+
+#. translators: %s is the settings section name (e.g. "player appearance")
+#: src/settings/controls.js:120
+#, js-format
+msgid "This will revert <strong>%s</strong> to factory settings. Your other sections won't be affected."
+msgstr ""
+
+#: src/settings/controls.js:144
+msgid "Reset section"
+msgstr ""
+
+#: src/settings/controls.js:179
+msgid "Reset to default"
+msgstr ""
+
+#: src/settings/controls.js:369
+msgid "Color format"
+msgstr ""
+
+#: src/settings/controls.js:433
+msgid "Hue"
+msgstr ""
+
+#: src/settings/controls.js:434
+msgid "Color saturation and brightness"
+msgstr ""
+
+#. translators: %d is the hue angle in degrees
+#: src/settings/controls.js:447
+#, js-format
+msgid "Hue %d degrees"
+msgstr ""
+
+#: src/settings/controls.js:488
+#: src/settings/controls.js:513
+msgid "Secondary color"
+msgstr ""
+
+#: src/settings/controls.js:495
+msgid "Auto"
+msgstr ""
+
+#: src/settings/controls.js:563
+msgid "Reset to factory defaults"
+msgstr ""
+
+#: src/settings/ConversionSettings.js:17
+#: src/settings/defaults.js:5
+#: src/settings/Settings.js:126
+msgid "Auto-conversions"
+msgstr ""
+
+#: src/settings/ConversionSettings.js:21
+msgid "Reset video conversion settings"
+msgstr ""
+
+#: src/settings/ConversionSettings.js:24
+msgid "Replace YouTube & Vimeo embeds"
+msgstr ""
+
+#: src/settings/ConversionSettings.js:25
+msgid "Replace YouTube and Vimeo embeds with the SmartVideo player — no code changes needed. Vimeo embeds now follow this toggle too."
+msgstr ""
+
+#: src/settings/ConversionSettings.js:32
+msgid "Replace YouTube and Vimeo embeds"
+msgstr ""
+
+#: src/settings/ConversionSettings.js:41
+#: src/settings/ConversionSettings.js:49
+msgid "Import captions"
+msgstr ""
+
+#: src/settings/ConversionSettings.js:42
+msgid "Carry over closed captions and subtitles from YouTube and Vimeo."
+msgstr ""
+
+#: src/settings/ConversionSettings.js:55
+msgid "Background & HTML5 videos"
+msgstr ""
+
+#: src/settings/ConversionSettings.js:56
+msgid "Speed up background and inline HTML5 videos. These keep their original layout — not placed in the player. May conflict with some page builders."
+msgstr ""
+
+#: src/settings/ConversionSettings.js:64
+msgid "Background and HTML5 videos"
+msgstr ""
+
+#: src/settings/defaults.js:13
+msgid "player appearance"
+msgstr ""
+
+#: src/settings/defaults.js:28
+msgid "video defaults"
+msgstr ""
+
+#: src/settings/defaults.js:39
+msgid "keyboard shortcuts"
+msgstr ""
+
+#: src/settings/defaults.js:50
+msgid "advanced settings"
+msgstr ""
+
+#: src/settings/KeyboardSettings.js:19
+#: src/settings/KeyboardSettings.js:30
+#: src/settings/KeyboardSettings.js:40
+#: src/settings/Settings.js:129
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: src/settings/KeyboardSettings.js:20
+msgid "Which keys control the player, and by how much the arrow keys seek."
+msgstr ""
+
+#: src/settings/KeyboardSettings.js:27
+msgid "Reset keyboard shortcut settings"
+msgstr ""
+
+#: src/settings/KeyboardSettings.js:31
+msgid "Let viewers control the player with the keyboard — space to play, arrows to seek, and more."
+msgstr ""
+
+#: src/settings/KeyboardSettings.js:46
+#: src/settings/KeyboardSettings.js:57
+msgid "Arrow-key seek step"
+msgstr ""
+
+#: src/settings/KeyboardSettings.js:47
+msgid "How many seconds the left/right arrow keys jump."
+msgstr ""
+
+#: src/settings/KeyboardSettings.js:86
+msgid "Mute / unmute (M)"
+msgstr ""
+
+#: src/settings/KeyboardSettings.js:90
+msgid "Fullscreen (F)"
+msgstr ""
+
+#: src/settings/KeyboardSettings.js:94
+msgid "Seek to 0–90% with number keys"
+msgstr ""
+
+#: src/settings/KeyboardSettings.js:101
+msgid "Toggle captions (C)"
+msgstr ""
+
+#: src/settings/MeasurementIdField.js:27
+msgid "Not saved: a GA4 measurement ID is G- followed by 6 to 12 uppercase letters or digits."
+msgstr ""
+
+#. translators: %s: the GA4 measurement ID that stays saved, e.g. G-ABC123
+#: src/settings/MeasurementIdField.js:34
+#, js-format
+msgid "Video events still use %s."
+msgstr ""
+
+#: src/settings/PlayerSettings.js:18
+#: src/settings/Settings.js:125
+msgid "Player"
+msgstr ""
+
+#: src/settings/PlayerSettings.js:25
+msgid "SmartVideo still plays your videos on the classic player, so nothing has changed on your site. A faster new player is ready: set Player → Version to Stable."
+msgstr ""
+
+#: src/settings/PlayerSettings.js:29
+msgid "SmartVideo now plays your videos on the new player you tested as the beta. To go back to the classic player, set Player → Version to Legacy."
+msgstr ""
+
+#: src/settings/PlayerSettings.js:36
+msgid "Version"
+msgstr ""
+
+#: src/settings/PlayerSettings.js:38
+msgid "Stable is the new player. Legacy keeps the classic player and ignores every setting marked New player."
+msgstr ""
+
+#: src/settings/PlayerSettings.js:49
+msgid "Legacy"
+msgstr ""
+
+#: src/settings/PlayerSettings.js:50
+msgid "Classic player"
+msgstr ""
+
+#: src/settings/PlayerSettings.js:54
+msgid "Stable"
+msgstr ""
+
+#: src/settings/PlayerSettings.js:55
+msgid "Recommended"
+msgstr ""
+
+#: src/settings/PlayerSettings.js:59
+msgctxt "player version"
+msgid "Beta"
+msgstr ""
+
+#: src/settings/PlayerSettings.js:60
+msgid "Pre-release"
+msgstr ""
+
+#: src/settings/Settings.js:111
+msgid "You’re on the legacy player, so settings marked \"New player\" are inactive. Switch the Player version below to Stable to use them."
+msgstr ""
+
+#: src/settings/Settings.js:122
+msgid "Settings sections"
+msgstr ""
+
+#: src/settings/Settings.js:128
+#: src/settings/VideoDefaultsSettings.js:16
+msgid "Video defaults"
+msgstr ""
+
+#: src/settings/Settings.js:155
+msgid "Upload & manage your videos"
+msgstr ""
+
+#: src/settings/Settings.js:165
+msgid "Open Dashboard"
+msgstr ""
+
+#: src/settings/Settings.js:171
+msgid "Use your dashboard’s <strong>Library</strong> to upload videos, grab embed URLs, and manage your hosted content."
+msgstr ""
+
+#: src/settings/Settings.js:180
+msgid "WordPress and dashboard player settings are saved independently. Dashboard changes do not automatically update WordPress."
+msgstr ""
+
+#: src/settings/Settings.js:192
+msgid "Open Global Configurator"
+msgstr ""
+
+#: src/settings/Settings.js:202
+msgid "Open Dashboard Analytics"
+msgstr ""
+
+#: src/settings/useSettingsSaveQueue.js:82
+msgid "Error saving settings. Try reloading the admin page."
+msgstr ""
+
+#: src/settings/useSettingsSaveQueue.js:116
+msgid "A value you entered was not valid and was not saved. Check it and enter it again."
+msgstr ""
+
+#: src/settings/useSettingsSaveQueue.js:120
+msgid "Could not save settings. Try reloading the page."
+msgstr ""
+
+#: src/settings/VideoDefaultsSettings.js:17
+msgid "Default settings for new video blocks. Existing videos keep their saved values."
+msgstr ""
+
+#: src/settings/VideoDefaultsSettings.js:24
+msgid "Reset video defaults settings"
+msgstr ""
+
+#: src/settings/VideoDefaultsSettings.js:28
+msgid "Start playing automatically when the page loads. Most browsers require muted for autoplay to work."
+msgstr ""
+
+#: src/settings/VideoDefaultsSettings.js:42
+msgid "Start with sound off. Required by most browsers for autoplay."
+msgstr ""
+
+#: src/settings/VideoDefaultsSettings.js:56
+msgid "Restart the video from the beginning when it ends."
+msgstr ""
+
+#: src/settings/VideoDefaultsSettings.js:70
+msgid "Show play/pause, progress bar, and volume controls."
+msgstr ""
+
+#: src/settings/VideoDefaultsSettings.js:84
+msgid "Prevent iOS Safari from forcing fullscreen when playing."
+msgstr ""
+
+#: src/settings/VideoDefaultsSettings.js:98
+msgid "Fill the container width and maintain aspect ratio."
+msgstr ""
+
+#: src/setup/DemoCard.js:25
+msgid "A sample video in the SmartVideo player. Pressing the button loads it from Swarmify's CDN."
+msgstr ""
+
+#: src/setup/DemoCard.js:32
+msgid "Like it? Start your free trial above, then connect your account below."
+msgstr ""
+
+#: src/setup/DemoCard.js:36
+msgid "Like it? Connect your account below."
+msgstr ""
+
+#: src/setup/DemoCard.js:42
+msgid "See it play"
+msgstr ""
+
+#: src/setup/DemoCard.js:67
+msgid "Load the demo player"
+msgstr ""
+
+#: src/setup/ReviewRequest.js:48
+msgid "If SmartVideo has been useful, a review on WordPress.org helps others find it."
+msgstr ""
+
+#: src/setup/ReviewRequest.js:62
+msgid "Write a review"
+msgstr ""
+
+#: src/setup/ReviewRequest.js:68
+msgid "No thanks"
+msgstr ""
+
+#: src/setup/ReviewRequest.js:85
+msgid "SmartVideo won't ask for a review again."
+msgstr ""
+
+#. translators: %s: localized page count, a lower bound.
+#: src/setup/VideoInventory.js:94
+#, js-format
+msgid "%s+"
+msgstr ""
+
+#. translators: %s: number of pages, such as "14" or "100+".
+#: src/setup/VideoInventory.js:104
+#, js-format
+msgid "We found YouTube or Vimeo videos on %s page. Once your Swarmify account is connected, SmartVideo plays them in its ad-free player — nothing to re-embed."
+msgid_plural "We found YouTube or Vimeo videos on %s pages. Once your Swarmify account is connected, SmartVideo plays them in its ad-free player — nothing to re-embed."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of pages, such as "14" or "100+".
+#: src/setup/VideoInventory.js:116
+#, js-format
+msgid "%s page uses SmartVideo videos. They'll play once your Swarmify account is connected."
+msgid_plural "%s pages use SmartVideo videos. They'll play once your Swarmify account is connected."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of pages, such as "14" or "100+".
+#: src/setup/VideoInventory.js:128
+#, js-format
+msgid "SmartVideo is handling video on %s page."
+msgid_plural "SmartVideo is handling video on %s pages."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of pages, such as "14" or "100+".
+#: src/setup/VideoInventory.js:140
+#, js-format
+msgid "%s page has YouTube or Vimeo embeds that SmartVideo isn't converting."
+msgid_plural "%s pages have YouTube or Vimeo embeds that SmartVideo isn't converting."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of pages, such as "14" or "100+".
+#: src/setup/VideoInventory.js:152
+#, js-format
+msgid "SmartVideo is turned off, so the %s page with SmartVideo videos shows nothing in its place."
+msgid_plural "SmartVideo is turned off, so the %s pages with SmartVideo videos show nothing in their place."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of pages, such as "14" or "100+".
+#: src/setup/VideoInventory.js:164
+#, js-format
+msgid "SmartVideo is switched off on the %s page with videos. Turn it back on in that page's SmartVideo setting in the editor."
+msgid_plural "SmartVideo is switched off on all %s pages with videos. Turn it back on in each page's SmartVideo setting in the editor."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/setup/VideoInventory.js:183
+msgid "No videos on your site yet. Add a SmartVideo block to any page, or paste a YouTube or Vimeo link — SmartVideo takes it from there."
+msgstr ""
+
+#: src/setup/VideoInventory.js:192
+msgid "Your site has more pages than SmartVideo can check at once, and SmartVideo isn't running on any of the pages it checked."
+msgstr ""
+
+#: src/setup/VideoInventory.js:200
+msgid "Off on these pages"
+msgstr ""
+
+#: src/setup/VideoInventory.js:220
+#: src/setup/VideoInventory.js:226
+msgid "Not connected"
+msgstr ""
+
+#: src/setup/VideoInventory.js:233
+msgid "Auto-convert off"
+msgstr ""
+
+#: src/setup/VideoInventory.js:255
+msgid "View page"
+msgstr ""
+
+#: src/setup/VideoInventory.js:267
+msgid "Create a page"
+msgstr ""
+
+#: src/setup/VideoInventory.js:280
+msgid "Turn on auto-convert"
+msgstr ""
+
+#: src/setup/VideoInventory.js:292
+msgid "Looking for videos on your site…"
+msgstr ""
+
+#: src/setup/VideoInventory.js:318
+msgid "Your videos"
+msgstr ""
+
+#: src/setup/VideoInventory.js:344
+msgid "Try again"
+msgstr ""
+
+#: src/setup/VideoInventory.js:357
+msgid "Open Dashboard Library"
+msgstr ""
+
+#: src/woo-product-admin.js:89
+msgid "Choose product video"
+msgstr ""
+
+#: src/woo-product-admin.js:90
+msgid "Choose poster image"
+msgstr ""
+
+#: src/woo-product-admin.js:91
+msgid "Use this media"
 msgstr ""

@@ -1,9 +1,9 @@
 === SmartVideo - Video Player and CDN ===
 Contributors: kinggmobb, jdadmin, chris10sen
-Tags: video player, video hosting, youtube, video embed, vimeo
+Tags: video player, video hosting, youtube, video cdn, vimeo
 Requires at least: 6.6
-Tested up to: 7.1
-Stable tag: 2.4.9
+Tested up to: 7.2
+Stable tag: 2.5.0
 Requires PHP: 7.3
 License: AGPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/agpl-3.0.html
@@ -14,38 +14,16 @@ Lightweight HTML5 video player and video hosting with CDN built for WordPress
 
 **SmartVideo** is a YouTube alternative that replaces YouTube and Vimeo embeds on your WordPress site with a clean, ad-free video player served from a global CDN. No "Recommended Videos" pulling visitors away. No YouTube branding competing with yours. Just your content, loading fast.
 
-### ⚠️ Important: player update
+### Player update: opt-in, not forced
 
-SmartVideo 2.4.0 brings a new, faster player, and it is opt-in. Your site keeps playing videos on the classic player when you update, so nothing about your videos changes on update day. Switch over whenever you're ready: set **Player → Version** to **Stable** in the SmartVideo settings, and the player appearance and playback settings start applying. A later release will make the new player the default for everyone, with the classic player still available if you need it.
+SmartVideo 2.4.0 introduced a faster player, and switching is entirely up to you. Your site keeps playing videos on the classic player when you update, so nothing changes on update day. When you're ready, set **Player → Version** to **Stable** in the SmartVideo settings and the player appearance and playback settings start applying. New installs start on the new player; the classic player stays available.
 
-### ⚡ Why SmartVideo?
+### Why SmartVideo?
 
-* The SmartVideo player loads only on pages with video, unlike YouTube embeds which add weight to every page — pages load faster and PageSpeed scores improve
-* Video hosting with global CDN delivery
-* Auto-converts existing YouTube and Vimeo embeds with zero manual work
-* Only loads its player on pages that actually have video — no player script on the rest of your site
-
-### Why WordPress Site Owners Choose SmartVideo
-
-**Speed & Performance First**
-* Lightweight video player loads significantly faster than standard YouTube/Vimeo embeds
-* Improve Core Web Vitals and page speed performance
-* Global CDN delivers video from the nearest edge server
-* Lazy load video — defer video loading until needed
-* Optimized for mobile, desktop, and tablet viewing
-
-**Complete Brand Control**
-* Remove YouTube or Vimeo branding, overlays, and distracting related videos
-* Custom player branding with your colors and watermark
-* Professional, distraction-free playback environment
-* Prevent traffic leaks to competitor content
-
-**WordPress Integration Made Simple**
-* Native widgets for Elementor, Gutenberg, Beaver Builder, Bricks, Breakdance, and Divi 5
-* Auto-converts existing YouTube and Vimeo embeds instantly (no workflow changes)
-* Embed videos in seconds with shortcodes or blocks
-* Responsive design adapts to any theme
-* Per-page disable toggle when you need the original embed
+* Configurable script loading can skip pages without detected video — see the FAQ for modes and exceptions
+* Global CDN serves your videos from the nearest edge server
+* Auto-converts your existing YouTube and Vimeo embeds — no re-embedding, no workflow change
+* Removes YouTube/Vimeo branding, overlays, and "Recommended Videos" that pull visitors off your site
 
 ### What Our Users Say
 
@@ -57,97 +35,150 @@ SmartVideo 2.4.0 brings a new, faster player, and it is opt-in. Your site keeps 
 
 ⭐⭐⭐⭐⭐ **Aditya R.** – "Goodbye YouTube Embeds! Incredibly fast, stable and bloat-free!"
 
-### 🎯 Key Features
+### Features
 
-* 📹 **Video Hosting**: Generous bandwidth, automatic encoding, and CDN delivery included
-* ⚙️ **Playback Customization**: Autoplay, loop, mute, hide controls, play inline, video speed control
-* 🎨 **Visual Enhancement**: Add poster images and custom branding
-* 🧩 **Page Builder Support**: Native widgets for Gutenberg, Elementor, Beaver Builder, Bricks, Breakdance, and Divi 5
-* 🎯 **Conditional Loading**: Player script only loads on pages with video content
-* 🔒 **Per-Page Control**: Disable SmartVideo on individual pages or posts
-* 💰 **Monetization Ready**: VAST ad support for revenue generation
-* 📁 **Format Support**: MP4, HLS adaptive bitrate streaming (M3U8), MPEG-DASH, WEBM, VP8/9, MP3, AAC, OPUS
-* 📊 **Video Schema & SEO**: JSON-LD VideoObject video schema auto-generated for pages with SmartVideo
-* 🛠️ **Developer Friendly**: Filters, shortcodes, and extensive customization options
+**Speed and performance**
 
-### 🔧 Behind the Scenes: How SmartVideo Works
+* Conditional script loading can skip pages without detected video, improving page load times and Core Web Vitals (see the FAQ for modes and exceptions)
+* Global CDN delivers video from the nearest edge server
+* Optional lazy loading defers each player until it scrolls into view
+* Responsive output adapts to any theme, screen size, or device
 
-SmartVideo handles video streaming and optimization automatically:
+**Your brand, your player**
 
-* 🤖 **Automatic Encoding**: Uploads are optimized for web delivery
-* 🌍 **Global CDN**: Routes video from the nearest edge server for fast playback
-* 📱 **Responsive Rendering**: Adapts to any device or screen size
-* 📦 **Generous Limits**: Bandwidth, encoding, and storage included with every plan
+* Clean, ad-free playback with no third-party branding or related-video overlays
+* Custom colors, watermark, poster images, play-button shape, and corner radius
+* Playback options: autoplay, loop, mute, hide controls, play inline, speed control
+* Optional per-video call-to-action overlay with your own text and link
+
+**Works where you build**
+
+* Native widgets for Gutenberg, Elementor, Beaver Builder, Bricks, Breakdance, Oxygen 6 via the Breakdance element, WPBakery Page Builder, SiteOrigin Widgets Bundle, Visual Composer Website Builder, Zion Builder, Themify Builder, Live Composer, Pagelayer, and Divi 4 and 5
+* `[smartvideo]` shortcode for any builder, template, or the classic editor
+* Auto-converts existing YouTube and Vimeo embeds sitewide with one setting
+* Per-page disable toggle keeps the original embed wherever you want it
+
+**Delivery and extras**
+
+* Video hosting with generous bandwidth, storage, and automatic encoding included in every plan
+* Formats: MP4, HLS adaptive streaming (M3U8), MPEG-DASH, WEBM, VP8/9; audio: MP3, AAC, OPUS
+* JSON-LD VideoObject schema generated automatically for pages with SmartVideo
+* VAST ad tag support if you monetize your videos
+* Developer filters and shortcodes for custom integrations
+
+### How it works
+
+Upload a video and SmartVideo encodes it for web delivery automatically. On the page, the plugin swaps in its player and routes playback through the global CDN. With conditional loading enabled, the player script can skip pages without detected video (see the FAQ for modes and exceptions), so the rest of your site stays lean.
 
 Whether you're showcasing product demos, educational content, sales videos, or background visuals, SmartVideo loads fast, looks professional, and keeps visitors on your site.
 
-### 🚀 Get Started in Minutes
+### Get started
 
-**Start with our free 14-day trial:**
+SmartVideo requires a Swarmify account. The WordPress plugin itself is free and open source (AGPL-3.0); every plan starts with a free 14-day trial. Current plans are at [swarmify.com/pricing](https://swarmify.com/pricing/?utm_source=wp-plugin&utm_medium=readme&utm_campaign=signup).
 
-1. 📥 **Install** the SmartVideo plugin from your WordPress dashboard
-2. 🔗 **Connect** your free Swarmify account (14-day trial included)
-3. 👀 **Watch** your existing embeds automatically convert to the clean SmartVideo player
-4. 📈 **Upgrade** when you're ready for more hosting and advanced features
-
-SmartVideo requires a Swarmify account. Visit [swarmify.com/pricing](https://swarmify.com/pricing/) for current plans. The WordPress plugin itself is free and open source (AGPL-3.0).
+1. Install the SmartVideo plugin from your WordPress dashboard
+2. Connect your Swarmify account
+3. Watch your existing embeds convert automatically, or upload your first video
 
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/SmartVideo` directory, or install the plugin through the WordPress plugins screen directly.
 1. Activate the plugin through the 'Plugins' screen in WordPress.
 1. Use the Settings->SmartVideo screen to configure the plugin.
-1. You will need to sign up for an account at [Swarmify](https://swarmify.com/?smartvideo_wordpress_plugin).
+1. You will need to sign up for an account at [Swarmify](https://swarmify.com/?utm_source=wp-plugin&utm_medium=readme&utm_campaign=signup).
+1. In the [dashboard](https://dashboard.swarmify.com/), open Account → Profile and click Copy next to API key. Paste it into the SmartVideo settings.
 
 == Frequently Asked Questions ==
 
-= How does SmartVideo speed up videos on my WordPress site? =
+= How does SmartVideo speed up my site? =
 
-SmartVideo replaces heavy YouTube/Vimeo embeds (hundreds of KB of JavaScript) with a lightweight player served from a global CDN. Pages load faster, Core Web Vitals and PageSpeed scores improve, and videos start playing sooner. The plugin also uses conditional loading — the player script only loads on pages that actually have video.
+YouTube and Vimeo embeds pull in hundreds of kilobytes of third-party JavaScript on every page view. SmartVideo replaces them with a lightweight player served from a global CDN, and conditional script loading can skip pages without detected video (see the FAQ for modes and exceptions). Pages load faster, Core Web Vitals improve, and video starts playing sooner.
+
+= Does the player load on every page? =
+
+When SmartVideo is enabled and an API key is saved, **Conditional script loading** controls which front-end pages load the player:
+
+* **Standard** (default) loads on pages with detected SmartVideo content or YouTube/Vimeo/video embeds, as well as when video content or embeds render in block-theme template parts, widgets, hooked elements, or Breakdance documents. It also loads for post-content blocks, whose referenced content cannot be scanned in advance.
+* **Strict** loads only where SmartVideo detects content it will enhance (SmartVideo embeds, YouTube/Vimeo embeds with auto-convert enabled, or video elements with background-video optimization enabled), either in stored content or at render time.
+* **Off** loads on every page.
+
+When video renders outside post content — including SmartVideo widgets in sidebars, block-theme template parts, synced patterns, or Breakdance documents and popups — SmartVideo signals the loader at render time so only pages that actually display video load the player script. Sites running Breakdance no longer load the player site-wide. Developers can force loading on any page with the `smartvideo_force_load_script` filter. The per-page disable toggle takes precedence over all modes, render signals, and builder exceptions on published pages. Supported visual-builder edit modes can also load the player because their unsaved content cannot be scanned in advance.
+
+**Lazy loading** (New player) defers each player until it scrolls into view; it does not decide whether the page loads the player script. The separate **poster facade** displays a poster before the player starts and is off by default.
+
+= Can I delay downloading the player until a video is nearby? =
+
+Yes. In Settings → Advanced, turn on **Load the player when a video is near the viewport**. This option is off by default. When enabled, SmartVideo downloads the player bundle when a video is within about 600 pixels of the viewport, when a visitor interacts with the page, or after 10 seconds.
 
 = Which page builders does SmartVideo support? =
 
-SmartVideo includes native widgets for Gutenberg (block editor), Elementor, Beaver Builder, Bricks, Breakdance, and Divi 5. Each widget supports full visual editing with an in-canvas preview. You can also use the `[smartvideo]` shortcode in any builder or the classic editor.
+Native widgets ship for Gutenberg (block editor), Elementor, Beaver Builder, Bricks, Breakdance, Oxygen 6 via the Breakdance element, WPBakery Page Builder, SiteOrigin Widgets Bundle, Visual Composer Website Builder 45.x (including the free edition), Zion Builder, Themify Builder, Live Composer, Pagelayer, and Divi 4 and 5, each with visual editing and a preview in the builder canvas. WPBakery Page Builder and Visual Composer Website Builder are separate integrations. For SiteOrigin Page Builder, install Widgets Bundle and activate SmartVideo under Plugins → SiteOrigin Widgets. The Visual Composer element supports video URLs or Media Library videos, posters, video titles, playback switches, and responsive or fixed dimensions. In Zion Builder, add SmartVideo from the Media category for the same video, poster, title, playback, and sizing controls. Themify Builder's SmartVideo module offers the same controls and uses PHP editor previews. In Pagelayer, add SmartVideo from Media for video URL entry, poster selection, video title, playback switches, and aspect ratios or custom dimensions. The classic widget remains available, and the `[smartvideo]` shortcode covers other builders and templates.
 
-= How does auto-conversion from YouTube/Vimeo work? =
+= Can I use SmartVideo in WooCommerce product descriptions? =
 
-When you enable auto-convert in settings, SmartVideo detects YouTube and Vimeo embeds on your pages and serves them through the SmartVideo player instead. For Vimeo, the video file is re-encoded and delivered via our CDN. Visitors see a clean, ad-free player with no "Recommended Videos" or third-party branding.
+Yes. Add a `[smartvideo]` shortcode to the product description. On classic themes, the product short description also supports the shortcode and loads the player. WooCommerce's default block-based product template uses the Product Summary variation of WordPress's Post Excerpt block for the short description; it does not run shortcodes. Put the video in the product description instead when using that template.
 
-= I use Vimeo on my site. How do I switch to SmartVideo? =
+= Does strict conditional loading guarantee that the page displays a video? =
 
-Install the plugin and enable Vimeo auto-convert in settings. All your existing Vimeo embeds will be automatically converted — no need to re-embed anything. Your workflow stays the same.
+No. Strict mode predicts whether the player is needed by scanning stored content, including excerpts on singular pages. An ordinary post's excerpt can trigger loading even if the template never displays it. An excerpt containing a SmartVideo shortcode can also trigger loading when the template displays it without running shortcodes, as WooCommerce's default block-based product template does.
 
-= What video and audio formats are supported? =
+= How does auto-conversion of YouTube and Vimeo embeds work? =
 
-Video: MP4, HLS (M3U8), MPEG-DASH, WEBM, VP8/9. Audio: MP3, AAC, OPUS.
+Auto-convert is on by default (Settings → Auto-conversions → **Replace YouTube & Vimeo embeds**). SmartVideo detects YouTube and Vimeo embeds across your site and plays them through the SmartVideo player instead. For Vimeo, the first page view that loads an embed tells SmartVideo to fetch the video, re-encode it and deliver it from our CDN; until then it keeps playing from Vimeo. SmartVideo can import Vimeo videos whose **Who can watch** setting is **Anyone**; password-protected and **Only me** videos stay on Vimeo. Visitors get a clean, ad-free player with no recommended videos or third-party branding, and you never touch the original embeds.
 
-= Can I disable SmartVideo on specific pages? =
+= I use Vimeo today. How do I move my videos over? =
 
-Yes. SmartVideo 2.2.0 adds a per-page disable toggle in both the Gutenberg editor sidebar and the classic editor. This lets you keep the original embed on specific pages while SmartVideo handles the rest of your site.
+Install the plugin and leave **Replace YouTube & Vimeo embeds** on in the settings. Each Vimeo embed converts the first time a page carrying it loads, as long as the video's **Who can watch** setting on Vimeo is **Anyone** — nothing to re-embed, nothing to republish. For pages behind a login, open each one once while logged in.
+
+= Which video and audio formats are supported? =
+
+Video: MP4, HLS adaptive bitrate streaming (M3U8), MPEG-DASH, WEBM, VP8/9. Audio: MP3, AAC, OPUS.
+
+= Can I use my own videos instead of YouTube or Vimeo? =
+
+Yes. Upload videos through the Media Library — uploads are accelerated and encoded automatically — or point the player at any direct video URL, including Amazon S3.
+
+= Can I turn SmartVideo off on specific pages? =
+
+Yes. Each page and post has a per-page disable toggle in both the Gutenberg editor sidebar and the classic editor, so you can keep the original embed anywhere you want while SmartVideo handles the rest of your site.
+
+= Can I run ads on my videos? =
+
+Yes. SmartVideo supports VAST ad tags so you can serve your own advertising through the player.
+
+= Does SmartVideo work with live video? =
+
+No — SmartVideo currently supports on-demand video only. Contact our support team if you'd like to be notified when live streaming arrives.
+
+= What does SmartVideo cost? =
+
+The WordPress plugin is free and open source. It requires a Swarmify account: every plan includes video hosting, bandwidth, encoding, and CDN delivery, and a 14-day free trial lets you try it before paying. Current plans are at [swarmify.com/pricing](https://swarmify.com/pricing/?utm_source=wp-plugin&utm_medium=readme&utm_campaign=signup).
+
+= Who is SmartVideo for — and not for? =
+
+SmartVideo is built for site owners who want fast, professional video without managing encoders, CDNs, or player configuration — whether hosting your own files or replacing YouTube/Vimeo embeds. If you need a completely free solution and don't mind third-party branding and related-video recommendations, staying on YouTube or Vimeo embeds may suit you better.
+
+= Why choose SmartVideo over Vimeo? =
+
+Vimeo puts its own branding, overlays, and recommendations inside your video experience, which distracts viewers and can send traffic off your site. SmartVideo removes those elements and gives you full control over player appearance and branding.
+
+= Are there content restrictions? =
+
+You may deliver any content that is legal under United States law and for which you hold the appropriate usage and distribution rights. Swarmify follows DMCA procedures and responds to takedown requests.
 
 = Who is Swarmify? =
 
-Swarmify is a video acceleration company focused on making fast, professional video accessible to any website owner. SmartVideo is our flagship product, combining a clean video player with CDN-powered delivery.
+Swarmify is a video acceleration company making fast, professional video accessible to any website owner. SmartVideo, our flagship product, pairs a clean video player with CDN-powered delivery.
 
-= Who is SmartVideo for? =
+== External services ==
 
-SmartVideo is built for site owners who want fast, professional video without the complexity of managing encoding, CDNs, and player configuration. Whether you're hosting self-hosted video files or replacing YouTube/Vimeo embeds, SmartVideo handles delivery and keeps visitors on your site.
+The plugin contacts the services below. Browser requests send normal request data, including the visitor's or editor's IP address, the requested resource URL, and browser headers. Server-side requests originate from your WordPress host instead. Thumbnail and demo requests do not require a Swarmify account.
 
-= Who is SmartVideo not for? =
-
-SmartVideo requires a paid account for ongoing use (14-day free trial to start). If you need a completely free solution and are willing to accept third-party branding and related video recommendations, YouTube or Vimeo embeds may be a better fit.
-
-= Why choose SmartVideo as a Vimeo alternative? =
-
-Vimeo places its branding, overlays, and recommendations in your video experience, which can distract viewers and redirect traffic away from your site. As a Vimeo alternative, SmartVideo removes those elements and gives you full control of the player appearance and your brand.
-
-= Can I use SmartVideo for live video? =
-
-SmartVideo currently supports on-demand video only. Live streaming is not yet available. Contact our support team if you'd like to be notified when live streaming support is added.
-
-= Are there any content restrictions? =
-
-You may use SmartVideo to deliver any content that is legally permissible under United States law and for which you have the appropriate usage and distribution rights. Swarmify adheres to DMCA procedures and responds to takedown requests.
+* **Swarmify player and CDN (`assets.swarmcdn.com`).** On the front end, the browser loads the player when SmartVideo is enabled, an API key is saved, and the loading rules in the FAQ allow it. The block-editor canvas and supported visual-builder previews can also load it with SmartVideo enabled and a saved key. The player provides CDN video playback; eligible front-end pages also advertise connection hints to this host. In admin, the Settings tab's live preview loads a demo player using a public demo key, even without your own account. The settings status panel probes the player URL with a HEAD request when an API key is present. Sent: browser request data for the player and video resources; the configured key and video URLs are supplied to the player for playback. [Terms](https://swarmify.com/legal/master-services-agreement/) · [Privacy](https://swarmify.com/legal/privacy/).
+* **Swarmify plan lookup (`us-central1-deft-computing-220.cloudfunctions.net/plugin-tier`).** WordPress contacts this endpoint server-side when an administrator opens SmartVideo settings, when the block editor opens, or when an authorized settings REST request reads the settings. A saved API key is required; cached results avoid repeat lookups. Sent: the API key in the `X-Swarm-Key` request header. Front-end rendering reads the cached tier without making this request. [Terms](https://swarmify.com/legal/master-services-agreement/) · [Privacy](https://swarmify.com/legal/privacy/).
+* **Swarmify demo media (`swarmify.com`).** The admin Settings tab's live preview requests a sample poster image without requiring your own account. Bundled block patterns and builder defaults also reference a sample video on this host; previewing or playing that sample can request its media, including metadata previews before an account is connected. Sent: browser request data for the sample image or video. [Terms](https://swarmify.com/legal/master-services-agreement/) · [Privacy](https://swarmify.com/legal/privacy/).
+* **YouTube thumbnails (`i.ytimg.com`, `img.youtube.com`).** YouTube video IDs are used in thumbnail URLs for front-end poster facades, VideoObject schema, the Breakdance builder preview, and the classic-editor dialog preview. Browsers request the images when they are displayed; including a URL in schema does not itself fetch the image. These thumbnail features do not require a Swarmify account. Sent: the video ID in the image URL and normal browser request data when an image loads. [Terms](https://www.youtube.com/t/terms) · [Privacy](https://policies.google.com/privacy).
+* **Vimeo oEmbed (`vimeo.com/api/oembed.json`).** WordPress makes a cached server-side request to resolve a Vimeo video's thumbnail for front-end poster facades and VideoObject schema. The classic-editor dialog also requests oEmbed directly from the editor's browser when previewing a Vimeo URL. Neither path requires a Swarmify account. Sent: the Vimeo video URL as a query parameter, plus server or browser request data respectively. Displaying the returned thumbnail also makes a browser request to the image URL supplied by Vimeo. [Terms](https://vimeo.com/terms) · [Privacy](https://vimeo.com/privacy).
 
 == Screenshots ==
 
@@ -159,6 +190,58 @@ You may use SmartVideo to deliver any content that is legally permissible under 
 6. Frontend player — Embed video without ads: clean, ad-free player as your visitors see it
 
 == Changelog ==
+
+= 2.5.0 =
+* **SmartVideo for eight more page builders**
+  * WPBakery Page Builder, Visual Composer Website Builder, Themify Builder, SiteOrigin Widgets Bundle, Pagelayer, Zion Builder, Live Composer, and Oxygen 6 now offer a SmartVideo element. Add it like any other element, then set the video, poster, playback, and size in its settings. In WPBakery and Oxygen it also has the call-to-action overlay. For SiteOrigin, first activate SmartVideo under Plugins → SiteOrigin Widgets.
+* **Product videos for WooCommerce**
+  * Each product's edit screen has a new Product video box in the sidebar. Choose a video from the Media Library or paste a video, YouTube, or Vimeo link, add a poster if you like, and pick where it goes: the first or last slide of the product gallery, or below it. Product videos never autoplay, and while video schema markup is on, search engines see the video as part of the product.
+* **Add your own captions and subtitles**
+  * Add WebVTT (.vtt) files to a video and set each track's language, label, and type, and which one shows by default. Look for the Captions panel in the block sidebar, or the Captions section of the SmartVideo element in Elementor, Beaver Builder, Bricks, and Breakdance. Your tracks replace captions imported from YouTube or Vimeo. New installs also start with YouTube and Vimeo caption import turned on.
+* **Give each video its own title and description for search engines**
+  * In the block sidebar, open Search appearance and fill in Video title and Video description. Leave them blank to use the page title and excerpt. Elementor, Bricks, Breakdance, Divi 5, and most of the new builders have a Video title field too. In Elementor, Bricks, and Breakdance it can come from dynamic data, and in Divi 5 the video, poster, and title can all come from dynamic content such as custom fields. The `[smartvideo]` shortcode takes `title` and `description`.
+* **Search engines now see your regular YouTube and Vimeo embeds**
+  * YouTube and Vimeo videos that WordPress shows itself, from an Embed block, a pasted link, or an embed code, are now included in your page's video structured data, like SmartVideo videos already were. This happens while Replace YouTube & Vimeo embeds and Video schema markup are both on, as they are by default. A video that appears twice on a page is listed once.
+* **See which pages have videos on the Setup tab**
+  * A new Your videos card counts the published pages with SmartVideo videos or YouTube and Vimeo embeds, links to up to three of them, and tells you whether SmartVideo is playing them. If auto-convert is off, it offers to turn it on. The Getting started checklist now ends with "Add your first video" instead of "Visit the Settings tab", and that step is checked only once SmartVideo is playing a video on your site. If no page has a video three days after you connect your account, a notice on the Dashboard and Plugins screens says so and links to the Add Page screen.
+* **Try the player before you have an account**
+  * Until you connect a Swarmify account, the Setup tab shows a "See it play" card. Press "Load the demo player" to watch a sample video in the SmartVideo player with your appearance settings. Nothing loads from Swarmify until you press the button.
+* **Optional: load the player only when a video is close**
+  * Turn on Settings → Advanced → "Load the player when a video is near the viewport" and the player waits to download until a video is about 600 pixels from view, the visitor interacts with the page, or 10 seconds pass. It is off by default. Most pages with an autoplaying video still load the player right away; an autoplaying video added with WPBakery, Zion Builder, or custom HTML starts once the player has loaded. The setting has no effect while Background & HTML5 videos is on.
+* **Call-to-action overlays in the block editor, shortcode, and selected builders**
+  * The per-video call-to-action overlay is now available in Elementor, Beaver Builder, Bricks, Breakdance, and Divi 4 and 5, joining the block editor and the `[smartvideo]` shortcode. Look for the "Call to action" section in the SmartVideo element's settings.
+* **Fixed the SmartVideo widget's controls on the Widgets screen and in the Customizer**
+  * The widget's Content, Basic options, and Advanced options tabs did nothing there, all three sets of fields appeared at once, and the "Add video from Media Library" buttons did not open the library. The widget's stylesheet and script only loaded while editing a post in the classic editor. They now load wherever the widget form appears, so the tabs switch and the media buttons work in both places.
+* **Refreshed the classic editor dialog and the widget form**
+  * Both now use the same colors, shapes, and focus styling as the SmartVideo settings screen, and every button, tab, and switch in them shows a clear keyboard focus outline.
+* **The SmartVideo settings screen now has a dark mode**
+  * If your computer is set to a dark appearance, the SmartVideo screen follows it. There is nothing to turn on, and the rest of your WordPress admin is left alone.
+* **Large uploads no longer fail part-way through when your hosting changes underneath them**
+  * An upload through the Upload Accelerator that started before a deploy or hosting change made its temporary folder read-only used to fail mid-way. It now carries on in a folder it can write to. Also fixed: if PHP was interrupted while moving a partly-uploaded file, later pieces could be written into a short copy, leaving a video with a silent gap. The move now either completes in full or not at all.
+* **Cleaned up the SmartVideo module in the Divi 4 Visual Builder**
+  * A module with no video chosen yet showed a broken `<smartvideo src="undefined">` box on the canvas. It now shows the same "No video selected" placeholder the other builders show. The module's "SmartVideo is disabled" notice now links to the correct settings page on sites where WordPress lives in a subfolder, and its text can be translated.
+* **The SmartVideo block now has margin controls**
+  * Open the block sidebar and use Dimensions → Margin to set the space around a video. Spacing around a video no longer needs custom CSS. The control appears on block themes (Twenty Twenty-Five and the like); classic themes such as Divi hide WordPress's Dimensions panel for every block.
+* **A tidier Settings screen**
+  * Groups now collapse and remember which ones you left open, and each group has a link you can share (`#sv-group-<name>`). The live player preview stays in view while you scroll its section, and saving shows a visible status. On the keyboard, arrow keys on the Player version switch now move between options without changing it — press Space or Enter to switch. It used to switch as soon as you pressed an arrow.
+* **Uninstalling removes only the plugin's own temporary upload files**
+  * Uninstalling SmartVideo now deletes only its own upload temp files and never descends into other folders that happen to sit in its temp directory. It also removes the product video saved on each WooCommerce product and the SmartVideo widget's saved settings, which used to stay behind.
+* **The color format menu works on WordPress 7.2**
+  * On WordPress 7.2 the HEX, RGB, and HSL buttons under the color pickers on the SmartVideo screen did nothing. The pickers now use WordPress's own format menu there. Older WordPress versions keep the three buttons.
+* **A tap on a poster while the player is still loading starts the video**
+  * With the poster facade on, a tap made before the player had finished loading could leave the video paused with the poster still on top, and the next tap on the poster did nothing. The first tap now starts the video.
+* **The block editor accepts the same YouTube links the shortcode does**
+  * Links that start with `//`, links on any YouTube subdomain, mixed-case hosts, and pasted links with spaces around them are now accepted in the block editor exactly as they already were in the shortcode. YouTube playlist and live-stream embed links are no longer cut down to a link that plays nothing.
+* **New installs start on the Stable player**
+  * Sites that install SmartVideo for the first time now start on the Stable player. Sites that already have SmartVideo keep the player they are on, so nothing changes for them. To switch, set Player → Version in the SmartVideo settings.
+* **Fewer, quieter admin notices**
+  * The "connect your account" and "SmartVideo is turned off" warnings now appear only to administrators, and only on the Dashboard and Plugins screens instead of every admin screen. You can dismiss the connect reminder for good, and dismissing the auto-convert suggestion now sticks. Two weeks after you connect, once SmartVideo is playing video on your site, it asks once for a WordPress.org review; you can put that off or dismiss it for good.
+* **The status bar says whether Swarmify recognizes your API key**
+  * The status bar on the SmartVideo screen used to call any key in the right format "Valid". It now checks with Swarmify and shows Recognized, Not recognized, or Couldn't check.
+* **Network activation on multisite sets up every site**
+  * Network-activating SmartVideo now sets up every site on the network instead of only the main one, and sites created later are set up too while SmartVideo stays network-active. Sites that never had SmartVideo get the new-install defaults, and choices a site has already made are kept.
+* **New SmartVideo blocks start empty**
+  * A block added from the inserter now opens with the Media Library picker and your site's playback defaults, instead of a demo video you had to replace. Turning on Autoplay in the block also turns on Muted, because browsers block autoplay with sound; turn Autoplay off before you unmute.
 
 = 2.4.9 =
 * Google Analytics events now reach sites that load GA4 through Google Tag Manager. A new Measurement ID field sits under the Google Analytics events toggle in Settings. Enter your GA4 ID (G-XXXXXXXXXX) and every video event names it, which is what GA4 needs when Google Tag Manager owns the `gtag` on your pages. Leave it blank and nothing changes.
@@ -290,7 +373,7 @@ You may use SmartVideo to deliver any content that is legally permissible under 
   * The Gutenberg per-page "disable" toggle now saves, and the classic widget's Controls toggle now sticks when unchecked
 * **Settings & admin polish**
   * Quick link to your Swarmify dashboard from the plugin settings
-  * Unsaved edits persist on navigation, the CDN key field trims whitespace, the status panel now probes `swarmcdn.js` (the script the player actually loads), the conflict-plugin check covers more plugins, and the dashboard help link is fixed
+  * Unsaved edits persist on navigation, the API key field trims whitespace, the status panel now probes `swarmcdn.js` (the script the player actually loads), the conflict-plugin check covers more plugins, and the dashboard help link is fixed
   * Improved ARIA roles, keyboard navigation, focus management, and contrast across the admin settings and the classic-editor dialog
   * All user-facing strings audited and made translatable; the translation template is now populated
   * Complete data cleanup on uninstall, including multisite
@@ -379,7 +462,7 @@ You may use SmartVideo to deliver any content that is legally permissible under 
 * **Fairy dust magic for better PageSpeed Scores (FCP, LCP, CLS)**
   * We're going to be straight with you, this brings some magic pixie dust which will boost your Web Vitals. But you are boosting the score only and not actually changing anything real with the performance of the site. So if the score is important to you, then this will make you happy. But don't fool yourself into thinking anything changed in actual speed, it just tests better and unfortunately a lot of people are judging yours and our works by a number generated by Google which currently doesn't have a basis in reality. Hence us putting out this update because fair or not, people gonna judge.
   * For more reading on the current problems in Web Vitals:
-    * [Framehole: PageSpeed 6.0 loophole for easy perfect score](https://buzz.swarmify.com/how-to-get-a-100-score-on-lighthouse-pagespeed-in-one-easy-step/?smartvideo_wordpress_plugin)
+    * [Framehole: PageSpeed 6.0 loophole for easy perfect score](https://buzz.swarmify.com/how-to-get-a-100-score-on-lighthouse-pagespeed-in-one-easy-step/?utm_source=wp-plugin&utm_medium=readme&utm_campaign=docs)
     * [Get a perfect Largest Contentful Paint (LCP) time with a single line of code](https://www.devisedlabs.com/blog/largest-contentful-paint-lcp-hack)
   * Also fixed a minor bug(z-index) in the layout of our Classic Widget causing you to be unable to pick from your Media Library. Sorry about that and hat tip to Mirco for pointing it out!
   * You're among friends here. You are going to update for the PageSpeed Score improvement aren't you? No judgement here, do what you need to do because business is a contact sport.
@@ -427,7 +510,7 @@ You may use SmartVideo to deliver any content that is legally permissible under 
 
 = 2.0.12 =
 * **Sometimes you need MOAR POWER**
-  * You can now statically configure the Swarmify CDN key in advance from your 'wp-config.php' file. Just define the constant `SWARMIFY_CDN_KEY` and set it to your key. Config->Done
+  * You can now statically configure the Swarmify API key in advance from your 'wp-config.php' file. Just define the constant `SWARMIFY_CDN_KEY` and set it to your key. Config->Done
   * Elementor Pro giving you heartburn when used with our widget, antacid has arrived. We worked out an issue causing Elementor Pro's form widget to run itself out of memory.
 
 = 2.0.11 =
@@ -512,6 +595,9 @@ Minor link updates
 Initial version
 
 == Upgrade Notice ==
+
+= 2.5.0 =
+Adds SmartVideo to eight more page builders, including WPBakery, Visual Composer and Oxygen 6, plus WooCommerce product videos and your own caption files. Also brings call-to-action overlays to more builders and a dark mode for the settings screen. Recommended for everyone.
 
 = 2.4.8 =
 Fixes media uploads from the Elementor editor and the Customizer, which failed with "Missing or invalid upload ID." while Upload Acceleration was on. Recommended for sites that use Upload Acceleration.

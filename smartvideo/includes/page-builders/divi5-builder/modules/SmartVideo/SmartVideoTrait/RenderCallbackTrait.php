@@ -41,8 +41,11 @@ trait RenderCallbackTrait {
 		wp_enqueue_style( 'smartvideo-divi5-builder-bundle-style' );
 
 		// Helper to read innerContent value (always desktop for non-responsive fields).
-		$get_val = function ( $attr_name, $default = '' ) use ( $attrs ) {
-			return $attrs[ $attr_name ]['innerContent']['desktop']['value'] ?? $default;
+		$get_val    = function ( $attr_name, $fallback = '' ) use ( $attrs ) {
+			return $attrs[ $attr_name ]['innerContent']['desktop']['value'] ?? $fallback;
+		};
+		$drop_token = static function ( $value ) {
+			return is_string( $value ) && false !== strpos( $value, '$variable(' ) ? '' : $value;
 		};
 
 		// Read all video configuration attributes.
@@ -52,6 +55,7 @@ trait RenderCallbackTrait {
 		$poster_source  = $get_val( 'posterSource', 'none' );
 		$poster_image   = $get_val( 'posterImage' );
 		$poster_url     = $get_val( 'posterUrl' );
+		$video_title    = $drop_token( $get_val( 'videoTitle' ) );
 		$aspect_ratio   = $get_val( 'aspectRatio', '' );
 		// D5's range component saves values with a "px" suffix — strip to pure integers.
 		$raw_width                          = (int) $get_val( 'videoWidth', '1280' );
@@ -63,48 +67,47 @@ trait RenderCallbackTrait {
 		$controls                           = $get_val( 'controls', 'on' );
 		$playsinline                        = $get_val( 'playsinline', 'off' );
 		$responsive                         = $get_val( 'responsive', 'on' );
+		$overlay_enabled                    = $get_val( 'overlayEnabled', 'off' );
+		$overlay_text                       = $get_val( 'overlayText' );
+		$overlay_url                        = $get_val( 'overlayUrl' );
+		$overlay_color                      = $get_val( 'overlayColor', '#ffffff' );
+		$overlay_align                      = $get_val( 'overlayAlign', 'bottom' );
+		$overlay_start                      = $get_val( 'overlayStart', '3s' );
+		$overlay_end                        = $get_val( 'overlayEnd', 'until_end' );
+		$overlay_bg                         = $get_val( 'overlayBg', 'on' );
+		$overlay_bg_color                   = $get_val( 'overlayBgColor', '#000000' );
+		$overlay_bg_opacity                 = (int) $get_val( 'overlayBgOpacity', '75' );
 
-		// New single URL field (v2.4+).
-		$swarmify_url = '';
-		if ( ! empty( $video_url_attr ) ) {
-			$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $video_url_attr );
-		}
+		$demo_url     = 'https://swarmify.com/wp-content/uploads/SmartVideoIntroMain.mp4';
+		$saved_attrs  = $block->parsed_block['attrs'] ?? array();
+		$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $video_url_attr, false );
 
-		// Media library fallback (new modules where user picks from library).
-		if ( empty( $swarmify_url ) && ! empty( $media_library ) ) {
+		// The seeded demo video never stands in for a saved Video URL, such as a bound custom field that resolved empty.
+		if ( empty( $swarmify_url ) && ! empty( $media_library ) && ( $demo_url !== $media_library || ! isset( $saved_attrs['videoUrl'] ) ) ) {
 			$swarmify_url = $media_library;
 		}
 
 		// Backward compat: old source-type fields.
 		if ( empty( $swarmify_url ) ) {
+			$legacy_url_attrs = array(
+				'youtube'        => 'youtubeUrl',
+				'vimeo'          => 'vimeoUrl',
+				'swarmify_url'   => 'swarmifyUrl',
+				'another_source' => 'anotherSource',
+			);
 			$video_source     = $get_val( 'videoSource', 'media_library' );
-			$youtube_url      = $get_val( 'youtubeUrl' );
-			$vimeo_url        = $get_val( 'vimeoUrl' );
-			$another_source   = $get_val( 'anotherSource' );
-			$swarmify_url_val = $get_val( 'swarmifyUrl' );
-
-			switch ( $video_source ) {
-				case 'media_library':
-					$swarmify_url = $media_library ?: 'https://swarmify.com/wp-content/uploads/SmartVideoIntroMain.mp4';
-					break;
-
-				case 'youtube':
-					$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $youtube_url );
-					break;
-
-				case 'vimeo':
-					$swarmify_url = $vimeo_url;
-					break;
-
-				case 'swarmify_url':
-					$swarmify_url = $swarmify_url_val;
-					break;
-
-				case 'another_source':
-					$swarmify_url = $another_source;
-					break;
+			if ( isset( $legacy_url_attrs[ $video_source ] ) ) {
+				// Only YouTube was normalized in 2.4.9, and the player names the CDN file after src.
+				$swarmify_url = $get_val( $legacy_url_attrs[ $video_source ] );
+				if ( 'youtube' === $video_source ) {
+					$swarmify_url = \Swarmify\Smartvideo\VideoUrl::normalize( $swarmify_url, false );
+				}
+			} elseif ( 'media_library' === $video_source && ! isset( $saved_attrs['videoUrl'] ) && ! isset( $saved_attrs['mediaLibrary'] ) ) {
+				// Parsed attributes exclude Divi's merged defaults.
+				$swarmify_url = $demo_url;
 			}
 		}
+		$swarmify_url = $drop_token( $swarmify_url );
 
 		if ( empty( $swarmify_url ) ) {
 			// Show the "No video selected" placeholder only in the Divi 5
@@ -118,7 +121,7 @@ trait RenderCallbackTrait {
 
 		// Auto-detect native video dimensions only for backward compat (no aspectRatio saved).
 		// When user explicitly selects "custom" or a preset, respect their choice.
-		if ( '' === $aspect_ratio && $swarmify_url ) {
+		if ( '' === $aspect_ratio ) {
 			// Try to resolve WP attachment for dimension detection.
 			$probe_url              = $media_library ?: $swarmify_url;
 			static $url_to_id_cache = [];
@@ -155,18 +158,23 @@ trait RenderCallbackTrait {
 		// Responsive class.
 		if ( 'on' === $responsive ) {
 			$tag_attrs['class'] = 'swarm-fluid';
-		}
-
-		// Poster.
-		if ( 'none' !== $poster_source ) {
-			$poster_val = 'media_library' === $poster_source ? $poster_image : $poster_url;
-			if ( $poster_val ) {
-				$tag_attrs['poster'] = esc_url( $poster_val );
+			$style              = \Swarmify\Smartvideo\AspectRatio::style( $video_width, $video_height );
+			if ( '' !== $style ) {
+				$tag_attrs['style'] = $style;
 			}
 		}
 
-		$schema_poster = isset( $tag_attrs['poster'] ) ? $tag_attrs['poster'] : '';
-		\Swarmify\Smartvideo\SchemaCollector::add( $swarmify_url, $schema_poster );
+		// Poster.
+		$schema_poster = '';
+		if ( 'none' !== $poster_source ) {
+			$poster_val = $drop_token( 'media_library' === $poster_source ? $poster_image : $poster_url );
+			if ( $poster_val ) {
+				$tag_attrs['poster'] = esc_url( $poster_val );
+				$schema_poster       = $poster_val;
+			}
+		}
+
+		\Swarmify\Smartvideo\SchemaCollector::add( $swarmify_url, $schema_poster, $video_title );
 
 		// Boolean attributes.
 		$bool_attrs = [
@@ -183,6 +191,24 @@ trait RenderCallbackTrait {
 			}
 		}
 
+		$setup = \Swarmify\Smartvideo\OverlayMarkup::setup_attr(
+			array(
+				'overlayEnabled'   => true === $overlay_enabled || 'on' === $overlay_enabled,
+				'overlayText'      => $overlay_text,
+				'overlayUrl'       => $overlay_url,
+				'overlayColor'     => $overlay_color,
+				'overlayAlign'     => $overlay_align,
+				'overlayStart'     => $overlay_start,
+				'overlayEnd'       => $overlay_end,
+				'overlayBg'        => true === $overlay_bg || 'on' === $overlay_bg,
+				'overlayBgColor'   => $overlay_bg_color,
+				'overlayBgOpacity' => $overlay_bg_opacity,
+			)
+		);
+		if ( '' !== $setup ) {
+			$tag_attrs['data-swarm-setup'] = $setup;
+		}
+
 		// Build the attribute string.
 		$attr_parts = [];
 		foreach ( $tag_attrs as $key => $val ) {
@@ -193,22 +219,19 @@ trait RenderCallbackTrait {
 		$smartvideo_tag = \Swarmify\Smartvideo\Facade::wrap(
 			$smartvideo_tag,
 			[
-				'src'      => $swarmify_url,
-				'poster'   => $schema_poster,
-				'width'    => $video_width,
-				'height'   => $video_height,
-				'autoplay' => 'on' === $autoplay,
+				'src'        => $swarmify_url,
+				'poster'     => $schema_poster,
+				'width'      => $video_width,
+				'height'     => $video_height,
+				'autoplay'   => 'on' === $autoplay,
+				'responsive' => 'on' === $responsive,
 			]
 		);
 
 		// Disabled warning — only in D5 Visual Builder, not on the frontend.
 		$warning = '';
-		if ( ( function_exists( 'et_core_is_fb_enabled' ) && et_core_is_fb_enabled() ) &&
-			( 'on' !== get_option( 'swarmify_status' ) || '' === get_option( 'swarmify_cdn_key', '' ) ) ) {
-			$warning = sprintf(
-				'<div style="background:#fcf0c0;border:1px solid #d4a72c;border-radius:4px;padding:8px 12px;margin-bottom:10px;font-size:13px;color:#6b5900">%s</div>',
-				esc_html__( 'SmartVideo is currently disabled. Go to the SmartVideo settings page to enable it.', 'swarmify' )
-			);
+		if ( function_exists( 'et_core_is_fb_enabled' ) && et_core_is_fb_enabled() ) {
+			$warning = \Swarmify\Smartvideo\EditorNotice::render( \Swarmify\Smartvideo\Settings::create(), current_user_can( 'manage_options' ) );
 		}
 
 		$inner_content = $warning . $smartvideo_tag;

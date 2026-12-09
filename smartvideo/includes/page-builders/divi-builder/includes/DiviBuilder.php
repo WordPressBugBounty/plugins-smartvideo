@@ -41,6 +41,15 @@ class SMARTVIDEO_DiviBuilder extends DiviExtension {
 
 		parent::__construct( $name, $args );
 
+		$this->_bundle_dependencies['builder'][] = 'wp-i18n';
+		add_action(
+			'wp_enqueue_scripts',
+			static function () {
+				wp_set_script_translations( 'divi-builder-builder-bundle', 'swarmify' );
+			},
+			102
+		);
+
 		add_action( 'wp_head', array( $this, 'pass_status_to_builder' ), 1 );
 	}
 
@@ -57,7 +66,8 @@ class SMARTVIDEO_DiviBuilder extends DiviExtension {
 			'<script>window.smartvideoBlockData = Object.assign(window.smartvideoBlockData || {}, %s);</script>',
 			wp_json_encode(
 				array(
-					'isActive' => ( 'on' === get_option( 'swarmify_status' ) && '' !== get_option( 'swarmify_cdn_key', '' ) ),
+					'isActive'    => \Swarmify\Smartvideo\Settings::create()->is_active(),
+					'settingsUrl' => admin_url( 'admin.php?page=SmartVideo.php' ),
 				),
 				JSON_HEX_TAG
 			)

@@ -13,10 +13,21 @@ namespace Swarmify\Smartvideo;
 
 class Facade {
 
-	/** Per-request count of emitted facades; the first gets fetchpriority=high. */
+	/** Per-request count of priority-eligible facades; the first gets fetchpriority=high. */
 	private static $count = 0;
 
-	private const HEX_COLOR = '/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i';
+	// A page of poster-less Vimeo embeds would otherwise block the render on one
+	// 3-second lookup each; the schema path is bounded the same way.
+	private const POSTER_LOOKUP_BUDGET = 3;
+
+	/** @var int Remaining remote poster lookups for this request. */
+	private static $poster_lookup_budget = self::POSTER_LOOKUP_BUDGET;
+
+	private static $title_indexes = [];
+
+	public static function enabled( Settings $s ): bool {
+		return 'on' !== $s->get( 'swarmify_toggle_legacy_player' ) && 'on' === $s->get( 'swarmify_toggle_facade' );
+	}
 
 	/**
 	 * Wrap a rendered <smartvideo> tag in the poster facade.
@@ -25,19 +36,25 @@ class Facade {
 	 * legacy player) or no poster can be resolved.
 	 *
 	 * @param string        $smartvideo_html The rendered <smartvideo>…</smartvideo> string.
-	 * @param array         $ctx             src, poster, width, height, autoplay.
+	 * @param array         $ctx             src, poster, width, height, autoplay, optional responsive and priority (default true).
 	 * @param Settings|null $settings        Plugin settings; constructed if omitted.
 	 * @return string
 	 */
 	public static function wrap( $smartvideo_html, array $ctx, ?Settings $settings = null ) {
+		do_action( 'smartvideo_player_required', 'smartvideo' );
 		if ( null === $settings ) {
-			$settings = new Settings( 'smartvideo', defined( 'SWARMIFY_PLUGIN_VERSION' ) ? SWARMIFY_PLUGIN_VERSION : '' );
+			$settings = Settings::create();
 		}
 
-		if ( 'on' !== $settings->get( 'swarmify_toggle_facade' ) ) {
+		// A second pass would nest a whole facade inside the first.
+		if ( preg_match( '/<smartvideo\s+data-swarm-no-poster\b/i', $smartvideo_html ) ) {
 			return $smartvideo_html;
 		}
-		if ( 'on' === $settings->get( 'swarmify_toggle_legacy_player' ) ) {
+
+		if ( ! self::enabled( $settings ) ) {
+			return $smartvideo_html;
+		}
+		if ( is_singular() && PostMeta::is_disabled( get_queried_object_id() ) ) {
 			return $smartvideo_html;
 		}
 
@@ -46,18 +63,23 @@ class Facade {
 			return $smartvideo_html;
 		}
 
+		// Marker goes first: the idempotency guard above matches it only in
+		// first-attribute position.
 		$tag = preg_replace( '/<smartvideo\b/i', '<smartvideo data-swarm-no-poster', $smartvideo_html, 1 );
 		if ( null === $tag ) {
 			return $smartvideo_html;
 		}
 
 		$autoplay = ! empty( $ctx['autoplay'] );
-		$has_dims = is_numeric( $ctx['width'] ?? null ) && is_numeric( $ctx['height'] ?? null )
-			&& (int) $ctx['width'] > 0 && (int) $ctx['height'] > 0;
-		$width    = $has_dims ? (int) $ctx['width'] : 1280;
-		$height   = $has_dims ? (int) $ctx['height'] : 720;
-		$is_first = ( 0 === self::$count );
-		++self::$count;
+		$dims     = AspectRatio::positive_dimensions( $ctx['width'] ?? null, $ctx['height'] ?? null );
+		$has_dims = null !== $dims;
+		$width    = $has_dims ? $dims[0] : 1280;
+		$height   = $has_dims ? $dims[1] : 720;
+		$priority = false !== ( $ctx['priority'] ?? true );
+		$is_first = $priority && 0 === self::$count;
+		if ( $priority ) {
+			++self::$count;
+		}
 
 		$wrapper_class = 'sv-facade sv-facade--wp' . ( $autoplay ? ' sv-facade--autoplay' : '' );
 		$style         = self::inline_style( $settings );
@@ -65,31 +87,118 @@ class Facade {
 			// facade-base.css reserves a 16:9 box; explicit dims must reserve the
 			// true box or the player handoff shifts the layout the facade holds.
 			$style .= ( '' !== $style ? ';' : '' ) . 'aspect-ratio:' . $width . '/' . $height;
+			if ( false === ( $ctx['responsive'] ?? true ) ) {
+				$style .= ';width:' . $width . 'px;max-width:100%';
+			}
 		}
 
 		$priority_attr = $is_first ? 'fetchpriority="high"' : 'loading="lazy"';
 		$img           = sprintf(
-			'<img class="sv-facade__poster" src="%s" width="%d" height="%d" %s alt="">',
+			'<img class="sv-facade__poster" src="%s" width="%d" height="%d" %s%s alt="">',
 			esc_url( $poster ),
 			$width,
 			$height,
-			$priority_attr
+			$priority_attr,
+			self::poster_sources( $poster )
 		);
 
 		$button = sprintf(
 			'<button type="button" class="sv-facade-btn%s" aria-label="%s" data-sv-facade-play><span class="sv-facade-btn__glyph"></span></button>',
 			self::shape_modifier( $settings ),
-			esc_attr__( 'Play video', 'swarmify' )
+			esc_attr( self::play_label( $ctx['src'] ?? '' ) )
+		);
+
+		$status = sprintf(
+			'<span class="sv-facade__status" aria-live="polite" data-sv-facade-error="%s" data-sv-facade-loading="%s"></span>',
+			esc_attr__( "This video didn't load.", 'swarmify' ), esc_attr__( 'Loading video…', 'swarmify' )
 		);
 
 		return sprintf(
-			'<div class="%s"%s><span class="sv-facade__layer">%s%s</span>%s</div>',
+			'<div class="%s"%s><span class="sv-facade__layer">%s%s</span>%s%s</div>',
 			esc_attr( $wrapper_class ),
 			'' !== $style ? ' style="' . esc_attr( $style ) . '"' : '',
 			$img,
 			$button,
+			$status,
 			$tag
 		);
+	}
+
+	private static function poster_sources( $poster ) {
+		if ( ! preg_match( '#^https://i\.ytimg\.com/vi/([^/]+)/maxresdefault\.jpg$#', $poster, $match ) ) {
+			return '';
+		}
+		$base = 'https://i.ytimg.com/vi/' . $match[1] . '/';
+		return ' srcset="' . esc_attr( $base . 'mqdefault.jpg 320w, ' . $base . 'hqdefault.jpg 480w, ' . $base . 'sddefault.jpg 640w, ' . $base . 'maxresdefault.jpg 1280w' )
+			. '" sizes="(max-width: 1280px) 100vw, 1280px"';
+	}
+
+	private static function play_label( $src ) {
+		$title = self::resolve_title( $src );
+		if ( '' === $title ) {
+			return __( 'Play video', 'swarmify' );
+		}
+		/* translators: %s: video title. */
+		return sprintf( __( 'Play video: %s', 'swarmify' ), $title );
+	}
+
+	private static function resolve_title( $src ) {
+		$video_key = self::remote_video_key( $src );
+		if ( '' === $video_key ) {
+			$attachment_id = attachment_url_to_postid( $src );
+			if ( $attachment_id ) {
+				return get_the_title( $attachment_id );
+			}
+			$video_key = 'url:' . $src;
+		}
+
+		$post_id = get_the_ID();
+		if ( ! $post_id ) {
+			return '';
+		}
+		if ( ! isset( self::$title_indexes[ $post_id ] ) ) {
+			self::$title_indexes[ $post_id ] = [];
+			foreach ( get_post_meta( $post_id ) as $meta_key => $values ) {
+				if ( 0 !== strpos( $meta_key, '_oembed_' ) || 0 === strpos( $meta_key, '_oembed_time_' ) ) {
+					continue;
+				}
+				$tags = new \WP_HTML_Tag_Processor( (string) ( $values[0] ?? '' ) );
+				while ( $tags->next_tag( [ 'tag_name' => 'IFRAME' ] ) ) {
+					$frame_src = $tags->get_attribute( 'src' );
+					$title     = $tags->get_attribute( 'title' );
+					if ( ! is_string( $frame_src ) || ! is_string( $title ) || '' === $title ) {
+						continue;
+					}
+					if ( ! isset( self::$title_indexes[ $post_id ][ $meta_key ] ) ) {
+						self::$title_indexes[ $post_id ][ $meta_key ] = $title;
+					}
+					$cached_key = self::remote_video_key( $frame_src );
+					if ( '' === $cached_key ) {
+						$cached_key = 'url:' . $frame_src;
+					}
+					if ( ! isset( self::$title_indexes[ $post_id ][ $cached_key ] ) ) {
+						self::$title_indexes[ $post_id ][ $cached_key ] = $title;
+					}
+				}
+			}
+		}
+		if ( 0 === strpos( $video_key, 'url:' ) ) {
+			$cache_key = '_oembed_' . md5( $src . serialize( wp_embed_defaults( $src ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- WordPress uses this exact cache key; no deserialization.
+			return self::$title_indexes[ $post_id ][ $cache_key ] ?? self::$title_indexes[ $post_id ][ $video_key ] ?? '';
+		}
+		return self::$title_indexes[ $post_id ][ $video_key ] ?? '';
+	}
+
+	private static function remote_video_key( $src ) {
+		$youtube_id = VideoUrl::youtube_id( $src );
+		if ( null !== $youtube_id ) {
+			return 'youtube:' . $youtube_id;
+		}
+		$src = VideoUrl::decode_ampersands( $src );
+		if ( preg_match( VideoUrl::VIMEO_REGEX, $src, $match ) ) {
+			return 'vimeo:' . $match[1];
+		}
+		return '';
 	}
 
 	/**
@@ -103,12 +212,11 @@ class Facade {
 		if ( '' !== $author_poster ) {
 			return $author_poster;
 		}
-		// maxresdefault matches the player's poster quality; facade.js falls
-		// back to hqdefault on a 404.
-		if ( preg_match( VideoUrl::YT_REGEX, $src, $m ) ) {
-			return 'https://i.ytimg.com/vi/' . $m[1] . '/maxresdefault.jpg';
+		$youtube_id = VideoUrl::youtube_id( $src );
+		if ( null !== $youtube_id ) {
+			return 'https://i.ytimg.com/vi/' . $youtube_id . '/maxresdefault.jpg';
 		}
-		return VideoThumbnail::vimeo( $src );
+		return VideoThumbnail::vimeo( $src, self::$poster_lookup_budget );
 	}
 
 	/**
@@ -121,12 +229,12 @@ class Facade {
 		$vars = [];
 
 		$primary = $settings->get( 'swarmify_theme_primarycolor' );
-		if ( '' !== $primary && preg_match( self::HEX_COLOR, $primary ) ) {
+		if ( '' !== $primary && preg_match( Settings::COLOR_PATTERN, $primary ) ) {
 			$vars[] = '--primary-color:' . $primary;
 		}
 
 		$secondary = $settings->get( 'swarmify_theme_secondarycolor' );
-		if ( '' !== $secondary && preg_match( self::HEX_COLOR, $secondary ) ) {
+		if ( '' !== $secondary && preg_match( Settings::COLOR_PATTERN, $secondary ) ) {
 			$vars[] = '--secondary-color:' . $secondary;
 		}
 
@@ -163,6 +271,8 @@ class Facade {
 	 * page load is a fresh PHP process.
 	 */
 	public static function reset() {
-		self::$count = 0;
+		self::$count                = 0;
+		self::$poster_lookup_budget = self::POSTER_LOOKUP_BUDGET;
+		self::$title_indexes        = [];
 	}
 }
