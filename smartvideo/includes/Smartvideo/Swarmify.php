@@ -250,7 +250,7 @@ class Swarmify {
 
 		$smartvideo = '<smartvideo ' . implode( ' ', $parts ) . '>' . CaptionTracks::render( $atts['tracks'] ) . '</smartvideo>';
 
-		return Facade::wrap(
+		$html = Facade::wrap(
 			$smartvideo,
 			array_merge( [
 				'src'        => $swarmify_url,
@@ -262,6 +262,23 @@ class Swarmify {
 			], $facade_context ),
 			$settings
 		);
+
+		if ( $responsive || $html !== $smartvideo ) {
+			return $html;
+		}
+		return self::fixed_size_box( $smartvideo, $width, $height );
+	}
+
+	private static function fixed_size_box( $smartvideo, $width, $height ) {
+		if ( PostMeta::is_queried_post_disabled() ) {
+			return $smartvideo;
+		}
+
+		$dims = AspectRatio::positive_dimensions( $width, $height );
+		if ( null === $dims ) {
+			return $smartvideo;
+		}
+		return '<span class="sv-fixed" style="display:inline-block;vertical-align:top;contain:inline-size;' . Facade::fixed_width_style( $dims[0] ) . ';aspect-ratio:' . $dims[0] . '/' . $dims[1] . '">' . $smartvideo . '</span>';
 	}
 
 	/**
@@ -682,9 +699,11 @@ class Swarmify {
 				. 'video-js.swarm-fluid>.vjs-poster img{width:100%;height:100%;object-fit:contain}'
 				. 'video-js.swarm-fluid .vjs-hidden{display:none}'
 				. 'smartvideo:not(.swarm-fluid){max-width:100%}'
-				// Bricks 2.x containers are flex; its widthless element wrapper
-				// shrinks to the fluid player's 0 intrinsic width.
-				. '.brxe-smartvideo{width:100%}'
+				// The legacy player replaces the tag with div.smartvideo-player, not video-js.
+				. '.sv-fixed>.video-js:not(.vjs-fullscreen),.sv-fixed>.smartvideo-player:not(.vjs-fullscreen){width:100%;height:100%}'
+				// Bricks 2.x containers and Zion sections are flex rows; their widthless
+				// element wrappers shrink to the fluid player's 0 intrinsic width.
+				. '.brxe-smartvideo,.zb-el-smartvideoZion{width:100%}'
 				. 'iframe.swarm-iframe'
 				. '{ width: 100% !important; height: auto !important; aspect-ratio: auto 16/9; }'
 				. '.sv-cta-link:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #0f172a}'
@@ -1059,6 +1078,11 @@ class Swarmify {
 		$opening_tag = $open[0][0];
 		$tag_end     = stripos( $block_content, '</smartvideo>', $open_end ) + strlen( '</smartvideo>' );
 		$tag         = substr( $block_content, $open[0][1], $tag_end - $open[0][1] );
+		// On a second pass, neither the facade nor the fixed-size box should be nested.
+		if ( preg_match( '/^<smartvideo\s+data-swarm-no-poster\b/i', $opening_tag )
+			|| preg_match( '/<span class="sv-fixed"[^>]*>$/', substr( $block_content, 0, $open[0][1] ) ) ) {
+			return $block_content;
+		}
 
 		$src = preg_match( '/\ssrc="([^"]*)"/i', $opening_tag, $m ) ? $m[1] : '';
 		if ( '' === trim( $src ) ) {
@@ -1084,6 +1108,9 @@ class Swarmify {
 			],
 			$this->settings
 		);
+		if ( $wrapped === $tag && ! $responsive ) {
+			$wrapped = self::fixed_size_box( $tag, $width, $height );
+		}
 		if ( $wrapped === $tag ) {
 			return $block_content;
 		}
@@ -1137,12 +1164,15 @@ class Swarmify {
 			<?php
 			// The same migration that sets this flag moves ex-beta sites to the new
 			// player, so the two cohorts need opposite copy.
+			if ( 'on' === $this->settings->get( 'swarmify_toggle_legacy_player' ) ) {
+				/* translators: 1: opening <a> tag, 2: closing </a> */
+				$message = __( 'SmartVideo still plays your videos on the classic player, so nothing has changed on your site. A faster new player is ready: set Player → Version to Stable. %1$sOpen player settings%2$s', 'swarmify' );
+			} else {
+				/* translators: 1: opening <a> tag, 2: closing </a> */
+				$message = __( 'SmartVideo now plays your videos on the new player you tested as the beta. To go back to the classic player, set Player → Version to Legacy. %1$sOpen player settings%2$s', 'swarmify' );
+			}
 			printf(
-				'on' === $this->settings->get( 'swarmify_toggle_legacy_player' )
-					/* translators: 1: opening <a> tag, 2: closing </a> */
-					? esc_html__( 'SmartVideo still plays your videos on the classic player, so nothing has changed on your site. A faster new player is ready: set Player → Version to Stable. %1$sOpen player settings%2$s', 'swarmify' )
-					/* translators: 1: opening <a> tag, 2: closing </a> */
-					: esc_html__( 'SmartVideo now plays your videos on the new player you tested as the beta. To go back to the classic player, set Player → Version to Legacy. %1$sOpen player settings%2$s', 'swarmify' ),
+				esc_html( $message ),
 				'<a href="' . esc_url( admin_url( 'admin.php?page=SmartVideo.php#sv-group-player' ) ) . '">',
 				'</a>'
 			);

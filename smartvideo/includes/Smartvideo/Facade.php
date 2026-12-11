@@ -54,7 +54,7 @@ class Facade {
 		if ( ! self::enabled( $settings ) ) {
 			return $smartvideo_html;
 		}
-		if ( is_singular() && PostMeta::is_disabled( get_queried_object_id() ) ) {
+		if ( PostMeta::is_queried_post_disabled() ) {
 			return $smartvideo_html;
 		}
 
@@ -88,7 +88,7 @@ class Facade {
 			// true box or the player handoff shifts the layout the facade holds.
 			$style .= ( '' !== $style ? ';' : '' ) . 'aspect-ratio:' . $width . '/' . $height;
 			if ( false === ( $ctx['responsive'] ?? true ) ) {
-				$style .= ';width:' . $width . 'px;max-width:100%';
+				$style .= ';' . self::fixed_width_style( $width );
 			}
 		}
 
@@ -122,6 +122,11 @@ class Facade {
 			$status,
 			$tag
 		);
+	}
+
+	public static function fixed_width_style( int $width ): string {
+		// min() respects the column width; the intrinsic hint preserves the fixed width when percentages can't resolve during sizing.
+		return 'width:min(' . $width . 'px,100%);contain-intrinsic-inline-size:' . $width . 'px';
 	}
 
 	private static function poster_sources( $poster ) {

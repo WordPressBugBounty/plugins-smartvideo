@@ -91,9 +91,9 @@ class OverlayMarkup {
 
 		$is_valid_url = ( '' !== $url && preg_match( '/^https?:\/\//i', $url ) );
 		if ( $is_valid_url ) {
-			$content = '<a href="' . htmlspecialchars( $url, ENT_QUOTES, 'UTF-8' ) . '" target="_blank" rel="noopener noreferrer" class="sv-cta-link" style="text-decoration:none;cursor:pointer;' . $style . '">' . $escaped_text . '</a>';
+			$content = '<a href="' . htmlspecialchars( $url, ENT_QUOTES, 'UTF-8' ) . '" target="_blank" rel="noopener noreferrer" class="sv-cta-link" dir="auto" style="text-decoration:none;cursor:pointer;' . $style . '">' . $escaped_text . '</a>';
 		} else {
-			$content = '<span style="' . $style . '">' . $escaped_text . '</span>';
+			$content = '<span dir="auto" style="' . $style . '">' . $escaped_text . '</span>';
 		}
 
 		$align          = isset( $args['overlayAlign'] ) ? (string) $args['overlayAlign'] : 'bottom';

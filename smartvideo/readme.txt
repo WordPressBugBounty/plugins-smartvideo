@@ -3,7 +3,7 @@ Contributors: kinggmobb, jdadmin, chris10sen
 Tags: video player, video hosting, youtube, video cdn, vimeo
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 Requires PHP: 7.3
 License: AGPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/agpl-3.0.html
@@ -84,7 +84,7 @@ SmartVideo requires a Swarmify account. The WordPress plugin itself is free and 
 
 1. Upload the plugin files to the `/wp-content/plugins/SmartVideo` directory, or install the plugin through the WordPress plugins screen directly.
 1. Activate the plugin through the 'Plugins' screen in WordPress.
-1. Use the Settings->SmartVideo screen to configure the plugin.
+1. Open the SmartVideo menu in the WordPress admin sidebar to configure the plugin.
 1. You will need to sign up for an account at [Swarmify](https://swarmify.com/?utm_source=wp-plugin&utm_medium=readme&utm_campaign=signup).
 1. In the [dashboard](https://dashboard.swarmify.com/), open Account → Profile and click Copy next to API key. Paste it into the SmartVideo settings.
 
@@ -190,6 +190,22 @@ The plugin contacts the services below. Browser requests send normal request dat
 6. Frontend player — Embed video without ads: clean, ad-free player as your visitors see it
 
 == Changelog ==
+
+= 2.5.1 =
+* **Videos with player controls turned off can be started again**
+  * With the poster facade on and the player's controls turned off, the play button could end up behind the player, or disappear after a press that did not start the video, which left no way to play it. The play button now stays on top until the video plays.
+* **Fixed-size videos fit their column**
+  * A video with a set width and height (Responsive off) could stick out of a narrow column or a flex row, or past the edge of a phone screen. This happened in the block editor, the shortcode and the page builders, with the poster facade on or off. The video now shrinks to the width of its column and keeps its shape. A poster image that fails to load is now hidden instead of showing as a broken image.
+* **Block editor fixes**
+  * Large players stay inside the editor canvas, and long caption file addresses wrap inside the sidebar. Right-to-left and mixed-language text in the Captions and Call to action fields and in the call-to-action overlay now runs in its own direction. When calls to action are not available on your plan, the panel shows the colors already saved on the block.
+* **Settings screen fixes on phones and tablets**
+  * Fields no longer make iPhones and iPads zoom in, and phones no longer capitalize the first letter of API keys, Measurement IDs, and links. The watermark's Remove button is visible and tappable on touch screens. Long Measurement IDs, video titles, and status values stay inside their boxes.
+* **Classic editor dialog and widget help**
+  * The Add SmartVideo dialog shows each error next to its field and no longer scrolls into blank space. Widget help tooltips stay open while you hover them and close with Escape.
+* **Loading indicators with reduced motion**
+  * When your device is set to reduce motion, the loading indicators on the SmartVideo screen pulse gently instead of freezing.
+* **Zion Builder videos placed straight in a section are visible again**
+  * A SmartVideo element placed in a Zion section without a column, which is where Zion puts an element added to an empty page, was zero pixels wide, so the video could not be seen. It now fills the section, like Zion's own Video element.
 
 = 2.5.0 =
 * **SmartVideo for eight more page builders**
@@ -595,6 +611,9 @@ Minor link updates
 Initial version
 
 == Upgrade Notice ==
+
+= 2.5.1 =
+Fixes videos with player controls turned off that could not be started, and fixed-size videos that stuck out of narrow columns. Also fixes several settings-screen problems on phones and tablets. Recommended for everyone on 2.5.0.
 
 = 2.5.0 =
 Adds SmartVideo to eight more page builders, including WPBakery, Visual Composer and Oxygen 6, plus WooCommerce product videos and your own caption files. Also brings call-to-action overlays to more builders and a dark mode for the settings screen. Recommended for everyone.

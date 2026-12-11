@@ -298,6 +298,7 @@
 .sv-dialog-body {
 	padding: 20px;
 	overflow-y: auto;
+	overscroll-behavior: contain;
 }
 
 .sv-panel {
@@ -306,7 +307,10 @@
 
 .sv-panel.active {
 	display: block;
-	min-height: 420px;
+
+	/* 233px: viewport margin, header, tabs, footer and body padding. */
+	min-height: min(420px, 100vh - 233px);
+	min-height: min(420px, 100dvh - 233px);
 	box-sizing: border-box;
 }
 
@@ -327,12 +331,23 @@
 	font-size: 13px;
 }
 
-.sv-field-hint {
+.sv-field-hint,
+.sv-field-error {
 	display: block;
 	font-size: 12px;
 	color: #64748b;
 	margin-top: 4px;
 	line-height: 1.4;
+}
+
+.sv-field-error {
+	color: #dc2626;
+}
+
+/* The error takes the hint's line, so nothing below it moves. */
+.sv-field-error[hidden],
+.sv-field-error:not([hidden]) + .sv-field-hint {
+	display: none;
 }
 
 
@@ -363,6 +378,14 @@
 	outline: none;
 }
 
+.sv-dialog .sv-input[aria-invalid="true"] {
+	border-color: #dc2626;
+}
+
+.sv-dialog .sv-input[aria-invalid="true"]:focus {
+	box-shadow: 0 0 0 1px #dc2626;
+}
+
 .sv-dialog .sv-input::placeholder {
 	color: #94a3b8;
 }
@@ -383,6 +406,16 @@
 	border-color: #6b5500;
 	box-shadow: 0 0 0 1px #6b5500;
 	outline: none;
+}
+
+
+/* iOS zooms the page when a field under 16px takes focus. */
+@media (pointer: coarse) {
+
+	.sv-dialog .sv-input,
+	.sv-dialog .sv-select {
+		font-size: 16px;
+	}
 }
 
 

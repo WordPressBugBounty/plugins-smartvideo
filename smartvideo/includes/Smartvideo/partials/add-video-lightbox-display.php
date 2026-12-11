@@ -24,9 +24,10 @@
 			<div class="sv-field-group">
 				<label class="sv-field-label" for="sv-video-url"><?php esc_html_e( 'Video URL', 'swarmify' ); ?></label>
 				<div class="sv-url-row">
-					<input class="sv-input swarmify_url" id="sv-video-url" type="text" placeholder="<?php esc_attr_e( 'https:// or swarmify://', 'swarmify' ); ?>" />
+					<input class="sv-input swarmify_url" id="sv-video-url" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="<?php esc_attr_e( 'https:// or swarmify://', 'swarmify' ); ?>" />
 					<button type="button" class="sv-media-btn swarmify_add_video"><?php esc_html_e( 'Media library', 'swarmify' ); ?></button>
 				</div>
+				<span class="sv-field-error" id="sv-video-url-error" hidden></span>
 				<span class="sv-field-hint"><?php esc_html_e( 'YouTube, Vimeo, Swarmify, or direct video URL', 'swarmify' ); ?></span>
 			</div>
 
@@ -49,7 +50,9 @@
 				</div>
 				<div class="sv-poster-other" style="display:none;">
 					<label class="sv-field-label" for="sv-poster-url"><?php esc_html_e( 'Poster URL', 'swarmify' ); ?></label>
-					<input class="sv-input swarmify_poster" id="sv-poster-url" type="text" placeholder="https://example.com/poster.jpg" />
+					<input class="sv-input swarmify_poster" id="sv-poster-url" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://example.com/poster.jpg" />
+					<span class="sv-field-error" id="sv-poster-url-error" hidden></span>
+					<span class="sv-field-hint"><?php esc_html_e( 'Image URL starting with https://, http://, or /', 'swarmify' ); ?></span>
 					<div class="sv-poster-preview" style="display:none;"></div>
 				</div>
 			</div>

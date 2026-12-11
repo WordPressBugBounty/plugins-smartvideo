@@ -46,6 +46,27 @@ jQuery(document).ready(function ($) {
 		}
 	}
 
+	function showFieldError($field, message) {
+		const errorId = $field.attr('id') + '-error';
+		$('#' + errorId)
+			.text(message)
+			.prop('hidden', false);
+		$field
+			.attr({ 'aria-invalid': 'true', 'aria-describedby': errorId })
+			.trigger('focus');
+	}
+
+	function clearFieldErrors($fields) {
+		$fields
+			.filter('[aria-invalid]')
+			.each(function () {
+				document.getElementById(
+					this.getAttribute('aria-describedby')
+				).hidden = true;
+			})
+			.removeAttr('aria-invalid aria-describedby');
+	}
+
 	const svIcon =
 		'<svg class="sv-preview-icon" width="48" height="48" viewBox="0 0 47 47" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" aria-hidden="true">' +
 		'<path d="M23.04 0l21 11.52v23.04l-21 11.52-21-11.52V11.52L23.05 0z" fill="#FFD84D"/>' +
@@ -261,6 +282,7 @@ jQuery(document).ready(function ($) {
 		const state = previewState($dialog);
 		const generation = ++state.videoGeneration;
 		const url = $(this).val();
+		clearFieldErrors($(this));
 		clearTimeout(state.videoTimer);
 		state.videoTimer = setTimeout(function () {
 			if (state.videoGeneration === generation) {
@@ -271,6 +293,7 @@ jQuery(document).ready(function ($) {
 
 	$(document).on('input', '#swarmify-dialog .swarmify_poster', function () {
 		const posterUrl = $(this).val();
+		clearFieldErrors($(this));
 		const $dialog = $(this).closest('.sv-dialog');
 		const state = previewState($dialog);
 		const generation = ++state.posterGeneration;
@@ -349,10 +372,12 @@ jQuery(document).ready(function ($) {
 			this,
 			'video',
 			function (button, $container, video, generation) {
-				$container
-					.find('.swarmify_url')
-					.val(video.url)
-					.trigger('change');
+				clearFieldErrors(
+					$container
+						.find('.swarmify_url')
+						.val(video.url)
+						.trigger('change')
+				);
 				if (generation !== null) {
 					updatePreview($container, video.url, generation);
 				}
@@ -363,10 +388,12 @@ jQuery(document).ready(function ($) {
 
 	$(document).on('click', '.swarmify_add_image', function () {
 		openMediaFrame(this, 'image', function (button, $container, image) {
-			$container
-				.find('.swarmify_poster')
-				.val(image.url)
-				.trigger('change');
+			clearFieldErrors(
+				$container
+					.find('.swarmify_poster')
+					.val(image.url)
+					.trigger('change')
+			);
 			button.text(wp.i18n.__('Replace image', 'swarmify'));
 			const $posterPreview = $container.find('.sv-poster-preview');
 			const $img = $('<img>').attr({ src: image.url, alt: '' });
@@ -378,24 +405,30 @@ jQuery(document).ready(function ($) {
 	$(document).on('click', '.swarmify_insert_button', function () {
 		const $dialog = $(this).closest('.sv-dialog');
 
-		const url = $dialog.find('.swarmify_url').val();
+		const $url = $dialog.find('.swarmify_url');
+		const url = $url.val();
 		if (!url) {
 			$dialog.find('.sv-tab-video').trigger('click');
-			alert(wp.i18n.__('Video URL is required.', 'swarmify'));
-			$dialog.find('.swarmify_url').trigger('focus');
+			showFieldError(
+				$url,
+				wp.i18n.__('Video URL is required.', 'swarmify')
+			);
 			return;
 		}
 		if (!youtubeParser(url) && !isValidUrl(url, true)) {
 			$dialog.find('.sv-tab-video').trigger('click');
-			alert(wp.i18n.__('Please enter a valid URL.', 'swarmify'));
-			$dialog.find('.swarmify_url').trigger('focus');
+			showFieldError(
+				$url,
+				wp.i18n.__('Please enter a valid URL.', 'swarmify')
+			);
 			return;
 		}
 
 		const parts = ['[smartvideo src="' + escShortcodeAttr(url) + '"'];
 
 		const posterSource = $dialog.find('.sv-poster-source').val();
-		const poster = $dialog.find('.swarmify_poster').val().trim();
+		const $poster = $dialog.find('.swarmify_poster');
+		const poster = $poster.val().trim();
 		if (posterSource !== 'none' && poster) {
 			if (!isValidUrl(poster, false)) {
 				$dialog.find('.sv-tab-video').trigger('click');
@@ -403,13 +436,13 @@ jQuery(document).ready(function ($) {
 					.find('.sv-poster-source')
 					.val('another_source')
 					.trigger('change');
-				alert(
+				showFieldError(
+					$poster,
 					wp.i18n.__(
 						'Poster must be a valid URL (http or https).',
 						'swarmify'
 					)
 				);
-				$dialog.find('.swarmify_poster').trigger('focus');
 				return;
 			}
 			parts.push('poster="' + escShortcodeAttr(poster) + '"');
@@ -467,6 +500,7 @@ jQuery(document).ready(function ($) {
 		clearTimeout(state.posterTimer);
 		const defaults = window.smartvideoDefaults || {};
 
+		clearFieldErrors(modal.find('.sv-input'));
 		modal.find('input[type="text"]').val('');
 		modal.find('.swarmify_width').val('1280');
 		modal.find('.swarmify_height').val('720');
@@ -585,16 +619,110 @@ jQuery(document).ready(function ($) {
 		update_swarmify_video($(this));
 	});
 
+	function setInfoTooltip(button, open) {
+		clearTimeout(button.data('swarmifyHideTimer'));
+		button.attr('aria-expanded', String(open));
+		button.next('.swarmify_info_tooltip').toggle(open);
+	}
+
+	function infoButton(element) {
+		const el = $(element);
+		return el.is('.swarmify_info') ? el : el.prev('.swarmify_info');
+	}
+
+	function closeInfoTooltips(buttons) {
+		buttons.data('swarmifyPinned', false);
+		buttons.each(function () {
+			setInfoTooltip($(this), false);
+		});
+	}
+
+	function isInsideInfo(button, node) {
+		return (
+			$(node).closest(button.add(button.next('.swarmify_info_tooltip')))
+				.length > 0
+		);
+	}
+
 	$(document).on(
-		'mouseenter mouseleave click',
-		'.swarmify_info',
-		function (event) {
-			const expanded =
-				event.type === 'click'
-					? $(this).attr('aria-expanded') !== 'true'
-					: event.type === 'mouseenter';
-			$(this).attr('aria-expanded', String(expanded));
-			$(this).next('.swarmify_info_tooltip').toggle(expanded);
+		'mouseenter',
+		'.swarmify_info, .swarmify_info_tooltip',
+		function () {
+			setInfoTooltip(infoButton(this), true);
 		}
+	);
+
+	$(document).on(
+		'mouseleave',
+		'.swarmify_info, .swarmify_info_tooltip',
+		function () {
+			const button = infoButton(this);
+			if (button.data('swarmifyPinned')) {
+				return;
+			}
+			clearTimeout(button.data('swarmifyHideTimer'));
+			button.data(
+				'swarmifyHideTimer',
+				setTimeout(() => setInfoTooltip(button, false), 150)
+			);
+		}
+	);
+
+	$(document).on('click', '.swarmify_info', function () {
+		const button = $(this);
+		const pin = !button.data('swarmifyPinned');
+		button.data('swarmifyPinned', pin);
+		setInfoTooltip(button, pin);
+	});
+
+	// mousedown, not click: the media-library buttons' click handlers return false and stop propagation.
+	$(document).on('mousedown', function (event) {
+		closeInfoTooltips(
+			$('.swarmify_info[aria-expanded="true"]').filter(function () {
+				return !isInsideInfo($(this), event.target);
+			})
+		);
+	});
+
+	$(document).on('focusout', '.swarmify_info', function (event) {
+		const button = $(this);
+		if (!event.relatedTarget || isInsideInfo(button, event.relatedTarget)) {
+			return;
+		}
+		// Native matches(): jQuery's selector engine rejects :hover.
+		if (
+			!button.data('swarmifyPinned') &&
+			button
+				.add(button.next('.swarmify_info_tooltip'))
+				.toArray()
+				.some((el) => el.matches(':hover'))
+		) {
+			return;
+		}
+		closeInfoTooltips(button);
+	});
+
+	// A click inside the Customizer preview iframe never reaches this document.
+	$(window).on('blur', function () {
+		closeInfoTooltips($('.swarmify_info[aria-expanded="true"]'));
+	});
+
+	// Capture phase: the Customizer's own Escape handler would collapse the widget first.
+	document.addEventListener(
+		'keydown',
+		function (event) {
+			if (event.defaultPrevented || event.key !== 'Escape') {
+				return;
+			}
+			const open = $('.swarmify_info[aria-expanded="true"]').filter(
+				':visible'
+			);
+			if (open.length) {
+				event.preventDefault();
+				event.stopPropagation();
+				closeInfoTooltips(open);
+			}
+		},
+		true
 	);
 });

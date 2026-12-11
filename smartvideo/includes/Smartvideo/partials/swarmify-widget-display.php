@@ -68,7 +68,7 @@ if (isset( $instance['swarmify_width'])) {
 			<div class="video_url_fancybox" id="<?php echo esc_attr($this->get_field_id( 'lightbox')); ?>">
 				<p class="yt" style="display: none;"><?php esc_html_e( 'Head to YouTube, view your video, click "Share", click "Copy", and paste the URL here:', 'swarmify' ); ?></p>
 				<p class="other" style="display: none;"><?php esc_html_e( 'To add a video from another source (like Amazon S3, Google Drive, Dropbox, etc.), paste the URL ending in ".mp4" here:', 'swarmify' ); ?></p>
-				<input class="swarmify_url widefat" id="<?php echo esc_attr($this->get_field_id( 'swarmify_url')); ?>" name="<?php echo esc_attr($this->get_field_name( 'swarmify_url')); ?>" placeholder="<?php esc_attr_e( 'Video URL', 'swarmify' ); ?>" type="text" value="<?php echo esc_url( $swarmify_url, array_merge( wp_allowed_protocols(), array( 'swarmify' ) ) ); ?>"/>
+				<input class="swarmify_url widefat" id="<?php echo esc_attr($this->get_field_id( 'swarmify_url')); ?>" name="<?php echo esc_attr($this->get_field_name( 'swarmify_url')); ?>" placeholder="<?php esc_attr_e( 'Video URL', 'swarmify' ); ?>" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" value="<?php echo esc_url( $swarmify_url, array_merge( wp_allowed_protocols(), array( 'swarmify' ) ) ); ?>"/>
 				<button type="button" class="swarmify-lightbox-button button"><?php esc_html_e( 'Save', 'swarmify' ); ?></button>
 			</div>
 		</p>
@@ -86,7 +86,7 @@ if (isset( $instance['swarmify_width'])) {
 				<p><?php esc_html_e( 'Add an image from another source (like Amazon S3, Google Drive, Dropbox, etc.), paste the URL here.', 'swarmify' ); ?></p>
 				<input class="swarmify_poster widefat" id="<?php echo esc_attr($this->get_field_id( 'swarmify_poster')); ?>"
 				aria-describedby="<?php echo esc_attr( $this->get_field_id( 'poster_help' ) ); ?>"
-				name="<?php echo esc_attr($this->get_field_name( 'swarmify_poster')); ?>" placeholder="<?php esc_attr_e( 'Image URL', 'swarmify' ); ?>" type="text"
+				name="<?php echo esc_attr($this->get_field_name( 'swarmify_poster')); ?>" placeholder="<?php esc_attr_e( 'Image URL', 'swarmify' ); ?>" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"
 				value="<?php echo esc_url( $swarmify_poster ); ?>"/>
 				<button type="button" class="swarmify-lightbox-button-img button"><?php esc_html_e( 'Save', 'swarmify' ); ?></button>
 			</div>

@@ -136,6 +136,10 @@ class PostMeta {
 		return (bool) get_post_meta( $post_id, self::META_KEY, true );
 	}
 
+	public static function is_queried_post_disabled(): bool {
+		return is_singular() && self::is_disabled( get_queried_object_id() );
+	}
+
 	/**
 	 * @param string[] $post_states Labels shown after the title in list tables.
 	 * @param \WP_Post $post        Listed post.
