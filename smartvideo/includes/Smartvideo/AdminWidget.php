@@ -58,7 +58,7 @@ class AdminWidget extends \WP_Widget {
 		}
 		$settings     = Settings::create();
 		$cdn_key      = $settings->get( 'swarmify_cdn_key' );
-		$title        = apply_filters( 'widget_title', $instance['title'], $instance, $this->id_base );
+		$title        = apply_filters( 'widget_title', $instance['title'] ?? '', $instance, $this->id_base );
 		$swarmify_url = $instance['swarmify_url'] ?? '';
 
 		$swarmify_poster   = $instance['swarmify_poster'] ?? '';

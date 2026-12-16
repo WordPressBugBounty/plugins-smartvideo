@@ -58,6 +58,7 @@ $sv_option_names = array(
 	'smartvideo_version',
 	'swarmify_plugin_version',
 	'smartvideo_show_player_notice',
+	'smartvideo_show_stable_notice',
 	'swarmify_key_first_saved',
 	'widget_smartvideo_widget',
 );
@@ -200,6 +201,7 @@ if ( is_multisite() ) {
 
 $sv_delete_chunks_dir( WP_CONTENT_DIR . '/.swarmify-chunks', WP_CONTENT_DIR );
 delete_metadata( 'user', 0, 'smartvideo_player_notice_dismissed', '', true );
+delete_metadata( 'user', 0, 'smartvideo_stable_notice_dismissed', '', true );
 delete_metadata( 'user', 0, 'smartvideo_autoconvert_notice_dismissed', '', true );
 delete_metadata( 'user', 0, 'smartvideo_review_notice_dismissed', '', true );
 delete_metadata( 'user', 0, 'smartvideo_review_notice_snoozed_until', '', true );

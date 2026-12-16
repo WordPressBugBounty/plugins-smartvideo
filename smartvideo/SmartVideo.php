@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SmartVideo
  * Description: Ad-free video hosting and playback. Replace YouTube and Vimeo embeds with SmartVideo, or upload your own videos.
- * Version: 2.5.1
+ * Version: 2.5.2
  * Requires at least: 6.6
  * Requires PHP: 7.3
  * Author: Swarmify
@@ -25,7 +25,7 @@ if ( ! defined( 'SMARTVIDEO_PLUGIN_FILE' ) ) {
 }
 
 if ( ! defined( 'SWARMIFY_PLUGIN_VERSION' ) ) {
-	define( 'SWARMIFY_PLUGIN_VERSION', '2.5.1' );
+	define( 'SWARMIFY_PLUGIN_VERSION', '2.5.2' );
 }
 
 require_once plugin_dir_path( __FILE__ ) . 'vendor/autoload.php';

@@ -103,9 +103,10 @@ class CtaGate {
 		if ( '' === $gate['url'] ) {
 			return esc_html( $gate['message'] );
 		}
+		// esc_url() strips %0A, which would run the prefilled support message's lines together; resolve() builds every gate URL from a constant or admin_url().
 		return sprintf(
 			esc_html( $gate['message'] ),
-			'<a href="' . esc_url( $gate['url'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $gate['link_text'] ) . '</a>'
+			'<a href="' . esc_attr( $gate['url'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $gate['link_text'] ) . '</a>'
 		);
 	}
 }

@@ -2,7 +2,7 @@
 # This file is distributed under the AGPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SmartVideo 2.5.1\n"
+"Project-Id-Version: SmartVideo 2.5.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/swarmify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1785,15 +1785,9 @@ msgid "WP Super Cache -- may serve cached pages with stale script references"
 msgstr ""
 
 #. translators: 1: opening <a> tag, 2: closing </a>
-#: includes/Smartvideo/Swarmify.php:1169
+#: includes/Smartvideo/Swarmify.php:1166
 #, php-format
-msgid "SmartVideo still plays your videos on the classic player, so nothing has changed on your site. A faster new player is ready: set Player → Version to Stable. %1$sOpen player settings%2$s"
-msgstr ""
-
-#. translators: 1: opening <a> tag, 2: closing </a>
-#: includes/Smartvideo/Swarmify.php:1172
-#, php-format
-msgid "SmartVideo now plays your videos on the new player you tested as the beta. To go back to the classic player, set Player → Version to Legacy. %1$sOpen player settings%2$s"
+msgid "SmartVideo now plays your videos on the new player. To go back to the classic player, set Player → Version to Legacy. %1$sOpen player settings%2$s"
 msgstr ""
 
 #: includes/Smartvideo/UploadAccelerator.php:941
@@ -2822,44 +2816,40 @@ msgstr ""
 msgid "Player"
 msgstr ""
 
-#: src/settings/PlayerSettings.js:25
-msgid "SmartVideo still plays your videos on the classic player, so nothing has changed on your site. A faster new player is ready: set Player → Version to Stable."
+#: src/settings/PlayerSettings.js:24
+msgid "SmartVideo now plays your videos on the new player. To go back to the classic player, set Player → Version to Legacy."
 msgstr ""
 
-#: src/settings/PlayerSettings.js:29
-msgid "SmartVideo now plays your videos on the new player you tested as the beta. To go back to the classic player, set Player → Version to Legacy."
-msgstr ""
-
-#: src/settings/PlayerSettings.js:36
+#: src/settings/PlayerSettings.js:31
 msgid "Version"
 msgstr ""
 
-#: src/settings/PlayerSettings.js:38
+#: src/settings/PlayerSettings.js:33
 msgid "Stable is the new player. Legacy keeps the classic player and ignores every setting marked New player."
 msgstr ""
 
-#: src/settings/PlayerSettings.js:49
+#: src/settings/PlayerSettings.js:44
 msgid "Legacy"
 msgstr ""
 
-#: src/settings/PlayerSettings.js:50
+#: src/settings/PlayerSettings.js:45
 msgid "Classic player"
 msgstr ""
 
-#: src/settings/PlayerSettings.js:54
+#: src/settings/PlayerSettings.js:49
 msgid "Stable"
 msgstr ""
 
-#: src/settings/PlayerSettings.js:55
+#: src/settings/PlayerSettings.js:50
 msgid "Recommended"
 msgstr ""
 
-#: src/settings/PlayerSettings.js:59
+#: src/settings/PlayerSettings.js:54
 msgctxt "player version"
 msgid "Beta"
 msgstr ""
 
-#: src/settings/PlayerSettings.js:60
+#: src/settings/PlayerSettings.js:55
 msgid "Pre-release"
 msgstr ""
 

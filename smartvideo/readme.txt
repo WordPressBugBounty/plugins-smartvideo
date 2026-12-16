@@ -3,7 +3,7 @@ Contributors: kinggmobb, jdadmin, chris10sen
 Tags: video player, video hosting, youtube, video cdn, vimeo
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.1
+Stable tag: 2.5.2
 Requires PHP: 7.3
 License: AGPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/agpl-3.0.html
@@ -14,9 +14,9 @@ Lightweight HTML5 video player and video hosting with CDN built for WordPress
 
 **SmartVideo** is a YouTube alternative that replaces YouTube and Vimeo embeds on your WordPress site with a clean, ad-free video player served from a global CDN. No "Recommended Videos" pulling visitors away. No YouTube branding competing with yours. Just your content, loading fast.
 
-### Player update: opt-in, not forced
+### The new player in SmartVideo 2.5.2
 
-SmartVideo 2.4.0 introduced a faster player, and switching is entirely up to you. Your site keeps playing videos on the classic player when you update, so nothing changes on update day. When you're ready, set **Player → Version** to **Stable** in the SmartVideo settings and the player appearance and playback settings start applying. New installs start on the new player; the classic player stays available.
+If your site uses the classic player (**Legacy**), updating to SmartVideo 2.5.2 switches it to the new player (**Stable**). Sites on **Beta** stay on **Beta**. The classic player is still available. To switch back, set **Player → Version** to **Legacy** in the SmartVideo settings.
 
 ### Why SmartVideo?
 
@@ -102,13 +102,13 @@ When SmartVideo is enabled and an API key is saved, **Conditional script loading
 * **Strict** loads only where SmartVideo detects content it will enhance (SmartVideo embeds, YouTube/Vimeo embeds with auto-convert enabled, or video elements with background-video optimization enabled), either in stored content or at render time.
 * **Off** loads on every page.
 
-When video renders outside post content — including SmartVideo widgets in sidebars, block-theme template parts, synced patterns, or Breakdance documents and popups — SmartVideo signals the loader at render time so only pages that actually display video load the player script. Sites running Breakdance no longer load the player site-wide. Developers can force loading on any page with the `smartvideo_force_load_script` filter. The per-page disable toggle takes precedence over all modes, render signals, and builder exceptions on published pages. Supported visual-builder edit modes can also load the player because their unsaved content cannot be scanned in advance.
+Video outside post content can request the script at render time. This includes SmartVideo widgets in sidebars, block-theme template parts, synced patterns, and Breakdance documents and popups. Breakdance alone does not trigger site-wide loading. Developers can force loading on specific pages with the `smartvideo_force_load_script` filter. The per-page disable toggle takes precedence on the published front end. Supported visual-builder edit modes can also load the player because their unsaved content cannot be scanned in advance.
 
 **Lazy loading** (New player) defers each player until it scrolls into view; it does not decide whether the page loads the player script. The separate **poster facade** displays a poster before the player starts and is off by default.
 
 = Can I delay downloading the player until a video is nearby? =
 
-Yes. In Settings → Advanced, turn on **Load the player when a video is near the viewport**. This option is off by default. When enabled, SmartVideo downloads the player bundle when a video is within about 600 pixels of the viewport, when a visitor interacts with the page, or after 10 seconds.
+Yes. In Settings → Advanced, turn on **Load the player when a video is near the viewport**. This option is off by default. If the page needs the player, the download starts when a video comes within about 600 pixels of the viewport. A visitor interaction or a 10-second timeout can start it sooner. SmartVideo skips the delay when background-video optimization is on, it detects autoplay, or the player loads in WordPress admin.
 
 = Which page builders does SmartVideo support? =
 
@@ -174,9 +174,9 @@ Swarmify is a video acceleration company making fast, professional video accessi
 
 The plugin contacts the services below. Browser requests send normal request data, including the visitor's or editor's IP address, the requested resource URL, and browser headers. Server-side requests originate from your WordPress host instead. Thumbnail and demo requests do not require a Swarmify account.
 
-* **Swarmify player and CDN (`assets.swarmcdn.com`).** On the front end, the browser loads the player when SmartVideo is enabled, an API key is saved, and the loading rules in the FAQ allow it. The block-editor canvas and supported visual-builder previews can also load it with SmartVideo enabled and a saved key. The player provides CDN video playback; eligible front-end pages also advertise connection hints to this host. In admin, the Settings tab's live preview loads a demo player using a public demo key, even without your own account. The settings status panel probes the player URL with a HEAD request when an API key is present. Sent: browser request data for the player and video resources; the configured key and video URLs are supplied to the player for playback. [Terms](https://swarmify.com/legal/master-services-agreement/) · [Privacy](https://swarmify.com/legal/privacy/).
+* **Swarmify player and CDN (`assets.swarmcdn.com`).** On the front end, the browser loads the player when SmartVideo is enabled, an API key is saved, and the loading rules in the FAQ allow it. The block-editor canvas and supported visual-builder previews can also load it with SmartVideo enabled and a saved key. The player provides CDN video playback; eligible front-end pages also advertise connection hints to this host. In admin, the Settings tab's live preview loads a demo player using a public demo key, even without your own account. On the Setup tab, the same demo player loads only after you select **Load the demo player**. The settings status panel probes the player URL with a HEAD request when an API key is present. Sent: browser request data for the player and video resources; the configured key and video URLs are supplied to the player for playback. [Terms](https://swarmify.com/legal/master-services-agreement/) · [Privacy](https://swarmify.com/legal/privacy/).
 * **Swarmify plan lookup (`us-central1-deft-computing-220.cloudfunctions.net/plugin-tier`).** WordPress contacts this endpoint server-side when an administrator opens SmartVideo settings, when the block editor opens, or when an authorized settings REST request reads the settings. A saved API key is required; cached results avoid repeat lookups. Sent: the API key in the `X-Swarm-Key` request header. Front-end rendering reads the cached tier without making this request. [Terms](https://swarmify.com/legal/master-services-agreement/) · [Privacy](https://swarmify.com/legal/privacy/).
-* **Swarmify demo media (`swarmify.com`).** The admin Settings tab's live preview requests a sample poster image without requiring your own account. Bundled block patterns and builder defaults also reference a sample video on this host; previewing or playing that sample can request its media, including metadata previews before an account is connected. Sent: browser request data for the sample image or video. [Terms](https://swarmify.com/legal/master-services-agreement/) · [Privacy](https://swarmify.com/legal/privacy/).
+* **Swarmify demo media (`swarmify.com`).** The admin Settings tab's live preview requests a sample poster image without requiring your own account. On the Setup tab, the demo requests the poster only after you select **Load the demo player**. Bundled block patterns and builder defaults also reference a sample video on this host; previewing or playing that sample can request its media, including metadata previews before an account is connected. Sent: browser request data for the sample image or video. [Terms](https://swarmify.com/legal/master-services-agreement/) · [Privacy](https://swarmify.com/legal/privacy/).
 * **YouTube thumbnails (`i.ytimg.com`, `img.youtube.com`).** YouTube video IDs are used in thumbnail URLs for front-end poster facades, VideoObject schema, the Breakdance builder preview, and the classic-editor dialog preview. Browsers request the images when they are displayed; including a URL in schema does not itself fetch the image. These thumbnail features do not require a Swarmify account. Sent: the video ID in the image URL and normal browser request data when an image loads. [Terms](https://www.youtube.com/t/terms) · [Privacy](https://policies.google.com/privacy).
 * **Vimeo oEmbed (`vimeo.com/api/oembed.json`).** WordPress makes a cached server-side request to resolve a Vimeo video's thumbnail for front-end poster facades and VideoObject schema. The classic-editor dialog also requests oEmbed directly from the editor's browser when previewing a Vimeo URL. Neither path requires a Swarmify account. Sent: the Vimeo video URL as a query parameter, plus server or browser request data respectively. Displaying the returned thumbnail also makes a browser request to the image URL supplied by Vimeo. [Terms](https://vimeo.com/terms) · [Privacy](https://vimeo.com/privacy).
 
@@ -190,6 +190,14 @@ The plugin contacts the services below. Browser requests send normal request dat
 6. Frontend player — Embed video without ads: clean, ad-free player as your visitors see it
 
 == Changelog ==
+
+= 2.5.2 =
+* **Player update**
+  * Sites using the classic player now switch to Stable when you update. Sites already on Stable or Beta keep their current player. If your site switches, a notice explains how to go back to Legacy under **Player → Version**.
+* **Widget fix**
+  * A SmartVideo widget saved without a title no longer triggers a PHP warning when the page loads.
+* **Page builder fix**
+  * In Elementor, Beaver Builder, Divi, Bricks, Breakdance, Oxygen 6 and WPBakery, the "Upgrade at swarmify.com" link on the call-to-action settings now fills in the support request with the site, plugin version and API key on separate lines.
 
 = 2.5.1 =
 * **Videos with player controls turned off can be started again**
@@ -611,6 +619,9 @@ Minor link updates
 Initial version
 
 == Upgrade Notice ==
+
+= 2.5.2 =
+This update switches sites on Legacy to Stable. Sites on Beta stay on Beta. To go back to the classic player, set Player → Version to Legacy.
 
 = 2.5.1 =
 Fixes videos with player controls turned off that could not be started, and fixed-size videos that stuck out of narrow columns. Also fixes several settings-screen problems on phones and tablets. Recommended for everyone on 2.5.0.

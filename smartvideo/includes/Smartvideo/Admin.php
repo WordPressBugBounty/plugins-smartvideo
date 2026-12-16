@@ -131,7 +131,7 @@ class Admin {
 	}
 
 	public static function player_notice_pending(): bool {
-		return current_user_can( 'manage_options' ) && get_option( 'smartvideo_show_player_notice' ) && ! get_user_meta( get_current_user_id(), 'smartvideo_player_notice_dismissed', true );
+		return current_user_can( 'manage_options' ) && get_option( 'smartvideo_show_stable_notice' ) && 'on' !== get_option( 'swarmify_toggle_legacy_player' ) && ! get_user_meta( get_current_user_id(), 'smartvideo_stable_notice_dismissed', true );
 	}
 
 	/**

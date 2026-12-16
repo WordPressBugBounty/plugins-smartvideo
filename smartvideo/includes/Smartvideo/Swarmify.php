@@ -27,7 +27,7 @@ class Swarmify {
 	 * (the migration can't tell the difference on its own — it first runs
 	 * one request AFTER activation, when the default options already exist).
 	 */
-	public const DB_VERSION = '2.4.0';
+	public const DB_VERSION = '2.5.2';
 
 	/**
 	 * Mirrors ASPECT_RATIOS in gutenberg/packages/block-library/src/embed/constants.js,
@@ -1125,24 +1125,24 @@ class Swarmify {
 	 */
 	private function run_upgrade_migration() {
 		$stored_version = get_option( 'smartvideo_version' );
-		if ( ! $stored_version || version_compare( $stored_version, self::DB_VERSION, '<' ) ) {
-			$beta_val = get_option( 'swarmify_toggle_beta_player' );
-			if ( false !== $beta_val ) {
+		if ( $stored_version && version_compare( $stored_version, self::DB_VERSION, '>=' ) ) {
+			return;
+		}
+
+		// The 2.4.0 notice's flag; that notice is gone.
+		delete_option( 'smartvideo_show_player_notice' );
+		// A missing row means the site predates the Legacy toggle, so it moves too.
+		if ( 'off' !== get_option( 'swarmify_toggle_legacy_player' ) ) {
+			if ( false !== get_option( 'swarmify_status' ) ) {
+				update_option( 'smartvideo_show_stable_notice', 1 );
+			}
+			if ( 'on' === get_option( 'swarmify_toggle_beta_player' ) ) {
 				update_option( 'swarmify_toggle_beta_player', 'off' );
 			}
-
-			// Staged rollout: the upgrade parks everyone on the legacy player
-			// and lets them opt into the new one. Beta users already chose the
-			// new player, so they are not sent back.
-			update_option( 'swarmify_toggle_legacy_player', 'on' === $beta_val ? 'off' : 'on' );
-			// swarmify_status exists on every install after its first
-			// activation; fresh installs never reach here because the
-			// Activator stamps smartvideo_version (see DB_VERSION).
-			if ( false !== get_option( 'swarmify_status' ) ) {
-				update_option( 'smartvideo_show_player_notice', 1 );
-			}
-			update_option( 'smartvideo_version', self::DB_VERSION );
+			// Written last, so a run cut short repeats the whole move.
+			update_option( 'swarmify_toggle_legacy_player', 'off' );
 		}
+		update_option( 'smartvideo_version', self::DB_VERSION );
 	}
 
 	/**
@@ -1159,18 +1159,11 @@ class Swarmify {
 			return;
 		}
 		?>
-		<div class="notice notice-info is-dismissible" data-smartvideo-notice="player" data-nonce="<?php echo esc_attr( wp_create_nonce( 'smartvideo_dismiss_notice' ) ); ?>">
+		<div class="notice notice-info is-dismissible" data-smartvideo-notice="stable" data-nonce="<?php echo esc_attr( wp_create_nonce( 'smartvideo_dismiss_notice' ) ); ?>">
 			<p>
 			<?php
-			// The same migration that sets this flag moves ex-beta sites to the new
-			// player, so the two cohorts need opposite copy.
-			if ( 'on' === $this->settings->get( 'swarmify_toggle_legacy_player' ) ) {
-				/* translators: 1: opening <a> tag, 2: closing </a> */
-				$message = __( 'SmartVideo still plays your videos on the classic player, so nothing has changed on your site. A faster new player is ready: set Player → Version to Stable. %1$sOpen player settings%2$s', 'swarmify' );
-			} else {
-				/* translators: 1: opening <a> tag, 2: closing </a> */
-				$message = __( 'SmartVideo now plays your videos on the new player you tested as the beta. To go back to the classic player, set Player → Version to Legacy. %1$sOpen player settings%2$s', 'swarmify' );
-			}
+			/* translators: 1: opening <a> tag, 2: closing </a> */
+			$message = __( 'SmartVideo now plays your videos on the new player. To go back to the classic player, set Player → Version to Legacy. %1$sOpen player settings%2$s', 'swarmify' );
 			printf(
 				esc_html( $message ),
 				'<a href="' . esc_url( admin_url( 'admin.php?page=SmartVideo.php#sv-group-player' ) ) . '">',
@@ -1193,7 +1186,7 @@ class Swarmify {
 	public function dismiss_notice() {
 		check_ajax_referer( 'smartvideo_dismiss_notice' );
 		$notice = isset( $_POST['notice'] ) ? sanitize_key( wp_unslash( $_POST['notice'] ) ) : '';
-		if ( ! current_user_can( 'manage_options' ) || ! in_array( $notice, array( 'player', 'autoconvert', 'review', 'setup', 'novideo' ), true ) ) {
+		if ( ! current_user_can( 'manage_options' ) || ! in_array( $notice, array( 'stable', 'autoconvert', 'review', 'setup', 'novideo' ), true ) ) {
 			wp_send_json_error( null, 403 );
 		}
 		$user_id  = get_current_user_id();
